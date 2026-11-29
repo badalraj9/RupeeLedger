@@ -1,0 +1,10 @@
+{
+  "id": "TV-15",
+  "kind": "debt-interest",
+  "input": {
+    "principalPaise": "100000000",
+    "annualRateBps": "900",
+    "days": "31"
+  },
+  "expected": { "interestPaise": "764384" }
+}

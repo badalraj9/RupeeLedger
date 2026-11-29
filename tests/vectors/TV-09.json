@@ -1,0 +1,34 @@
+{
+  "id": "TV-09",
+  "kind": "tax",
+  "input": {
+    "taxYear": "2026-27",
+    "regime": "NEW",
+    "ageBand": "BELOW_60",
+    "grossSalaryPaise": "517500000",
+    "basicDaPaise": "0",
+    "hraReceivedPaise": "0",
+    "rentPaidPaise": "0",
+    "metro": false,
+    "employerNpsPaise": "0",
+    "otherNormalIncomePaise": "0",
+    "stcgEquityPaise": "0",
+    "ltcgEquityGrossPaise": "0",
+    "sec123Paise": "0",
+    "sec126Paise": "0",
+    "homeLoanInterestPaise": "0",
+    "surchargeEnabled": true,
+    "roundingMode": "NONE"
+  },
+  "expected": {
+    "totalTaxPaise": "122720000",
+    "intermediates": {
+      "normalTaxablePaise": "510000000",
+      "slabTaxPaise": "111000000",
+      "unrelievedSurchargePaise": "11100000",
+      "surchargeCapPaise": "118000000",
+      "surchargePaise": "7000000",
+      "cessPaise": "4720000"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "TV-14",
+  "kind": "harvest",
+  "input": {
+    "lots": [
+      { "lotId": "A", "instrumentId": "INDEX", "quantity": "100", "buyDate": "2025-01-10", "costPerUnitPaise": "10000" },
+      { "lotId": "B", "instrumentId": "INDEX", "quantity": "100", "buyDate": "2025-08-01", "costPerUnitPaise": "15000" },
+      { "lotId": "C", "instrumentId": "INDEX", "quantity": "50", "buyDate": "2026-06-10", "costPerUnitPaise": "20000" }
+    ],
+    "prices": { "INDEX": "18000" },
+    "sellDate": "2027-03-20",
+    "sellUnits": "220",
+    "frictionPaise": "0"
+  },
+  "expected": {
+    "consumedLots": [
+      { "lotId": "A", "units": "100", "term": "LT" },
+      { "lotId": "B", "units": "100", "term": "LT" },
+      { "lotId": "C", "units": "20", "term": "ST" }
+    ],
+    "ltcgGrossPaise": "1100000",
+    "stclPaise": "40000",
+    "netLtcgPaise": "1060000",
+    "remainingLots": [{ "lotId": "C", "quantity": "30" }],
+    "totalTaxPaise": "0"
+  }
+}

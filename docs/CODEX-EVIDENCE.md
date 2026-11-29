@@ -7,10 +7,10 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | Stage | What it covers | Progress summary | Evidence |
 | --- | --- | --- | --- |
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
-| 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added the T-002 purity scanner; the T-003 vector fixtures and loader remain pending. | [E-018](#e-018--add-core-purity-scanning), [Build plan](03-BUILD-PLAN.md) |
+| 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added the T-002 purity scanner and T-003 vector fixture loader against the build-plan gates. | [E-019](#e-019--transcribe-and-validate-mandatory-vectors), [E-018](#e-018--add-core-purity-scanning), [Build plan](03-BUILD-PLAN.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
 | 4. Build | Implementation of the calculation engines and interface | Added core types, audit and serialization plumbing, bigint arithmetic, civil-date helpers, and all SPR data; the tax, harvesting, and debt solvers remain scheduled. | [E-017](#e-017--add-statutory-parameter-data), [E-016](#e-016--implement-civil-date-arithmetic), [E-015](#e-015--implement-half-even-and-rate-arithmetic) |
-| 5. Test | Exact vectors, property tests, and invariants | The core purity scan now runs with invariant tests; parameter, date, and arithmetic checks pass while the 15 vector fixtures remain pending. | [E-018](#e-018--add-core-purity-scanning), [E-017](#e-017--add-statutory-parameter-data), [E-015](#e-015--implement-half-even-and-rate-arithmetic) |
+| 5. Test | Exact vectors, property tests, and invariants | All 15 mandatory vector fixtures pass ID, schema, amount, FIFO, and ACT/365 checks alongside the existing core invariants. | [E-019](#e-019--transcribe-and-validate-mandatory-vectors), [E-018](#e-018--add-core-purity-scanning), [E-017](#e-017--add-statutory-parameter-data) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -574,3 +574,33 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 ### Correction to E-017 (2026-11-29 IST)
 
 - Project status — Updated [README.md](../README.md) to reflect completion of T-010–T-013 and accurately list the remaining scanner, fixture, and solver work. The parameter implementation and verification results are unchanged; the README update is commit `d70597def39cc7fec4e2e7a702a814bead1d8c20`.
+
+### E-019 — Transcribe and validate mandatory vectors
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 2. Plan, 5. Test |
+| Task | T-003 — TV-01..TV-15 paise-string fixtures and loader |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and LOW to mechanical transcription; GPT-6 was available for exact fixture and schema work, while the effort selection was not exposed. |
+| Verdict | ACCEPTED |
+| Commit(s) | Pending |
+
+**Outcome** — Added all 15 SRS vector fixtures and a test-support loader with exact file, schema, integer-string, family, and ISO-date validation. Added invariant checks for the vector count, every tax input/intermediate/total, FIFO inputs and lot results, and ACT/365 inputs and interest. Updated traceability and the README. No frontend files were changed.
+
+**Verification**
+
+- `npm.cmd run typecheck` — passed.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test -- tests/invariants/vector-fixtures.test.ts` — passed, 1 file and 4 tests.
+- `npm.cmd run test` — passed, 8 files and 54 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 7 source files, and 4 files with 22 invariant tests passed.
+- `npm.cmd run build` — passed; Next.js generated static `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit` routes.
+- T-003 acceptance gate — exactly 15 fixtures exist; IDs and family schemas validate, with SRS totals and FIFO/ACT/365 expected values covered by tests.
+
+**Evidence**
+
+- [SRS mandatory vectors](01-SRS.md#8-mandatory-test-vectors), [vector loader](../src/tests-support/vector-loader.ts), [vector fixtures](../tests/vectors), [fixture invariants](../tests/invariants/vector-fixtures.test.ts), and [traceability](TRACEABILITY.md).
