@@ -56,6 +56,7 @@ All must pass. Paste the full output summary in your final report. If something 
 
 ## 7. Workflow rules
 - Do only the task given. One task ID per run. No refactors, renames, or "improvements" outside it.
+- Use the root `BUILD.md` as the engine-work progress tracker. After the current task's acceptance gate and all required commands pass and its commit is recorded, change only that task's checkbox from `[ ]` to `[x]`. Leave incomplete, rejected, or blocked tasks unchecked and report their state in the evidence ledger. `docs/03-BUILD-PLAN.md` remains authoritative for task scope and gates; do not use it as a progress checklist.
 - Capture evidence as each task runs. Add one entry per Codex task to `docs/CODEX-EVIDENCE.md`, including rejected runs. Record the lifecycle stage, task ID, Codex surface, exact model and reasoning effort shown, why they fit, the outcome, verification results, and the commit SHA when available. Mark details you could not verify as unavailable.
 - Preserve the layout of `docs/CODEX-EVIDENCE.md`. Agents may fill the existing stage index cells and entry fields, and append records using the existing templates. Keep the headings, section order, table columns, templates, stage order, and evidence IDs intact. Append a dated correction for a finalized record. Only the user can authorize layout changes.
 - Keep diffs small and reviewable. Prefer new files over sweeping edits.

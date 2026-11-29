@@ -7,7 +7,7 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | Stage | What it covers | Progress summary | Evidence |
 | --- | --- | --- | --- |
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
-| 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added the T-002 purity scanner and T-003 vector fixture loader against the build-plan gates. | [E-019](#e-019--transcribe-and-validate-mandatory-vectors), [E-018](#e-018--add-core-purity-scanning), [Build plan](03-BUILD-PLAN.md) |
+| 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and instructed agents to tick a task only after its gate, checks, and commit are complete. | [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md), [Build plan](03-BUILD-PLAN.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
 | 4. Build | Implementation of the calculation engines and interface | Added core types, audit and serialization plumbing, bigint arithmetic, civil-date helpers, and all SPR data; the tax, harvesting, and debt solvers remain scheduled. | [E-017](#e-017--add-statutory-parameter-data), [E-016](#e-016--implement-civil-date-arithmetic), [E-015](#e-015--implement-half-even-and-rate-arithmetic) |
 | 5. Test | Exact vectors, property tests, and invariants | All 15 mandatory vector fixtures pass ID, schema, amount, FIFO, and ACT/365 checks alongside the existing core invariants. | [E-019](#e-019--transcribe-and-validate-mandatory-vectors), [E-018](#e-018--add-core-purity-scanning), [E-017](#e-017--add-statutory-parameter-data) |
@@ -608,3 +608,33 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 ### Correction to E-019 (2026-11-29 IST)
 
 - Continuation boundary — The user stopped work after T-003 and requested a handoff note. The approved batch is closed, and no subsequent task batch is authorized. Preserve the explicit engine-only scope: do not modify frontend files during future work; wait for user approval before starting another batch.
+
+### E-020 — Add engine build tracker
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 2. Plan |
+| Task | DOC-001 — User-directed root build tracker and agent checkbox rule (support documentation; no build-plan task changed) |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | Documentation work benefits from careful transcription of the approved task IDs, estimates, gates, and scope; the session did not expose an effort selection. |
+| Verdict | ACCEPTED |
+| Commit(s) | Pending |
+
+**Outcome** — Created root `BUILD.md` with completed checkboxes, the 23-task engine/non-frontend estimate, dependency notes, and explicit frontend exclusions. Added an `AGENTS.md` rule that agents update only their current task checkbox after its gate, required checks, and commit pass. Left `docs/03-BUILD-PLAN.md` unchanged.
+
+**Verification**
+
+- `git diff --check` — passed.
+- `npm.cmd run typecheck` — passed; Next.js generated route types and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 8 files and 54 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 7 source files, and 4 files with 22 invariant tests passed.
+- `npm.cmd run build` — passed; Next.js generated static `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit` routes.
+- No application tests were added; this run changed documentation only.
+
+**Evidence**
+
+- [Root build tracker](../BUILD.md), [agent workflow rules](../AGENTS.md), [authoritative build plan](03-BUILD-PLAN.md), and [SRS](01-SRS.md).
