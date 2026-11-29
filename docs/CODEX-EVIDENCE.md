@@ -587,7 +587,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Unavailable |
 | Model and effort fit | The plan assigns FAST and LOW to mechanical transcription; GPT-6 was available for exact fixture and schema work, while the effort selection was not exposed. |
 | Verdict | ACCEPTED |
-| Commit(s) | Pending |
+| Commit(s) | `79a7aee` |
 
 **Outcome** — Added all 15 SRS vector fixtures and a test-support loader with exact file, schema, integer-string, family, and ISO-date validation. Added invariant checks for the vector count, every tax input/intermediate/total, FIFO inputs and lot results, and ACT/365 inputs and interest. Updated traceability and the README. No frontend files were changed.
 
@@ -604,3 +604,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [SRS mandatory vectors](01-SRS.md#8-mandatory-test-vectors), [vector loader](../src/tests-support/vector-loader.ts), [vector fixtures](../tests/vectors), [fixture invariants](../tests/invariants/vector-fixtures.test.ts), and [traceability](TRACEABILITY.md).
+
+### Correction to E-019 (2026-11-29 IST)
+
+- Continuation boundary — The user stopped work after T-003 and requested a handoff note. The approved batch is closed, and no subsequent task batch is authorized. Preserve the explicit engine-only scope: do not modify frontend files during future work; wait for user approval before starting another batch.
