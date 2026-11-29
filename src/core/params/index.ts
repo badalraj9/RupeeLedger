@@ -12,7 +12,8 @@ export type RegisterId =
   | 'SPR-09'
   | 'SPR-10'
   | 'SPR-11'
-  | 'SPR-12';
+  | 'SPR-12'
+  | 'SPR-13';
 
 export type RegisterStatus =
   | 'VERIFIED-2'
@@ -20,7 +21,8 @@ export type RegisterStatus =
   | 'UNVERIFIED'
   | 'Rates known; 2025-Act section number UNVERIFIED'
   | 'UNVERIFIED; excluded from all vectors'
-  | 'UNVERIFIED and changes with Budgets';
+  | 'UNVERIFIED and changes with Budgets'
+  | 'VERIFIED-PRIMARY';
 
 export interface RegisterEntry<Id extends RegisterId, Value> {
   readonly id: Id;
@@ -123,6 +125,7 @@ type StatutoryRegister = {
       readonly nonMetroBasicDaCapBps: Bps;
     }
   >;
+  readonly 'SPR-13': RegisterEntry<'SPR-13', { readonly rateBps: Bps }>;
 };
 
 export const STATUTORY_PARAMETERS = {
@@ -266,5 +269,11 @@ export const STATUTORY_PARAMETERS = {
       metroBasicDaCapBps: 5_000n,
       nonMetroBasicDaCapBps: 4_000n,
     },
+  },
+  'SPR-13': {
+    id: 'SPR-13',
+    status: 'VERIFIED-PRIMARY',
+    verified: true,
+    value: { rateBps: 400n },
   },
 } as const satisfies StatutoryRegister;

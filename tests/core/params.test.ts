@@ -18,6 +18,7 @@ const registerIds: RegisterId[] = [
   'SPR-10',
   'SPR-11',
   'SPR-12',
+  'SPR-13',
 ];
 
 const expectedStatuses: Record<RegisterId, RegisterStatus> = {
@@ -33,6 +34,7 @@ const expectedStatuses: Record<RegisterId, RegisterStatus> = {
   'SPR-10': 'UNVERIFIED; excluded from all vectors',
   'SPR-11': 'UNVERIFIED and changes with Budgets',
   'SPR-12': 'VERIFIED-2',
+  'SPR-13': 'VERIFIED-PRIMARY',
 };
 
 describe('statutory parameter register', () => {
@@ -44,7 +46,8 @@ describe('statutory parameter register', () => {
       expect(STATUTORY_PARAMETERS[id].status).toBe(expectedStatuses[id]);
       expect(STATUTORY_PARAMETERS[id].verified).toBe(
         expectedStatuses[id] === 'VERIFIED-2' ||
-          expectedStatuses[id] === 'VERIFIED-2 (section level only)',
+          expectedStatuses[id] === 'VERIFIED-2 (section level only)' ||
+          expectedStatuses[id] === 'VERIFIED-PRIMARY',
       );
     }
   });
@@ -140,6 +143,7 @@ describe('statutory parameter register', () => {
       metroBasicDaCapBps: 5_000n,
       nonMetroBasicDaCapBps: 4_000n,
     });
+    expect(STATUTORY_PARAMETERS['SPR-13'].value).toEqual({ rateBps: 400n });
   });
 
   it('keeps unverified subsection citations out of the register data', () => {

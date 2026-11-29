@@ -27,6 +27,9 @@ Status key: VERIFIED-2 = agreed by multiple independent secondary sources (Nov 2
 | SPR-10 | Statutory rounding of income and tax payable (old ss.288A/288B) | nearest Rs 10 | UNVERIFIED; excluded from all vectors |
 | SPR-11 | Transaction friction (STT, exchange charges, stamp duty, GST) | user-supplied table; shipped presets are labelled ILLUSTRATIVE | UNVERIFIED and changes with Budgets |
 | SPR-12 | Old-regime caps: s.123 Rs 1,50,000; home-loan interest Rs 2,00,000; HRA formula | | VERIFIED-2 |
+| SPR-13 | Health and Education Cess on income-tax and surcharge | 4% (400 bps) | VERIFIED-PRIMARY |
+
+Register addendum (2026-11-29): `VERIFIED-PRIMARY` means the parameter was checked against an official primary source. SPR-13 is confirmed by the [Finance Act, 2026, section 3](https://egazette.gov.in/WriteReadData/2026/271439.pdf), which states a 4% cess on income-tax plus applicable surcharge for the 2026-27 tax year.
 
 Brief corrections that the engine implements (important):
 1. The Rs 12,00,000 rebate test applies to total income including capital gains, not only normal taxable income. Gains can remove the rebate on salary tax (vectors TV-10, TV-13).
