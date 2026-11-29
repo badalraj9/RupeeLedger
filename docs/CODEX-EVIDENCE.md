@@ -9,9 +9,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, and T-023 tax properties; no frontend files changed. | [E-025](#e-025--add-tax-engine-properties), [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [E-023](#e-023--implement-new-regime-tax-engine) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-022 snapshots representative traces, and T-023 runs 15,000 seeded tax property cases. | [E-025](#e-025--add-tax-engine-properties), [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [E-019](#e-019--transcribe-and-validate-mandatory-vectors) |
-| 6. Review | Findings, statutory verification, and fixes | T-022 checks audit rule IDs and unverified references; the P2 Claude diff review remains pending. | [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [E-023](#e-023--implement-new-regime-tax-engine), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, and T-023 tax properties; T-024's Cloud check is blocked because that surface is unavailable. | [E-026](#e-026--record-t-024-cloud-validation-blocker), [E-025](#e-025--add-tax-engine-properties), [E-024](#e-024--add-detailed-new-regime-tax-audit-steps) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-022 snapshots representative traces, and T-023 runs 15,000 seeded tax property cases; T-024 remains unverified pending Cloud execution. | [E-026](#e-026--record-t-024-cloud-validation-blocker), [E-025](#e-025--add-tax-engine-properties), [E-019](#e-019--transcribe-and-validate-mandatory-vectors) |
+| 6. Review | Findings, statutory verification, and fixes | T-022 checks audit rule IDs and unverified references; the P2 Claude diff review remains pending, and T-024 is blocked by unavailable Cloud execution. | [E-026](#e-026--record-t-024-cloud-validation-blocker), [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -794,3 +794,29 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Tax property tests](../tests/core/tax-properties.test.ts), [tax engine](../src/core/tax/compute.ts), [slab engine](../src/core/tax/slabs.ts), and [traceability](TRACEABILITY.md).
+
+### E-026 — Record T-024 Cloud validation blocker
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-30 |
+| Stage(s) | 4. Build, 5. Test, 6. Review |
+| Task | T-024 — Independent re-derivation of tax vectors |
+| Codex surface | Codex desktop local session; required Cloud surface unavailable |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH to independent tax-vector re-derivation; GPT-6 is the model shown, but the effort and Cloud runtime could not be verified. |
+| Verdict | BLOCKED |
+| Commit(s) | N/A — blocked before acceptance |
+
+**Outcome** — No scratch re-derivation was run: T-024 explicitly requires a Cloud task, and this session exposes local Codex tools but no Cloud execution surface. The independent comparison and zero-diff gate remain outstanding. No implementation or frontend files were changed, and T-024 remains unchecked in `BUILD.md`.
+
+**Verification**
+
+- T-024 surface availability check — blocked; the enabled tools expose local shell and Codex thread management but no Cloud task execution.
+- Required code checks — did not run because the required Cloud execution surface is unavailable and no code was changed.
+- `git status --short --branch` — `main`; only the pre-existing untracked `asset/` directory was present before this evidence update.
+
+**Evidence**
+
+- [Build plan T-024](03-BUILD-PLAN.md#p2-new-regime-tax-engine), [T-024 tracker item](../BUILD.md), and [existing tax vectors](../tests/vectors/).
