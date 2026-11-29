@@ -9,8 +9,8 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax` and added T-022's ordered 18-step audit trace; no frontend files changed. | [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [E-023](#e-023--implement-new-regime-tax-engine), [E-021](#e-021--implement-new-regime-slab-tax) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, and T-022 snapshots representative rebate, relief, NPS, and special-rate traces. | [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [E-023](#e-023--implement-new-regime-tax-engine), [E-019](#e-019--transcribe-and-validate-mandatory-vectors) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, and T-023 tax properties; no frontend files changed. | [E-025](#e-025--add-tax-engine-properties), [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [E-023](#e-023--implement-new-regime-tax-engine) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-022 snapshots representative traces, and T-023 runs 15,000 seeded tax property cases. | [E-025](#e-025--add-tax-engine-properties), [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [E-019](#e-019--transcribe-and-validate-mandatory-vectors) |
 | 6. Review | Findings, statutory verification, and fixes | T-022 checks audit rule IDs and unverified references; the P2 Claude diff review remains pending. | [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [E-023](#e-023--implement-new-regime-tax-engine), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -762,3 +762,35 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Tax engine](../src/core/tax/compute.ts), [tax tests](../tests/core/tax-compute.test.ts), [audit snapshots](../tests/core/__snapshots__/tax-compute.test.ts.snap), and [traceability](TRACEABILITY.md).
+
+### E-025 — Add tax engine properties
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-30 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-023 — Slab monotonicity, relief continuity, and cess identity properties |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH to properties that expose boundary defects; the exact effort selection was not exposed. |
+| Verdict | ACCEPTED |
+| Commit(s) | `e836522` |
+
+**Outcome** — Added three fixed-seed fast-check properties with 5,000 cases each: slab tax monotonicity, local total-tax continuity around the marginal-relief endpoint, and cess plus total-tax identity across generated normal income and equity gains. Added the R-101/R-103 traceability mapping. No frontend files were changed.
+
+**Verification**
+
+- `npm.cmd run test -- tests/core/tax-properties.test.ts` — passed, 1 file and 3 properties, each with 5,000 cases (seed `23023`).
+- Initial `npm.cmd run typecheck` — failed with TS2322 because the relief search bounds inferred a literal paise type; annotated both as `Paise` and reran successfully.
+- `npm.cmd run typecheck` — passed; Next.js generated route types and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 11 files and 86 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 9 source files, and 4 files with 22 invariant tests passed.
+- Initial sandboxed `npm.cmd run build` — failed with `EPERM` creating the `.next` output for the `[view]` route; elevated retry passed and generated `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- `git diff --check` and `git diff --cached --check` — passed.
+- T-023 acceptance gate — all three named properties pass 5,000 fixed-seed cases each; T-023 is checked in `BUILD.md` after implementation commit `e836522`.
+
+**Evidence**
+
+- [Tax property tests](../tests/core/tax-properties.test.ts), [tax engine](../src/core/tax/compute.ts), [slab engine](../src/core/tax/slabs.ts), and [traceability](TRACEABILITY.md).

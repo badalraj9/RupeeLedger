@@ -26,7 +26,7 @@ Estimates are focused engineering hours. They include implementation, task-speci
 - [x] T-020 — Implement `slabTaxNew` and tests at every slab top. **2–4 h**
 - [x] T-021 — Implement NEW `computeTax`, including deductions, gains, rebate, marginal relief, and cess. **5–8 h**
 - [x] T-022 — Add audit steps for each tax sub-calculation and snapshot coverage. **2–4 h**
-- [ ] T-023 — Add slab monotonicity, relief-continuity, and cess-identity properties. **3–5 h**
+- [x] T-023 — Add slab monotonicity, relief-continuity, and cess-identity properties. **3–5 h**
 - [ ] T-024 — Independently re-derive vectors in a scratch environment and compare outputs. **2–3 h**
 
 **Gate:** TV-01..TV-06, TV-08, TV-10..TV-13 pass exactly; P2 review and verification gates pass.
