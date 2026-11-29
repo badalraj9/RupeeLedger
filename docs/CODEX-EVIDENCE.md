@@ -8,9 +8,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | --- | --- | --- | --- |
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
-| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Documented the implemented artwork and workspace alongside the planned long-term gains demo. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-004](#e-004--integrate-the-frame-and-mural), [E-005](#e-005--refine-the-workspace-against-the-reference) |
-| 4. Build | Implementation of the calculation engines and interface | Refined the static rupee-note workspace against the visual reference, including the salary panel, frame, mural, and dock. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-005](#e-005--refine-the-workspace-against-the-reference) |
-| 5. Test | Exact vectors, property tests, and invariants | Seven scaffold and UI checks passed, and the purity and financial vector checks are pending. | [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-005](#e-005--refine-the-workspace-against-the-reference) |
+| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Applied the reference typography, artwork placement, and composition to the desktop and mobile workspace. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-004](#e-004--integrate-the-frame-and-mural), [E-007](#e-007--polish-the-rupee-note-workspace) |
+| 4. Build | Implementation of the calculation engines and interface | Refined the household panel, estimate display, disclosures, and centered dock in the static workspace. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-007](#e-007--polish-the-rupee-note-workspace) |
+| 5. Test | Exact vectors, property tests, and invariants | Eight scaffold and UI checks passed, and Chromium verified responsive fit, keyboard focus, and reduced motion. | [E-007](#e-007--polish-the-rupee-note-workspace), [UI traceability](TRACEABILITY.md) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -222,3 +222,33 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Current project status](../README.md), [evidence mapping](03-BUILD-PLAN.md#4-evidence-mapping-to-the-rubric), and [artwork in use](codex-evidence/prompts/design-dna.md#artwork-in-the-current-build).
+
+### E-007 — Polish the rupee-note workspace
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 3. Design, 4. Build, 5. Test |
+| Task | T-040 — Tailwind tokens and terminal primitives |
+| Codex surface | Codex desktop with shell, in-app browser, and Chromium viewport checks |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The build plan assigns FAST and LOW to visual layout and UI states. The actual picker values could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | `e6ebef5a888126736a6c6fe55c64251fd78f6700` |
+
+**Outcome** — Compared the live checkpoint at `036c121` with the supplied reference before editing. Strengthened the wordmark and estimate, adjusted the rupee glyph and tabular figures, and rebalanced the bordered household panel against the framed mural. Added visible interaction states and native disclosure transitions, and carried the engraved frame and centered dock into the mobile layout. The shell still labels the salary and estimate as unavailable.
+
+**Verification**
+
+- `npm run typecheck` — passed. Next.js generated route types and TypeScript reported no errors.
+- `npm run lint` — passed with zero warnings.
+- `npm run test` and `npm run test:invariants` — passed. Two files and eight tests per command, including the new shell test for the disclaimer, single dock, and unavailable states. Financial vectors are scheduled separately.
+- `npm run build` — passed. Next.js 16.4.6 with Webpack generated the static `/` and `/_not-found` routes.
+- Initial sandboxed Vitest and build commands hit Windows `EPERM` errors on temporary renames and output-directory creation. Reruns passed outside the sandbox.
+- Chromium — inspected the final static export at 1280 × 820, 390 × 844, and 320 × 640. Desktop fit without scrolling. Neither mobile viewport had horizontal overflow. The estimate status stayed above the dock at all three sizes, and the final disclosure and its open content stayed reachable.
+- Keyboard and motion — verified focus outlines, Tab order, Enter and Space toggles, and the active Tax link. Checked pointer hover and press in the desktop viewport. The disclosure animated closed with motion enabled and toggled immediately with reduced motion enabled.
+
+**Evidence**
+
+- [Workspace styles](../src/app/globals.css), [workspace invariants](../tests/invariants/workspace.test.tsx), [UI traceability](TRACEABILITY.md), and [prior reference pass](#e-005--refine-the-workspace-against-the-reference).
