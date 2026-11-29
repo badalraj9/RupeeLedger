@@ -682,7 +682,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Unavailable |
 | Model and effort fit | The plan assigns STRONG and HIGH to statutory tax logic; the effort selection was not exposed. |
 | Verdict | BLOCKED |
-| Commit(s) | Pending |
+| Commit(s) | `cea3a7d` |
 
 **Outcome** — No implementation files were changed. SRS §3.5 requires 4% cess (`400` basis points), but SRS §0 has no cess register row and `src/core/params/index.ts` exposes no cess parameter. AGENTS.md INV-06 prohibits hardcoding statutory rates. T-021 and its BUILD.md checkbox remain blocked until the architect authorizes a register entry and status.
 
