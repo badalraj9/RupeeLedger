@@ -9,8 +9,8 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Added core types, audit and serialization plumbing, bigint arithmetic, and civil-date helpers; the tax, harvesting, and debt solvers remain scheduled. | [E-016](#e-016--implement-civil-date-arithmetic), [E-015](#e-015--implement-half-even-and-rate-arithmetic), [E-014](#e-014--add-core-types-audit-builder-and-serializer) |
-| 5. Test | Exact vectors, property tests, and invariants | Civil-date boundary tests and fixed-seed arithmetic properties pass alongside the scaffold and UI checks; financial vectors remain scheduled. | [E-016](#e-016--implement-civil-date-arithmetic), [E-015](#e-015--implement-half-even-and-rate-arithmetic), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
+| 4. Build | Implementation of the calculation engines and interface | Added core types, audit and serialization plumbing, bigint arithmetic, civil-date helpers, and all SPR data; the tax, harvesting, and debt solvers remain scheduled. | [E-017](#e-017--add-statutory-parameter-data), [E-016](#e-016--implement-civil-date-arithmetic), [E-015](#e-015--implement-half-even-and-rate-arithmetic) |
+| 5. Test | Exact vectors, property tests, and invariants | Tests cover all SPR identifiers, statuses, and values alongside civil-date boundaries and fixed-seed arithmetic properties; financial vectors remain scheduled. | [E-017](#e-017--add-statutory-parameter-data), [E-016](#e-016--implement-civil-date-arithmetic), [E-015](#e-015--implement-half-even-and-rate-arithmetic) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -508,3 +508,32 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Civil date module](../src/core/date/civil.ts), [civil date tests](../tests/core/civil.test.ts), and [traceability](TRACEABILITY.md).
+
+### E-017 — Add statutory parameter data
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-013 — Statutory parameters as data with SPR ids and statuses |
+| Codex surface | Codex desktop with shell |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and MEDIUM to transcription from the SRS register. The actual picker selections could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | Pending |
+
+**Outcome** — Added all twelve SPR rows as typed client-side data with IDs, source statuses, and `verified` flags. Statutory amounts use paise and rates use basis points. No sub-section citations are stored for SPR-03; SPR-11 has no invented friction rates because the SRS requires a user-supplied table.
+
+**Verification**
+
+- `npm.cmd run typecheck` — passed; Next.js generated route types and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 6 files and 46 tests.
+- `npm.cmd run test:invariants` — passed, 2 files and 14 tests.
+- `npm.cmd run build` — passed; Next.js 16.4.6 generated static `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit` routes.
+- T-013 acceptance gate — all twelve SPR IDs and statuses match the SRS register; exact value tests pass.
+
+**Evidence**
+
+- [Parameter register data](../src/core/params/index.ts), [parameter tests](../tests/core/params.test.ts), and [traceability](TRACEABILITY.md).

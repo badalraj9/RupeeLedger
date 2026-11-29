@@ -2,6 +2,7 @@
 
 | Requirement | Verification |
 | --- | --- |
+| R-405: Register status and unverified parameters | [Parameter tests](../tests/core/params.test.ts) cover all SPR identifiers and statuses, verified flags, and withholding unverified sub-section citations. |
 | R-004: Pure ISO civil-date arithmetic | [Civil date tests](../tests/core/civil.test.ts) cover known day indices, leap-year day counts, month-end clamping, strict comparison, and invalid input. |
 | R-002: Symmetric half-even division and zero-denominator error | [Math tests](../tests/core/math.test.ts) cover positive and negative ties, signed denominators, zero denominator, and 10,000 seeded properties. |
 | R-003: Basis-point and parts-per-million application | [Math tests](../tests/core/math.test.ts) cover half-even rate cases and 10,000 seeded agreement properties. |
