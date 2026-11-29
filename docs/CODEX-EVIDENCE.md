@@ -9,8 +9,8 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and instructed agents to tick a task only after its gate, checks, and commit are complete. | [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md), [Build plan](03-BUILD-PLAN.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Added core types, audit and serialization plumbing, bigint arithmetic, civil-date helpers, and all SPR data; the tax, harvesting, and debt solvers remain scheduled. | [E-017](#e-017--add-statutory-parameter-data), [E-016](#e-016--implement-civil-date-arithmetic), [E-015](#e-015--implement-half-even-and-rate-arithmetic) |
-| 5. Test | Exact vectors, property tests, and invariants | All 15 mandatory vector fixtures pass ID, schema, amount, FIFO, and ACT/365 checks alongside the existing core invariants. | [E-019](#e-019--transcribe-and-validate-mandatory-vectors), [E-018](#e-018--add-core-purity-scanning), [E-017](#e-017--add-statutory-parameter-data) |
+| 4. Build | Implementation of the calculation engines and interface | Added the T-020 new-regime slab function using SPR-01 data; full tax, harvesting, and debt engines remain scheduled. | [E-021](#e-021--implement-new-regime-slab-tax), [E-017](#e-017--add-statutory-parameter-data), [E-016](#e-016--implement-civil-date-arithmetic) |
+| 5. Test | Exact vectors, property tests, and invariants | All 15 vector fixtures validate, and new-regime slab tests pass at every boundary and in each taxed band. | [E-021](#e-021--implement-new-regime-slab-tax), [E-019](#e-019--transcribe-and-validate-mandatory-vectors), [E-018](#e-018--add-core-purity-scanning) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -638,3 +638,34 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Root build tracker](../BUILD.md), [agent workflow rules](../AGENTS.md), [authoritative build plan](03-BUILD-PLAN.md), and [SRS](01-SRS.md).
+
+### E-021 — Implement new-regime slab tax
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-020 — `slabTaxNew` and cumulative slab-top tests |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH to slab arithmetic because boundary errors propagate; the effort selection was not exposed. |
+| Verdict | ACCEPTED |
+| Commit(s) | Pending |
+
+**Outcome** — Added pure `slabTaxNew` logic that reads its bands from SPR-01 and applies rates through `applyBps`. Added exact tests for all six cumulative slab tops, five interior values, and income above the final threshold. Updated R-101 traceability. No frontend files were changed.
+
+**Verification**
+
+- Official statutory check — the Income-tax Act 2025 section 202 table and Finance Act 2026 memorandum match the SRS slab bands.
+- `npm.cmd run test -- tests/core/tax-slabs.test.ts` — passed, 1 file and 12 tests.
+- `npm.cmd run typecheck` — passed; Next.js generated route types and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 9 files and 66 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 8 source files, and 4 files with 22 invariant tests passed.
+- Initial sandboxed `npm.cmd run build` — failed with `EPERM` creating a Next.js `.next` route directory; elevated retry passed and generated `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- T-020 acceptance gate — exact cumulative tax values at 4L, 8L, 12L, 16L, 20L, and 24L pass; the final 30% band is also tested above 24L.
+
+**Evidence**
+
+- [SRS §3.2](01-SRS.md#32-slab-function), [SPR-01 data](../src/core/params/index.ts), [slab implementation](../src/core/tax/slabs.ts), [slab tests](../tests/core/tax-slabs.test.ts), [Income-tax Act 2025 section 202](https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-202-78), and [Finance Act 2026 memorandum](https://www.indiabudget.gov.in/doc/memo.pdf).
