@@ -8,7 +8,8 @@ RupeeLedger is an educational, browser-only project for Indian household tax, in
 
 - **T-001 complete.** The app builds to a static export, with strict TypeScript, lint, and Vitest checks.
 - **T-040 complete.** The Tax shell has a rupee-note frame, responsive mural, ₹ rosette, and bottom dock. The desktop layout and mobile dock were checked in the browser. [UI evidence](docs/CODEX-EVIDENCE.md#e-005--refine-the-workspace-against-the-reference)
-- **Pending.** The purity scanner and fixture validation are T-002 and T-003. The tax, harvesting, and debt engines, editable inputs, presets, import/export, CI, and release are still scheduled work. [Build plan](docs/03-BUILD-PLAN.md)
+- **T-010–T-013 complete.** The client-side core now has shared domain types, audit and serialization helpers, bigint half-even arithmetic, civil-date utilities, and all twelve SPR parameter rows. [Engine foundation evidence](docs/CODEX-EVIDENCE.md#e-014--add-core-types-audit-builder-and-serializer)
+- **Pending.** T-002 purity scanning and T-003 validation of all 15 vector fixtures remain. Tax calculations, FIFO harvesting, debt optimization, editable inputs, presets, import/export, CI, and release are still scheduled work. [Build plan](docs/03-BUILD-PLAN.md)
 
 ## Run locally
 
