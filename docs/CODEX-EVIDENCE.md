@@ -9,8 +9,8 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Added the core domain contracts, ordered audit builder, and deterministic bigint serializer; the tax, harvesting, and debt solvers remain scheduled. | [E-014](#e-014--add-core-types-audit-builder-and-serializer), [E-002](#e-002--build-and-verify-the-static-scaffold), [E-011](#e-011--raise-the-dock-and-refract-the-glass-droplet) |
-| 5. Test | Exact vectors, property tests, and invariants | The new audit and serialization tests pass with the scaffold and UI checks; statutory vectors remain scheduled for later engine tasks. | [E-014](#e-014--add-core-types-audit-builder-and-serializer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs), [UI traceability](TRACEABILITY.md) |
+| 4. Build | Implementation of the calculation engines and interface | Added core types, audit and serialization plumbing, and bigint half-even rate arithmetic; the tax, harvesting, and debt solvers remain scheduled. | [E-015](#e-015--implement-half-even-and-rate-arithmetic), [E-014](#e-014--add-core-types-audit-builder-and-serializer), [E-002](#e-002--build-and-verify-the-static-scaffold) |
+| 5. Test | Exact vectors, property tests, and invariants | Arithmetic table tests and two fixed-seed 10,000-case properties pass alongside the scaffold and UI checks; financial vectors remain scheduled. | [E-015](#e-015--implement-half-even-and-rate-arithmetic), [E-014](#e-014--add-core-types-audit-builder-and-serializer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -449,3 +449,33 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Core types](../src/core/types.ts), [audit builder and serializer](../src/core/audit/), [tests](../tests/core/audit.test.ts), and [traceability](TRACEABILITY.md).
+
+### E-015 — Implement half-even and rate arithmetic
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-011 — `divRoundHalfEven`, `applyBps`, `applyPpm` |
+| Codex surface | Codex desktop with shell |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH to rounding because errors propagate into every calculation. The actual picker selections could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | Pending |
+
+**Outcome** — Implemented symmetric half-even division for signed numerators and denominators, a named `DivisionByZero` error, and basis-point and parts-per-million application through the shared rounding helper. Added fixed-seed properties with 10,000 cases each and installed `fast-check` as a development dependency.
+
+**Verification**
+
+- `npm.cmd run typecheck` — passed; Next.js generated route types and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 4 files and 31 tests, including the two 10,000-case properties.
+- `npm.cmd run test:invariants` — passed, 2 files and 14 tests.
+- `npm.cmd run build` — passed; Next.js 16.4.6 generated static `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit` routes.
+- `npm.cmd install --save-dev fast-check` — the sandboxed registry request failed with EACCES; the approved elevated retry installed the dependency successfully, with zero reported vulnerabilities.
+- T-011 acceptance gate — tie cases, negative operands, zero denominator, and fixed-seed 10,000-case properties pass.
+
+**Evidence**
+
+- [Rounding helper](../src/core/math/round.ts), [rate helpers](../src/core/math/rate.ts), [math tests](../tests/core/math.test.ts), and [traceability](TRACEABILITY.md).

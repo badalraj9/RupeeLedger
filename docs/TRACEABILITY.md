@@ -2,6 +2,8 @@
 
 | Requirement | Verification |
 | --- | --- |
+| R-002: Symmetric half-even division and zero-denominator error | [Math tests](../tests/core/math.test.ts) cover positive and negative ties, signed denominators, zero denominator, and 10,000 seeded properties. |
+| R-003: Basis-point and parts-per-million application | [Math tests](../tests/core/math.test.ts) cover half-even rate cases and 10,000 seeded agreement properties. |
 | R-005: Stable audit-step order | [Audit builder tests](../tests/core/audit.test.ts) verify insertion order and defensive copies. |
 | R-006: Deterministic serialization with bigint strings | [Serializer tests](../tests/core/audit.test.ts) verify recursive key sorting, bigint conversion, and preserved array order. |
 | R-504: Keyboard navigation, visible focus, and explicit status | [Workspace invariants](../tests/invariants/workspace.test.tsx) cover labelled regions, native disclosures, the current dock link, and text for unavailable results and views. The [T-040 browser checks](CODEX-EVIDENCE.md#e-007--polish-the-rupee-note-workspace) cover keyboard focus, disclosure motion, responsive fit, and dock reachability. |
