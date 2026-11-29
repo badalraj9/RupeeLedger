@@ -8,9 +8,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | --- | --- | --- | --- |
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
-| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Applied the reference typography, artwork placement, and composition to the desktop and mobile workspace. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-004](#e-004--integrate-the-frame-and-mural), [E-007](#e-007--polish-the-rupee-note-workspace) |
-| 4. Build | Implementation of the calculation engines and interface | Refined the household panel, estimate display, disclosures, and centered dock in the static workspace. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-007](#e-007--polish-the-rupee-note-workspace) |
-| 5. Test | Exact vectors, property tests, and invariants | Eight scaffold and UI checks passed, and Chromium verified responsive fit, keyboard focus, and reduced motion. | [E-007](#e-007--polish-the-rupee-note-workspace), [UI traceability](TRACEABILITY.md) |
+| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Carried the workspace engraving into the household card and used Laila for the wordmark, headings, and amounts. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-007](#e-007--polish-the-rupee-note-workspace), [E-008](#e-008--engrave-the-household-card-and-refine-the-dock) |
+| 4. Build | Implementation of the calculation engines and interface | Added a spring-driven droplet to the active Tax link in the stationary dock. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-007](#e-007--polish-the-rupee-note-workspace), [E-008](#e-008--engrave-the-household-card-and-refine-the-dock) |
+| 5. Test | Exact vectors, property tests, and invariants | Ten scaffold and UI checks passed, and Chromium verified responsive fit, spring settling, keyboard focus, and reduced motion. | [E-008](#e-008--engrave-the-household-card-and-refine-the-dock), [UI traceability](TRACEABILITY.md) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -252,3 +252,32 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Workspace styles](../src/app/globals.css), [workspace invariants](../tests/invariants/workspace.test.tsx), [UI traceability](TRACEABILITY.md), and [prior reference pass](#e-005--refine-the-workspace-against-the-reference).
+
+### E-008 — Engrave the household card and refine the dock
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 3. Design, 4. Build, 5. Test |
+| Task | T-040 — Tailwind tokens and terminal primitives |
+| Codex surface | Codex desktop with shell and Chromium viewport checks |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The build plan assigns FAST and LOW to UI refinement. The actual picker values could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | `4fb7ea8aa20c82739094362d5f2b1c68fc062708` |
+
+**Outcome** — Reused the engraved perimeter art inside the household card, added a double-ruled salary block, and bundled Laila Semibold with its license. The dock's active Tax droplet follows the pointer within the link and compresses on press using a damped spring. The rail and labels stay fixed. Tax is the only live destination, so the current build demonstrates motion on that link.
+
+**Verification**
+
+- `npm run typecheck` — passed. Route types generated and TypeScript reported no errors.
+- `npm run lint` — passed with zero warnings.
+- `npm run test` and `npm run test:invariants` — passed. Two files and ten tests per command. Added checks for spring frame subdivision, velocity continuity, and settling, and verified a single hidden droplet in the markup. Financial vectors are scheduled separately.
+- `npm run build` — passed. Next.js 16.4.6 with Webpack generated the static `/` and `/_not-found` routes.
+- Chromium — inspected the production export at 1280 × 820, 390 × 844, and 320 × 640. The local font loaded, there was no horizontal overflow, and keyboard focus remained visible. Desktop rendered without scrolling.
+- Dock interaction — verified pointer movement on desktop, press compression on desktop and touch, exact return to rest, fixed rail and link geometry, and reduced motion at all three viewports. The initial settling check caught a residual stretch, which was corrected before the final run.
+
+**Evidence**
+
+- [Household styles](../src/app/globals.css), [dock component](../src/ui/components/WorkspaceDock.tsx), [spring tests](../tests/invariants/workspace.test.tsx), and [Laila upstream](https://github.com/google/fonts/tree/main/ofl/laila).
