@@ -1,8 +1,14 @@
 # RupeeLedger
 
-RupeeLedger is an educational, browser-only project for Indian household tax, investment sales, and loan prepayment. The calculator targets Tax Year 2026–27. The current build provides the static app scaffold. Calculation engines are scheduled in the [build plan](docs/03-BUILD-PLAN.md).
+RupeeLedger is an educational, browser-only project for Indian household tax, investment sales, and loan prepayment. The calculator targets Tax Year 2026–27.
 
 **NOT TAX ADVICE**
+
+## Current status · 29 November 2026
+
+- **T-001 complete.** The app builds to a static export, with strict TypeScript, lint, and Vitest checks.
+- **T-040 complete.** The Tax shell has a rupee-note frame, responsive mural, ₹ rosette, and bottom dock. The desktop layout and mobile dock were checked in the browser. [UI evidence](docs/CODEX-EVIDENCE.md#e-005--refine-the-workspace-against-the-reference)
+- **Pending.** The purity scanner and fixture validation are T-002 and T-003. The tax, harvesting, and debt engines, editable inputs, presets, import/export, CI, and release are still scheduled work. [Build plan](docs/03-BUILD-PLAN.md)
 
 ## Run locally
 

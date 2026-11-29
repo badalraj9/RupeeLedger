@@ -44,7 +44,7 @@ Version 1.0 | Stage 2 (Plan) | Window Nov 28 - Dec 28, 2026 (IST)
 | T-011 `divRoundHalfEven`, `applyBps`, `applyPpm` plus tie-break table tests and property tests | CLI | STRONG | HIGH | Silent rounding bugs poison every number | Table tests incl. negative ties; 10k-case properties pass |
 | T-012 `civil.ts` (daysFromCivil, addMonths clamp, daysBetween) plus leap-year tests | CLI | STRONG | HIGH | Calendar edge cases (29 Feb, month ends) | Test 2024-02-29 +12m = 2025-02-28; known day counts |
 | T-013 Statutory params as data with SPR ids/status | CLI | FAST | MEDIUM | Transcription from SRS section 0 | Params file has all SPR rows; statuses match SRS |
-| Gate P1 | | | | | typecheck/invariants pass; evidence E-004..E-007 |
+| Gate P1 | | | | | typecheck/invariants pass; evidence for T-010 through T-013 |
 
 ### P2 New-regime tax engine (Stages 4, 5, 6)
 
@@ -55,7 +55,7 @@ Version 1.0 | Stage 2 (Plan) | Window Nov 28 - Dec 28, 2026 (IST)
 | T-022 Audit steps for every sub-calculation with rule ids | CLI | STRONG | MEDIUM | Traceability to SRS | Every step carries ruleId from SRS; snapshot test |
 | T-023 Property tests: slab monotonicity, relief continuity at the end point, cess identity | CLI | STRONG | HIGH | Finds boundary bugs vectors miss | 5k-case properties pass |
 | T-024 Independent re-derivation: Cloud task re-implements vectors in a scratch script (not committed) and diffs against engine | Cloud | STRONG | HIGH | Second opinion in an isolated environment (Codex surface variety) | Zero diffs; log result |
-| Gate P2 | | | | | Claude reviews diff (E-0xx Stage 6); verify passes |
+| Gate P2 | | | | | Claude reviews diff; record the review in Stage 6; verify passes |
 
 ### P3 Old regime, comparison, sweep, surcharge
 
@@ -136,12 +136,14 @@ Note: if CI is wanted earlier, T-090 can run right after P0 (it is cheap); doing
 
 ## 4. Evidence mapping to the rubric
 
+The [evidence ledger](CODEX-EVIDENCE.md#stage-index) tracks progress by stage and records runs by task ID. Evidence IDs are assigned in run order, including retries.
+
 | Stage | Artifacts | Evidence |
 |-------|-----------|----------|
-| 1 Understand | SRS, statutory register, brief corrections | E-001, research notes |
-| 2 Plan | this plan, cut rules, effort matrix | E-002 |
-| 3 Design | DESIGN, types, wireframes | E-003 |
-| 4 Build | P1-P7 commits | E-004..E-0xx |
+| 1 Understand | SRS, statutory register, brief corrections | [SRS](01-SRS.md) and research notes |
+| 2 Plan | this plan, cut rules, effort matrix | Task decisions and gate changes in the ledger |
+| 3 Design | DESIGN, types, wireframes | [Design spec](02-DESIGN.md), [Design DNA](codex-evidence/prompts/design-dna.md), and design run entries |
+| 4 Build | Scaffold, engine, and UI commits | Run entries with task IDs and commit SHAs |
 | 5 Test | vectors, property tests, invariants | verify logs per phase |
 | 6 Review | diff reviews, rejected runs, T-080 findings | Stage 6 notes |
 | 7 Ship | Vercel URL, tag, README | T-083 |

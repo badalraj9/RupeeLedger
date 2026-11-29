@@ -8,12 +8,12 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | --- | --- | --- | --- |
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
-| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Documented the engraved frame, two-column workspace, bottom dock, and interactive tax-cliff demo. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-004](#e-004--integrate-the-frame-and-mural) |
+| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Documented the implemented artwork and workspace alongside the planned long-term gains demo. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-004](#e-004--integrate-the-frame-and-mural), [E-005](#e-005--refine-the-workspace-against-the-reference) |
 | 4. Build | Implementation of the calculation engines and interface | Refined the static rupee-note workspace against the visual reference, including the salary panel, frame, mural, and dock. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-005](#e-005--refine-the-workspace-against-the-reference) |
-| 5. Test | Exact vectors, property tests, and invariants | Verified the scaffold, accessible UI primitives, and responsive artwork in the exported app. | [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-004](#e-004--integrate-the-frame-and-mural) |
-| 6. Review | Findings, statutory verification, and fixes | — | — |
-| 7. Ship | Release, demo path, and verification of the shipped app | — | — |
-| 8. Automate | CI, traceability, and repeatable checks | — | — |
+| 5. Test | Exact vectors, property tests, and invariants | Seven scaffold and UI checks passed, and the purity and financial vector checks are pending. | [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-005](#e-005--refine-the-workspace-against-the-reference) |
+| 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
+| 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
+| 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
 ## Recording rules
 

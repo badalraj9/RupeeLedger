@@ -13,7 +13,7 @@ The brief is to give judges a memorable visual moment while helping users unders
 
 ## Tax demo
 
-Start with the project’s example salary of ₹12,75,000 and a projected bill of ₹0. When the user selects **What if I book ₹1,25,000 in gains?**, show the projected ₹62,400 result alongside the baseline at the same salary. Explain that the gains take total income above the rebate threshold, and let the user open the calculation in place.
+The planned demo compares the SRS examples TV-02 and TV-13 at a salary of ₹12,75,000. When the user adds ₹1,25,000 in **long-term listed-equity gains**, show the ₹62,400 result alongside the ₹0 baseline at the same salary. Explain the rebate change and let the user open the calculation in place. The live demo is pending the tax engine and UI wiring. [SRS vectors](../../01-SRS.md#8-mandatory-test-vectors-all-values-in-paise)
 
 ## Asset briefs
 
@@ -22,3 +22,9 @@ Start with the project’s example salary of ₹12,75,000 and a projected bill o
 - **₹ rosette.** An original circular guilloché seal with a bold ₹ in the center. Keep the shape legible at wordmark size and supply it as a transparent PNG.
 
 Render the amounts, chart, and explanations in the application for legibility and accessibility.
+
+## Artwork in the current build
+
+- [Desktop frame](../../../public/art/frame.webp) uses sliced corners and edges. The supplied artwork has an ivory background, which is blended with the surrounding page in CSS.
+- The [desktop mural](../../../public/art/mural-desktop.webp) and [mobile mural](../../../public/art/mural-mobile.webp) are optimized exports of the same supplied illustration.
+- The [rosette](../../../public/art/rosette.png) sits beside the wordmark with the ₹ glyph rendered by the app.
