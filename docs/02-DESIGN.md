@@ -19,6 +19,7 @@ rupee-ledger/
 ├── tsconfig.json
 ├── eslint.config.mjs
 ├── postcss.config.mjs
+├── public/art/                    # Local rupee-note artwork for the workspace
 ├── docs/
 │   ├── 01-SRS.md
 │   ├── 02-DESIGN.md
@@ -202,9 +203,9 @@ Public API (all pure, all return `Result<T>`): `computeTax(input)`, `compareRegi
 - A step's `verified` flag is true only if every SPR it relies on is VERIFIED-2; the UI shows an "unverified" tag otherwise (R-405).
 - Solvers never throw on domain errors; they return `ABSTAIN` or `UNSUPPORTED` with a reason. Programmer errors (division by zero) throw typed errors caught only at the UI boundary.
 
-## 4. UI specification: hairline financial terminal
+## 4. UI specification: rupee-note workspace
 
-Principles: high density, monospace numerals, 1px hairline borders, no shadows, no gradients, no decorative icons. Two colors plus neutrals: ink and one accent; status shown with text labels and glyphs (R-504).
+Principles: warm ivory paper, charcoal text and plum ink, an engraved perimeter, a right-aligned neighborhood mural, and a small ₹ rosette in the wordmark. Use hairline dividers, monospace numerals in data tables, no shadows, and no gradients in controls. Status uses text and visible state styling (R-504).
 
 Tokens: font `ui-monospace` for numbers, system sans for labels; 13px base; 4px spacing grid; border `1px solid` neutral-300 (light) or neutral-700 (dark); positive/negative shown as `+`/`-` prefix, not color alone.
 
@@ -212,21 +213,22 @@ Tokens: font `ui-monospace` for numbers, system sans for labels; 13px base; 4px 
 
 Use a compact, centered bottom dock for primary navigation on desktop and mobile. The dock has four text links: Tax, Harvest, Debt, and Audit. Indicate the current view with visible styling and `aria-current="page"`. Reserve space below the content for the dock and the mobile safe area so the last control and audit row remain reachable. Keep the wordmark, tax year, preset selector, import/export controls, and disclaimer at the top of the workspace.
 
+Use the engraved frame around the desktop workspace and preserve its corner proportions as the viewport changes. Keep the mural as separate desktop and mobile artwork so it can sit behind the result without affecting the controls. The mural, frame, and rosette are local assets. Render all text, controls, and data visualizations in the application.
+
 ```
 +--------------------------------------------------------------------------+
 | RUPEE-LEDGER  TY 2026-27    [Preset v] [Import] [Export]    NOT TAX ADVICE |
-+--------------------------------------------------------------------------+
-| HEADLINE RESULT                                                          |
-+-------------------------------------+------------------------------------+
-| INPUTS                              | RESULT TABLE / CHART               |
-+-------------------------------------+------------------------------------+
-| AUDIT TRACE (expandable)                                                  |
++----------------------------+---------------------------------------------+
+| SALARIED HOUSEHOLD         | ESTIMATED TAX                [mural area]   |
+| Salary and gains           | Headline amount and baseline comparison     |
+| Deductions and options     | Explanation and expandable calculation      |
+|                            | Regime comparison and salary-sweep chart    |
 +--------------------------------------------------------------------------+
                       [ Tax   Harvest   Debt   Audit ]
 ```
 
 ### 4.2 Tax view
-Left: inputs grouped (Salary, Deductions old regime, Capital gains, Options). Right: side-by-side NEW vs OLD table with every `TaxBreakdown` field; below it a salary-sweep chart (tax vs gross salary) with the Rs 12,75,000 plateau and marginal-relief slope annotated, drawn as inline SVG from `salarySweep`. A "what if I book this LTCG" strip shows the rebate-loss jump (TV-13 style).
+Left: inputs grouped in one bordered household panel (Salary, Capital gains, Deductions old regime, Options). Right: estimated tax as the dominant display amount, baseline comparison, plain-language explanation, expandable calculation, and a side-by-side NEW vs OLD table with every `TaxBreakdown` field. Below the table, show the salary-sweep chart (tax vs gross salary) with the Rs 12,75,000 plateau and marginal-relief slope annotated, drawn as inline SVG from `salarySweep`. A "what if I book this LTCG" strip shows the rebate-loss jump (TV-13 style).
 
 ### 4.3 Harvest view
 Lots table (instrument, lot, qty, buy date, cost, price, unrealized, term), a plan card (sell units per instrument, tax before/after, friction, net benefit), warnings (rebate loss, ABSTAIN), and a friction table clearly badged ILLUSTRATIVE.

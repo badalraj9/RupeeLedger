@@ -1,8 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #faf4ea;
-  --color-ink: #261923;
-  --color-plum: #52243f;
-  --color-rule: #d9c8cd;
+  --color-paper: #f8efdd;
+  --color-sheet: #fff8e9;
+  --color-ink: #20191a;
+  --color-plum: #42152d;
+  --color-muted-ink: #66564f;
+  --color-rule: #b9a39b;
+  --color-stamp: #ead9dc;
+  --font-ledger: Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .ledger-perimeter {
+    border: 4px double var(--color-rule);
+  }
+
+  .ledger-dock {
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .ledger-content {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+
+  @media (max-width: 47.99rem) {
+    .ledger-perimeter {
+      border: 0;
+    }
+  }
+
+  @media print {
+    .ledger-dock {
+      display: none;
+    }
+  }
 }

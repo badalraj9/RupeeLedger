@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. Run `npm run build` to create a deployable static site in `out/`.
+Open `http://localhost:3000` to see the current workspace shell. Run `npm run build` to create a deployable static site in `out/`.
 
 ## Verify
 

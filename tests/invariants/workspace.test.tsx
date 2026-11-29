@@ -1,0 +1,51 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { WorkspaceDock } from "../../src/ui/components/WorkspaceDock";
+import { Panel, Stat, Table, TraceTree } from "../../src/ui/components/terminal";
+
+describe("ledger workspace", () => {
+  it("labels a panel with its visible heading", () => {
+    const html = renderToStaticMarkup(<Panel title="Salaried household">Annual salary</Panel>);
+    const headingId = html.match(/<h2 id="([^"]+)"/)?.[1];
+
+    expect(headingId).toBeDefined();
+    expect(html).toContain(`aria-labelledby="${headingId}"`);
+    expect(html).toContain("Salaried household</h2>");
+  });
+
+  it("provides a spoken label for an unavailable amount", () => {
+    const html = renderToStaticMarkup(<Stat announcement="Estimate unavailable">₹—</Stat>);
+
+    expect(html).toContain('aria-hidden="true">₹—');
+    expect(html).toContain('class="sr-only">Estimate unavailable');
+  });
+
+  it("labels the table and each column", () => {
+    const html = renderToStaticMarkup(
+      <Table caption="Tax regimes" columnHeaders={["Component"]}>
+        <tr><td>Total</td></tr>
+      </Table>,
+    );
+
+    expect(html).toContain("Tax regimes</caption>");
+    expect(html).toContain('<th scope="col"');
+    expect(html).toContain("Component</th>");
+  });
+
+  it("uses a native disclosure for calculation steps", () => {
+    const html = renderToStaticMarkup(<TraceTree label="See the calculation">Slab tax</TraceTree>);
+
+    expect(html).toContain("<details");
+    expect(html).toContain("See the calculation</summary>");
+    expect(html).toContain("Slab tax");
+  });
+
+  it("marks the current dock route and presents unbuilt views without dead links", () => {
+    const html = renderToStaticMarkup(<WorkspaceDock active="Tax" />);
+
+    expect(html).toContain('aria-current="page"');
+    expect(html).toContain('href="/"');
+    expect(html.match(/<a /g)).toHaveLength(1);
+    expect(html.match(/aria-disabled="true"/g)).toHaveLength(3);
+  });
+});
