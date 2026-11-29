@@ -8,9 +8,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | --- | --- | --- | --- |
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
-| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Carried the workspace engraving into the household card and used Laila for the wordmark, headings, and amounts. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-007](#e-007--polish-the-rupee-note-workspace), [E-008](#e-008--engrave-the-household-card-and-refine-the-dock) |
+| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Gave the engraved household card a layered paper edge and a recessed salary inset. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-008](#e-008--engrave-the-household-card-and-refine-the-dock), [E-009](#e-009--give-the-household-card-a-paper-finish) |
 | 4. Build | Implementation of the calculation engines and interface | Added a spring-driven droplet to the active Tax link in the stationary dock. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-007](#e-007--polish-the-rupee-note-workspace), [E-008](#e-008--engrave-the-household-card-and-refine-the-dock) |
-| 5. Test | Exact vectors, property tests, and invariants | Ten scaffold and UI checks passed, and Chromium verified responsive fit, spring settling, keyboard focus, and reduced motion. | [E-008](#e-008--engrave-the-household-card-and-refine-the-dock), [UI traceability](TRACEABILITY.md) |
+| 5. Test | Exact vectors, property tests, and invariants | Eleven scaffold and UI checks passed, and Chromium found the canvas outside the refinished card pixel-identical at three viewport sizes. | [E-008](#e-008--engrave-the-household-card-and-refine-the-dock), [E-009](#e-009--give-the-household-card-a-paper-finish), [UI traceability](TRACEABILITY.md) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -281,3 +281,31 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Household styles](../src/app/globals.css), [dock component](../src/ui/components/WorkspaceDock.tsx), [spring tests](../tests/invariants/workspace.test.tsx), and [Laila upstream](https://github.com/google/fonts/tree/main/ofl/laila).
+
+### E-009 — Give the household card a paper finish
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 3. Design, 4. Build, 5. Test |
+| Task | T-040 — Tailwind tokens and terminal primitives |
+| Codex surface | Codex desktop with shell and Chromium viewport checks |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The build plan assigns FAST and LOW to UI refinement. The actual picker values could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | `c94f012c6dc80ec2970c12be7165bb6f745fc8f6` |
+
+**Outcome** — Styled the household card as layered ivory stationery with an exposed paper edge and recessed salary inset. The treatment uses solid surfaces and directional border colors within the existing card bounds.
+
+**Verification**
+
+- `npm run typecheck` — passed. Next.js generated route types and TypeScript reported no errors.
+- `npm run lint` — passed with zero warnings.
+- `npm run test` and `npm run test:invariants` — passed. Two files and eleven tests in each run. Added a check that only the household card opts into the engraved treatment.
+- `npm run build` — passed. Next.js 16.4.6 with Webpack generated the static `/` and `/_not-found` routes.
+- Chromium — compared screenshots against the previous checkpoint at 1280 × 820, 390 × 844, and 320 × 640. Pixels outside the card matched at all three sizes. Verified no horizontal overflow and confirmed that Tab focuses a disclosure and Enter opens it.
+
+**Evidence**
+
+- [Card styles](../src/app/globals.css), [workspace invariant](../tests/invariants/workspace.test.tsx), and [UI traceability](TRACEABILITY.md).
