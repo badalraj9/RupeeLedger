@@ -3,18 +3,20 @@ import { useId, type ReactNode } from "react";
 export function Panel({
   title,
   className,
+  engraved = false,
   children,
 }: {
   title: string;
   className?: string;
+  engraved?: boolean;
   children: ReactNode;
 }) {
   const titleId = useId();
 
   return (
     <section aria-labelledby={titleId} className={className}>
-      <div className="rounded-2xl border-[6px] border-double border-plum/85 bg-sheet px-4 py-5 max-[22rem]:py-4 sm:px-6 lg:border-[8px] lg:px-7 lg:py-7">
-        <h2 id={titleId} className="mb-4 text-xl leading-tight font-bold tracking-tight text-ink lg:mb-5 lg:text-[1.7rem]">{title}</h2>
+      <div className={`px-4 py-5 max-[22rem]:py-4 sm:px-6 lg:px-7 lg:py-7 ${engraved ? "ledger-household" : "rounded-2xl border-[6px] border-double border-plum/85 bg-sheet lg:border-[8px]"}`}>
+        <h2 id={titleId} className="mb-4 font-ledger text-[1.375rem] leading-tight font-semibold text-plum lg:mb-5 lg:text-[1.85rem]">{title}</h2>
         {children}
       </div>
     </section>

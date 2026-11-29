@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Laila";
+  src: url("/art/Laila-SemiBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
 @theme {
   --color-paper: #f2e6d2;
   --color-sheet: #fbf3e2;
@@ -7,7 +15,7 @@
   --color-plum: #42152d;
   --color-muted-ink: #66564f;
   --color-rule: #b9a39b;
-  --font-ledger: Georgia, "Times New Roman", serif;
+  --font-ledger: "Laila", Georgia, serif;
 }
 
 @layer base {
@@ -62,18 +70,38 @@
   .ledger-amount {
     color: var(--color-plum);
     font-family: var(--font-ledger);
-    font-weight: 700;
+    font-weight: 600;
     font-variant-numeric: lining-nums tabular-nums;
     line-height: 1;
     letter-spacing: -0.045em;
   }
 
   .ledger-currency {
-    margin-inline-end: 0.09em;
-    font-family: var(--font-sans);
-    font-size: 0.78em;
-    font-weight: 650;
+    margin-inline-end: 0.08em;
     letter-spacing: normal;
+  }
+
+  .ledger-household {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.375rem;
+    background-color: var(--color-sheet);
+  }
+
+  .ledger-household::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0.125rem;
+    border: clamp(2rem, 4vw, 3.25rem) solid transparent;
+    border-image: url("/art/frame.webp") 222 stretch;
+    mix-blend-mode: darken;
+    pointer-events: none;
+    content: "";
+  }
+
+  .ledger-salary {
+    border: 3px double color-mix(in srgb, var(--color-plum) 56%, var(--color-sheet));
   }
 
   .ledger-headline {
@@ -120,6 +148,15 @@
     outline-offset: 2px;
   }
 
+  .ledger-dock-drop {
+    position: absolute;
+    z-index: -1;
+    inset: 1px 3px;
+    border-radius: 46% 54% 50% 50% / 54% 48% 52% 46%;
+    background-color: var(--color-plum);
+    pointer-events: none;
+  }
+
   .ledger-disclosure > summary {
     list-style: none;
   }
@@ -162,13 +199,7 @@
     background-color: color-mix(in srgb, var(--color-plum) 15%, transparent);
   }
 
-  .ledger-dock a:active {
-    background-color: color-mix(in srgb, var(--color-plum) 80%, var(--color-paper));
-    color: var(--color-sheet);
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    .ledger-dock a,
     .ledger-disclosure > summary {
       transition: background-color 140ms ease-out, color 140ms ease-out;
     }
@@ -191,6 +222,12 @@
         block-size: auto;
         opacity: 1;
       }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ledger-dock-drop {
+      transform: none !important;
     }
   }
 
@@ -259,7 +296,8 @@
   @media print {
     .ledger-dock,
     .ledger-perimeter::before,
-    .ledger-result::before {
+    .ledger-result::before,
+    .ledger-household::before {
       display: none;
     }
   }

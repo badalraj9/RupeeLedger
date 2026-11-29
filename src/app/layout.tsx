@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="ledger-sheet mx-auto max-w-[90rem]">
             <header className="ledger-header grid items-center gap-x-5 gap-y-2.5 border-b border-rule pb-4 max-[22rem]:pb-2 md:pb-5">
               <div className="flex items-center gap-2.5 text-plum">
-                <span className="text-[clamp(1.75rem,3.5vw,2.25rem)] leading-none tracking-[-0.055em]"><strong className="font-extrabold">Rupee</strong>Ledger</span>
+                <span className="font-ledger text-[clamp(1.75rem,3.5vw,2.25rem)] leading-none font-semibold tracking-[-0.045em]">RupeeLedger</span>
                 <span className="relative grid size-9 shrink-0 place-items-center md:size-10" aria-hidden="true">
                   <Image src="/art/rosette.png" alt="" width={40} height={40} loading="eager" unoptimized />
                   <span className="absolute text-base font-semibold">₹</span>
