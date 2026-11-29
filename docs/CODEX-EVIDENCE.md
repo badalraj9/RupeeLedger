@@ -432,7 +432,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Unavailable |
 | Model and effort fit | The plan assigns FAST and MEDIUM to typed plumbing and deterministic serialization. The actual picker selections could not be verified. |
 | Verdict | ACCEPTED |
-| Commit(s) | Pending |
+| Commit(s) | `aa36a29bd8dbdc961e7c76bbb6bce5c9d1f1e7e6` |
 
 **Outcome** — Added the shared client-side domain and result types, an audit builder that preserves append order and copies step data at its boundaries, and canonical JSON serialization that sorts object keys recursively and represents `bigint` values as decimal strings. Mapped R-005 and R-006 to tests. Tax, harvest, and debt solvers remain separate planned tasks.
 
