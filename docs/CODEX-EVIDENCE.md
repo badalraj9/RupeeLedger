@@ -8,7 +8,7 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | --- | --- | --- | --- |
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
-| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Extended the engraved paper style into the header, salary records, and estimate notice. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-009](#e-009--give-the-household-card-a-paper-finish), [E-011](#e-011--raise-the-dock-and-refract-the-glass-droplet) |
+| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Set the estimate status and disclaimer as plain captions beside the engraved workspace. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-011](#e-011--raise-the-dock-and-refract-the-glass-droplet), [E-012](#e-012--quiet-the-estimate-and-disclaimer) |
 | 4. Build | Implementation of the calculation engines and interface | Raised the stationary dock and added a refractive glass droplet that travels between the four static views. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-010](#e-010--make-the-glass-droplet-travel-between-views), [E-011](#e-011--raise-the-dock-and-refract-the-glass-droplet) |
 | 5. Test | Exact vectors, property tests, and invariants | Thirteen scaffold and UI checks passed, and Chromium verified rendered refraction, dock clearance, and motion at four viewport sizes. | [E-010](#e-010--make-the-glass-droplet-travel-between-views), [E-011](#e-011--raise-the-dock-and-refract-the-glass-droplet), [UI traceability](TRACEABILITY.md) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
@@ -365,3 +365,30 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Workspace styles](../src/app/globals.css), [dock filter](../src/ui/components/WorkspaceDock.tsx), [workspace invariants](../tests/invariants/workspace.test.tsx), [UI traceability](TRACEABILITY.md), and [Filter Effects displacement map](https://www.w3.org/TR/filter-effects-1/#feDisplacementMapElement).
+
+### E-012 — Quiet the estimate and disclaimer
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 3. Design, 4. Build, 5. Test |
+| Task | T-040 — Tailwind tokens and terminal primitives |
+| Codex surface | Codex desktop with shell and Chromium viewport checks |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The build plan assigns FAST and LOW to focused visual adjustments. The actual picker values could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | `dc63d566c8bd60bd6871aa7455a74d7f255126ee` |
+
+**Outcome** — Replaced the estimate plate with a single visible “Estimate unavailable” caption. Removed the disclaimer badge styling and kept the required wording in the header on all views. Raised the dock by 4 px at each breakpoint.
+
+**Verification**
+
+- `npm run typecheck` and `npm run lint` — passed. Route types generated, and TypeScript and ESLint reported no errors or warnings.
+- `npm run test` and `npm run test:invariants` — passed. Two files and thirteen tests per command, including the updated assertion for one visible estimate caption.
+- `npm run build` — passed with Next.js 16.4.6 and Webpack. Exported `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- Chromium — at 1280 × 820, the annotated 986 × 678, 390 × 844, and 320 × 640, verified plain captions, the disclaimer on all four views, no horizontal overflow, keyboard navigation, and no requests while switching views. The dock bottom clearance was 48 px at both desktop sizes, 24 px at 390 px, and 20 px at 320 px.
+
+**Evidence**
+
+- [Tax view](../src/app/page.tsx), [shared header](../src/app/layout.tsx), [dock styles](../src/app/globals.css), [workspace invariants](../tests/invariants/workspace.test.tsx), and [UI traceability](TRACEABILITY.md).
