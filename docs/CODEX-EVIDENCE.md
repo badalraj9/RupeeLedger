@@ -9,8 +9,8 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Raised the stationary dock and added a refractive glass droplet that travels between the four static views. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-010](#e-010--make-the-glass-droplet-travel-between-views), [E-011](#e-011--raise-the-dock-and-refract-the-glass-droplet) |
-| 5. Test | Exact vectors, property tests, and invariants | Fourteen scaffold and UI checks passed, and Chromium verified disclosure clearance and keyboard operation at four viewport sizes. | [E-011](#e-011--raise-the-dock-and-refract-the-glass-droplet), [E-013](#e-013--style-household-disclosures-as-ledger-tabs), [UI traceability](TRACEABILITY.md) |
+| 4. Build | Implementation of the calculation engines and interface | Added the core domain contracts, ordered audit builder, and deterministic bigint serializer; the tax, harvesting, and debt solvers remain scheduled. | [E-014](#e-014--add-core-types-audit-builder-and-serializer), [E-002](#e-002--build-and-verify-the-static-scaffold), [E-011](#e-011--raise-the-dock-and-refract-the-glass-droplet) |
+| 5. Test | Exact vectors, property tests, and invariants | The new audit and serialization tests pass with the scaffold and UI checks; statutory vectors remain scheduled for later engine tasks. | [E-014](#e-014--add-core-types-audit-builder-and-serializer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs), [UI traceability](TRACEABILITY.md) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -419,3 +419,33 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Disclosure markup](../src/ui/components/terminal.tsx), [tab styles](../src/app/globals.css), [Tax view](../src/app/page.tsx), [workspace invariants](../tests/invariants/workspace.test.tsx), and [UI traceability](TRACEABILITY.md).
+
+### E-014 — Add core types, audit builder, and serializer
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-010 — `types.ts`, `AuditBuilder`, `serialize` |
+| Codex surface | Codex desktop with shell |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and MEDIUM to typed plumbing and deterministic serialization. The actual picker selections could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | Pending |
+
+**Outcome** — Added the shared client-side domain and result types, an audit builder that preserves append order and copies step data at its boundaries, and canonical JSON serialization that sorts object keys recursively and represents `bigint` values as decimal strings. Mapped R-005 and R-006 to tests. Tax, harvest, and debt solvers remain separate planned tasks.
+
+**Verification**
+
+- `npm run typecheck` — the PowerShell script-policy entry failed before execution; `npm.cmd run typecheck` passed and generated route types with no TypeScript errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 3 files and 17 tests.
+- `npm.cmd run test:invariants` — passed, 2 files and 14 tests.
+- `npm.cmd run build` — passed; Next.js 16.4.6 generated static `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit` routes.
+- T-010 acceptance gate — types compile and serializer determinism tests pass.
+- TV-01..TV-15 fixture validation — not run; vector files and the T-002 purity scanner are not present yet.
+
+**Evidence**
+
+- [Core types](../src/core/types.ts), [audit builder and serializer](../src/core/audit/), [tests](../tests/core/audit.test.ts), and [traceability](TRACEABILITY.md).

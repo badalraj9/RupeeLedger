@@ -1,0 +1,149 @@
+export type Paise = bigint;
+export type Bps = bigint;
+export type Ppm = bigint;
+export type IsoDate = string;
+
+export type Status = 'OK' | 'ABSTAIN' | 'UNSUPPORTED';
+export type Regime = 'NEW' | 'OLD' | 'COMPARE';
+export type AgeBand = 'BELOW_60' | 'SENIOR' | 'SUPER_SENIOR';
+
+export interface AuditStep {
+  stepId: string;
+  ruleId: string;
+  statuteRef: string | null;
+  description: string;
+  inputs: Record<string, string>;
+  formula: string;
+  result: string;
+  verified: boolean;
+}
+
+export interface Result<T> {
+  status: Status;
+  reason?: string;
+  result?: T;
+  auditSteps: AuditStep[];
+}
+
+export interface TaxInput {
+  regime: Regime;
+  ageBand: AgeBand;
+  grossSalary: Paise;
+  basicDa: Paise;
+  hraReceived: Paise;
+  rentPaid: Paise;
+  metro: boolean;
+  employerNps: Paise;
+  otherNormalIncome: Paise;
+  stcgEquity: Paise;
+  ltcgEquityGross: Paise;
+  sec123: Paise;
+  sec126: Paise;
+  homeLoanInterest: Paise;
+  surchargeEnabled: boolean;
+  roundingMode: 'NONE' | 'STATUTORY_10';
+}
+
+export interface TaxBreakdown {
+  regime: 'NEW' | 'OLD';
+  normalTaxable: Paise;
+  totalIncome: Paise;
+  slabTax: Paise;
+  rebate: Paise;
+  marginalRelief: Paise;
+  slabTaxAfter: Paise;
+  specialTax: Paise;
+  surcharge: Paise;
+  cess: Paise;
+  totalTax: Paise;
+  effectiveRateBps: Bps;
+}
+
+export interface TaxComparison {
+  new: TaxBreakdown;
+  old: TaxBreakdown;
+  recommended: 'NEW' | 'OLD';
+  savings: Paise;
+}
+
+export interface Lot {
+  lotId: string;
+  instrumentId: string;
+  quantity: bigint;
+  buyDate: IsoDate;
+  costPerUnit: Paise;
+}
+
+export interface FrictionModel {
+  label: string;
+  source: string;
+  asOfDate: IsoDate;
+  illustrative: boolean;
+  sttBuy: Ppm;
+  sttSell: Ppm;
+  exchangeBoth: Ppm;
+  stampBuy: Ppm;
+  gstOnExchange: Bps;
+  flatPerOrder: Paise;
+}
+
+export interface HarvestInput {
+  lots: Lot[];
+  prices: Record<string, Paise>;
+  sellDate: IsoDate;
+  realized: { stcg: Paise; ltcg: Paise; stcl: Paise; ltcl: Paise };
+  tax: TaxInput;
+  friction: FrictionModel;
+}
+
+export interface HarvestPlan {
+  sells: Array<{ instrumentId: string; units: bigint }>;
+  perLot: Array<{
+    lotId: string;
+    unitsSold: bigint;
+    gain: Paise;
+    term: 'ST' | 'LT';
+  }>;
+  taxBefore: Paise;
+  taxAfter: Paise;
+  friction: Paise;
+  netBenefit: Paise;
+  carryForward: { stcl: Paise; ltcl: Paise };
+  warnings: string[];
+}
+
+export interface Loan {
+  loanId: string;
+  principal: Paise;
+  annualRate: Bps;
+  startDate: IsoDate;
+  emiDay: bigint;
+  tenureMonths: bigint;
+  rateChanges: Array<{ from: IsoDate; annualRate: Bps }>;
+  emi?: Paise;
+}
+
+export interface LoanSchedule {
+  rows: Array<{
+    date: IsoDate;
+    opening: Paise;
+    interest: Paise;
+    principal: Paise;
+    prepay: Paise;
+    closing: Paise;
+  }>;
+  totalInterest: Paise;
+  payoffDate: IsoDate;
+}
+
+export interface ScenarioComparison {
+  horizon: IsoDate;
+  tenureReduction: {
+    totalInterest: Paise;
+    payoffDate: IsoDate;
+    netPosition: Paise;
+  };
+  emiReduction: { totalInterest: Paise; newEmi: Paise; netPosition: Paise };
+  indexDeployment: { gross: Paise; taxOnExit: Paise; netPosition: Paise };
+  winner: 'TENURE' | 'EMI' | 'INDEX';
+}
