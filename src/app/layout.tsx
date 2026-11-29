@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <span className="text-[0.625rem] font-semibold tracking-[0.13em] text-muted-ink uppercase">Tax year</span>{" "}
                 <span className="font-mono text-[0.8125rem] font-medium tabular-nums">2026–27</span>
               </p>
-              <p className="ledger-disclaimer justify-self-end text-[0.625rem] font-bold tracking-[0.12em] text-plum sm:text-xs">NOT TAX ADVICE</p>
+              <p className="justify-self-end text-[0.6875rem] font-medium tracking-[0.08em] text-muted-ink">NOT TAX ADVICE</p>
             </header>
             {children}
           </div>

@@ -14,8 +14,8 @@ describe("ledger workspace", () => {
     expect(html).toContain("NOT TAX ADVICE");
     expect(html.match(/<nav\b/g)).toHaveLength(1);
     expect(html).toContain("No salary entered");
-    expect(html).toContain("Estimate unavailable");
-    expect(html).toContain("Tax calculations are unavailable in this build.");
+    expect(html.match(/Estimate unavailable/g)).toHaveLength(1);
+    expect(html).toMatch(/<p class="[^"]*">Estimate unavailable<\/p>/);
     expect(html).not.toMatch(/<(button|input|select)\b/);
   });
 

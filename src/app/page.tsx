@@ -28,9 +28,9 @@ export default function Home() {
           <h1 id="estimate-title" className="text-xs font-bold tracking-[0.17em] text-plum uppercase md:text-sm">
             Estimated tax
           </h1>
-          <Stat announcement="Estimate unavailable"><span className="ledger-currency">₹</span>—</Stat>
-          <p className="ledger-estimate-status w-fit max-w-[29ch] font-ledger text-base leading-tight font-semibold text-plum md:text-lg">
-            Tax calculations are unavailable in this build.
+          <Stat><span aria-hidden="true"><span className="ledger-currency">₹</span>—</span></Stat>
+          <p className="text-xs leading-normal text-muted-ink md:text-sm">
+            Estimate unavailable
           </p>
         </section>
       </main>

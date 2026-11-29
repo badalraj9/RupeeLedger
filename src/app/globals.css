@@ -68,12 +68,6 @@
     content: "";
   }
 
-  .ledger-disclaimer {
-    padding: 0.12rem 0.35rem;
-    border: 1px solid rgb(96 57 63 / 0.52);
-    background-color: var(--color-sheet);
-  }
-
   .ledger-header > :first-child {
     grid-column: 1 / -1;
   }
@@ -167,12 +161,6 @@
     background-color: rgb(237 216 182 / 0.1);
   }
 
-  .ledger-estimate-status {
-    padding: 0.45rem 0.68rem;
-    border: 3px double rgb(102 61 65 / 0.56);
-    background-color: #f8ead4;
-  }
-
   .ledger-headline {
     margin-block: 0.4rem 0.75rem;
     font-size: clamp(4.75rem, 11vw, 8.5rem);
@@ -199,7 +187,7 @@
   }
 
   .ledger-dock {
-    bottom: calc(1rem + env(safe-area-inset-bottom));
+    bottom: calc(1.25rem + env(safe-area-inset-bottom));
     border: 1px solid #a8876f;
     border-block-end-color: #87634e;
     background-color: #ceae8b;
@@ -359,15 +347,11 @@
       margin-block-end: 0.5rem;
       font-size: 4.25rem;
     }
-
-    .ledger-estimate-status {
-      padding-block: 0.32rem;
-    }
   }
 
   @media (min-width: 23rem) {
     .ledger-dock {
-      bottom: calc(1.25rem + env(safe-area-inset-bottom));
+      bottom: calc(1.5rem + env(safe-area-inset-bottom));
     }
   }
 
@@ -402,10 +386,6 @@
       background-color: #f8ead4;
     }
 
-    .ledger-disclaimer {
-      padding: 0.28rem 0.55rem;
-    }
-
     .ledger-content {
       grid-template-columns: minmax(0, 0.41fr) minmax(0, 0.59fr);
       gap: clamp(1.5rem, 3.3vw, 3.5rem);
@@ -428,7 +408,7 @@
     }
 
     .ledger-dock {
-      bottom: calc(2.75rem + env(safe-area-inset-bottom));
+      bottom: calc(3rem + env(safe-area-inset-bottom));
     }
 
     .ledger-dock-item {
