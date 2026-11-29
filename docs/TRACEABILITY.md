@@ -2,6 +2,7 @@
 
 | Requirement | Verification |
 | --- | --- |
+| R-004: Pure ISO civil-date arithmetic | [Civil date tests](../tests/core/civil.test.ts) cover known day indices, leap-year day counts, month-end clamping, strict comparison, and invalid input. |
 | R-002: Symmetric half-even division and zero-denominator error | [Math tests](../tests/core/math.test.ts) cover positive and negative ties, signed denominators, zero denominator, and 10,000 seeded properties. |
 | R-003: Basis-point and parts-per-million application | [Math tests](../tests/core/math.test.ts) cover half-even rate cases and 10,000 seeded agreement properties. |
 | R-005: Stable audit-step order | [Audit builder tests](../tests/core/audit.test.ts) verify insertion order and defensive copies. |
