@@ -462,7 +462,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Unavailable |
 | Model and effort fit | The plan assigns STRONG and HIGH to rounding because errors propagate into every calculation. The actual picker selections could not be verified. |
 | Verdict | ACCEPTED |
-| Commit(s) | Pending |
+| Commit(s) | `4ec8c0c0d8e2a7397b42818a4caa4f49e1c47db8` |
 
 **Outcome** — Implemented symmetric half-even division for signed numerators and denominators, a named `DivisionByZero` error, and basis-point and parts-per-million application through the shared rounding helper. Added fixed-seed properties with 10,000 cases each and installed `fast-check` as a development dependency.
 
