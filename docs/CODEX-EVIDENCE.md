@@ -7,11 +7,11 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | Stage | What it covers | Progress summary | Evidence |
 | --- | --- | --- | --- |
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
-| 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and instructed agents to tick a task only after its gate, checks, and commit are complete. | [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md), [Build plan](03-BUILD-PLAN.md) |
+| 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Added the T-020 new-regime slab function using SPR-01 data; T-021 is blocked because the required cess rate is absent from the statutory parameter register. | [E-022](#e-022--log-t-021-cess-parameter-blocker), [E-021](#e-021--implement-new-regime-slab-tax), [E-017](#e-017--add-statutory-parameter-data) |
-| 5. Test | Exact vectors, property tests, and invariants | All 15 vector fixtures validate, and new-regime slab tests pass at every boundary and in each taxed band. | [E-021](#e-021--implement-new-regime-slab-tax), [E-019](#e-019--transcribe-and-validate-mandatory-vectors), [E-018](#e-018--add-core-purity-scanning) |
-| 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax` using the statutory register and verified cess data; no frontend files changed. | [E-023](#e-023--implement-new-regime-tax-engine), [E-021](#e-021--implement-new-regime-slab-tax), [E-017](#e-017--add-statutory-parameter-data) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021 passes all 11 required new-regime tax vectors with exact paise intermediates and totals. | [E-023](#e-023--implement-new-regime-tax-engine), [E-021](#e-021--implement-new-regime-slab-tax), [E-019](#e-019--transcribe-and-validate-mandatory-vectors) |
+| 6. Review | Findings, statutory verification, and fixes | The cess rate now has primary-source verification; broader statutory review and independent code review remain pending. | [E-023](#e-023--implement-new-regime-tax-engine), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -695,3 +695,39 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [SRS statutory register](01-SRS.md#0-statutory-parameters-register), [SRS tax calculation §3.5](01-SRS.md#35-cess-and-total), [statutory parameter data](../src/core/params/index.ts), and [agent invariants](../AGENTS.md#3-non-negotiable-invariants).
+
+### Correction to E-022 (2026-11-29 IST)
+
+- The user authorized appending the missing cess parameter to the statutory register. The official Finance Act, 2026, section 3 confirms a 4% cess on income-tax plus applicable surcharge. T-021 was retried and accepted as E-023; its implementation commit is `cb72811`.
+
+### E-023 — Implement new-regime tax engine
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 2. Plan, 4. Build, 5. Test, 6. Review |
+| Task | T-021 — NEW `computeTax` |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH to statutory tax logic; the exact effort selection was not exposed. |
+| Verdict | ACCEPTED |
+| Commit(s) | `cb72811` |
+
+**Outcome** — Added pure NEW-regime `computeTax` with standard deduction, the SPR-07 employer NPS cap, equity special-rate tax, total-income rebate, slab-only marginal relief, cess, effective rate, stable summary audit data, and explicit unsupported results for surcharge, statutory rounding, and unimplemented regimes. Appended primary-verified SPR-13 (400 bps) to the SRS and parameter data. Added exact tests for TV-01..TV-06, TV-08, and TV-10..TV-13, plus unsupported-mode checks. No frontend files were changed.
+
+**Verification**
+
+- Official primary source — the [Finance Act, 2026, section 3](https://egazette.gov.in/WriteReadData/2026/271439.pdf) confirms the 4% cess on income-tax plus applicable surcharge for TY 2026-27.
+- `npm.cmd run test -- tests/core/tax-compute.test.ts tests/core/params.test.ts` — passed, 2 files and 18 tests.
+- `npm.cmd run typecheck` — passed; Next.js generated route types and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 10 files and 81 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 9 source files, and 4 files with 22 invariant tests passed.
+- Initial sandboxed `npm.cmd run build` — failed with `EPERM` creating a `.next` route directory; elevated retry passed and generated `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- `git diff --check` and `git diff --cached --check` — passed.
+- T-021 acceptance gate — all 11 required vectors pass at exact paise totals and expected intermediates; T-021 is checked in `BUILD.md` after implementation commit `cb72811`.
+
+**Evidence**
+
+- [SRS statutory register](01-SRS.md#0-statutory-parameters-register), [parameter data](../src/core/params/index.ts), [tax engine](../src/core/tax/compute.ts), [tax vector tests](../tests/core/tax-compute.test.ts), and [traceability](TRACEABILITY.md).
