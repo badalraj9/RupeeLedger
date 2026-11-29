@@ -8,9 +8,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | --- | --- | --- | --- |
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
-| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Gave the engraved household card a layered paper edge and a recessed salary inset. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-008](#e-008--engrave-the-household-card-and-refine-the-dock), [E-009](#e-009--give-the-household-card-a-paper-finish) |
-| 4. Build | Implementation of the calculation engines and interface | Added three static status pages and a glass droplet that travels between views within the stationary dock. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-009](#e-009--give-the-household-card-a-paper-finish), [E-010](#e-010--make-the-glass-droplet-travel-between-views) |
-| 5. Test | Exact vectors, property tests, and invariants | Twelve scaffold and UI checks passed, and Chromium verified dock travel and navigation with zero post-load requests at three viewport sizes. | [E-009](#e-009--give-the-household-card-a-paper-finish), [E-010](#e-010--make-the-glass-droplet-travel-between-views), [UI traceability](TRACEABILITY.md) |
+| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Extended the engraved paper style into the header, salary records, and estimate notice. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-009](#e-009--give-the-household-card-a-paper-finish), [E-011](#e-011--raise-the-dock-and-refract-the-glass-droplet) |
+| 4. Build | Implementation of the calculation engines and interface | Raised the stationary dock and added a refractive glass droplet that travels between the four static views. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-010](#e-010--make-the-glass-droplet-travel-between-views), [E-011](#e-011--raise-the-dock-and-refract-the-glass-droplet) |
+| 5. Test | Exact vectors, property tests, and invariants | Thirteen scaffold and UI checks passed, and Chromium verified rendered refraction, dock clearance, and motion at four viewport sizes. | [E-010](#e-010--make-the-glass-droplet-travel-between-views), [E-011](#e-011--raise-the-dock-and-refract-the-glass-droplet), [UI traceability](TRACEABILITY.md) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -337,3 +337,31 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Dock styles](../src/app/globals.css), [workspace navigation](../src/ui/components/WorkspaceDock.tsx), [droplet motion](../src/ui/components/useDockDroplet.ts), [workspace invariants](../tests/invariants/workspace.test.tsx), and [UI traceability](TRACEABILITY.md).
+
+### E-011 — Raise the dock and refract the glass droplet
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 3. Design, 4. Build, 5. Test |
+| Task | T-040 — Tailwind tokens and terminal primitives |
+| Codex surface | Codex desktop with shell and Chromium viewport checks |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The build plan assigns FAST and LOW to UI layout and presentation. The actual picker values could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | `a59f3e2185171c702997f06709d00a5ccdfb6821` |
+
+**Outcome** — Removed active and hover underlines from the dock, raised its layered rail above the engraved perimeter on desktop, and used a local displacement map to refract rail detail through the moving droplet. Addressed the annotated workspace areas with a centered tax-year plate, ruled salary and disclosure rows, and a stamped notice for the unavailable estimate.
+
+**Verification**
+
+- `npm run typecheck` and `npm run lint` — passed with no errors or warnings.
+- `npm run test` and `npm run test:invariants` — passed. Two files and thirteen tests per command, including a check that the dock mounts one refraction filter with a local map.
+- `npm run build` — passed. Next.js 16.4.6 with Webpack exported `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- Chromium — at 1280 × 820, the annotated 986 × 678, 390 × 844, and 320 × 640, verified no dock underlines, visible keyboard focus, spring travel, reduced motion, no horizontal overflow, and zero post-load requests while switching views.
+- Compared the rendered lens with a blur-only control at each width and observed displaced rail pixels. The rail bottom had 44 px clearance on desktop and 20 px or 16 px on mobile, and the estimate notice stayed clear of the rail. Verified the centered desktop header plate and visible salary status.
+
+**Evidence**
+
+- [Workspace styles](../src/app/globals.css), [dock filter](../src/ui/components/WorkspaceDock.tsx), [workspace invariants](../tests/invariants/workspace.test.tsx), [UI traceability](TRACEABILITY.md), and [Filter Effects displacement map](https://www.w3.org/TR/filter-effects-1/#feDisplacementMapElement).
