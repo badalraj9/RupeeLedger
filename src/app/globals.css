@@ -152,15 +152,6 @@
     border-block-end: 1px solid rgb(116 87 73 / 0.39);
   }
 
-  .ledger-household .ledger-disclosure {
-    border-inline: 1px solid rgb(116 87 73 / 0.33);
-    background-color: rgb(237 216 182 / 0.24);
-  }
-
-  .ledger-household .ledger-disclosure + .ledger-disclosure {
-    background-color: rgb(237 216 182 / 0.1);
-  }
-
   .ledger-headline {
     margin-block: 0.4rem 0.75rem;
     font-size: clamp(4.75rem, 11vw, 8.5rem);
@@ -311,6 +302,83 @@
     background-color: color-mix(in srgb, var(--color-plum) 15%, transparent);
   }
 
+  .ledger-disclosure-tab {
+    border: 1px solid #b99c84;
+    border-block-end-color: #9d7b65;
+    border-radius: 0.15rem 0.65rem 0.65rem 0.15rem;
+    background-color: #f9ecd5;
+  }
+
+  .ledger-disclosure-tab + .ledger-disclosure-tab {
+    margin-block-start: 0.375rem;
+  }
+
+  .ledger-disclosure-tab > summary {
+    position: relative;
+    border-radius: inherit;
+  }
+
+  .ledger-disclosure-tab > summary::before {
+    position: absolute;
+    inset-block: 0.3rem;
+    inset-inline-start: 0.25rem;
+    inline-size: 0.3rem;
+    border-inline: 1px solid #b08a73;
+    background-color: #ecdbbf;
+    content: "";
+  }
+
+  .ledger-disclosure-tab > summary::after {
+    display: none;
+  }
+
+  .ledger-disclosure-tab > summary:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .ledger-disclosure-tab[open] > summary {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .ledger-disclosure-tab > div {
+    margin-inline: 1rem 0.65rem;
+    border-block-start: 1px solid rgb(116 87 73 / 0.3);
+  }
+
+  .ledger-disclosure-seal {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.55rem;
+    block-size: 1.55rem;
+    border: 3px double #8d6758;
+    border-radius: 50%;
+    background-color: #f1dfc2;
+  }
+
+  .ledger-disclosure-seal::before,
+  .ledger-disclosure-seal::after {
+    grid-area: 1 / 1;
+    border-radius: 1px;
+    background-color: currentColor;
+    content: "";
+  }
+
+  .ledger-disclosure-seal::before {
+    inline-size: 0.5rem;
+    block-size: 1.5px;
+  }
+
+  .ledger-disclosure-seal::after {
+    inline-size: 1.5px;
+    block-size: 0.5rem;
+  }
+
+  .ledger-disclosure-tab[open] .ledger-disclosure-seal::after {
+    scale: 1 0;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .ledger-disclosure > summary {
       transition: background-color 140ms ease-out, color 140ms ease-out;
@@ -318,6 +386,10 @@
 
     .ledger-disclosure > summary::after {
       transition: rotate 160ms ease-out;
+    }
+
+    .ledger-disclosure-seal::after {
+      transition: scale 140ms ease-out;
     }
 
     @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) and selector(::details-content) {

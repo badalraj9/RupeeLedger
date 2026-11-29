@@ -63,6 +63,15 @@ describe("ledger workspace", () => {
     expect(html).toContain("Slab tax");
   });
 
+  it("uses ledger tabs with decorative state marks for both household disclosures", () => {
+    const html = renderToStaticMarkup(<Home />);
+
+    expect(html.match(/class="ledger-disclosure ledger-disclosure-tab /g)).toHaveLength(2);
+    expect(html.match(/<span aria-hidden="true" class="ledger-disclosure-seal"/g)).toHaveLength(2);
+    expect(html).toMatch(/<summary[^>]*>Capital gains<span/);
+    expect(html).toMatch(/<summary[^>]*>Deductions and other income<span/);
+  });
+
   it("links each view, marks the current one, and renders one shared droplet", () => {
     const html = renderToStaticMarkup(<WorkspaceDock active="Harvest" />);
 

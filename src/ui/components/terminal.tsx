@@ -15,7 +15,7 @@ export function Panel({
 
   return (
     <section aria-labelledby={titleId} className={className}>
-      <div className={`px-4 py-5 max-[22rem]:py-4 sm:px-6 lg:px-7 lg:py-7 ${engraved ? "ledger-household" : "rounded-2xl border-[6px] border-double border-plum/85 bg-sheet lg:border-[8px]"}`}>
+      <div className={`px-4 py-5 max-[22rem]:py-4 sm:px-6 lg:px-7 lg:py-7 ${engraved ? "ledger-household pb-[1.625rem] max-[22rem]:pb-5 lg:pb-[2.125rem]" : "rounded-2xl border-[6px] border-double border-plum/85 bg-sheet lg:border-[8px]"}`}>
         <h2 id={titleId} className="mb-4 font-ledger text-[1.375rem] leading-tight font-semibold text-plum lg:mb-5 lg:text-[1.85rem]">{title}</h2>
         {children}
       </div>
@@ -58,15 +58,20 @@ export function Table({
 export function TraceTree({
   label,
   className,
+  indexTab = false,
   children,
 }: {
   label: string;
   className?: string;
+  indexTab?: boolean;
   children: ReactNode;
 }) {
   return (
-    <details className={`ledger-disclosure border-y border-rule ${className ?? ""}`}>
-      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-2 py-3 text-sm font-semibold text-plum">{label}</summary>
+    <details className={`ledger-disclosure ${indexTab ? "ledger-disclosure-tab" : "border-y border-rule"} ${className ?? ""}`}>
+      <summary className={`flex min-h-12 cursor-pointer items-center justify-between py-3 text-sm font-semibold text-plum ${indexTab ? "gap-2.5 ps-4 pe-2.5" : "gap-3 px-2"}`}>
+        {label}
+        {indexTab && <span aria-hidden="true" className="ledger-disclosure-seal" />}
+      </summary>
       <div className="px-2 pt-1 pb-4 text-sm leading-relaxed text-muted-ink">{children}</div>
     </details>
   );
