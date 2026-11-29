@@ -7,7 +7,6 @@
   --color-plum: #42152d;
   --color-muted-ink: #66564f;
   --color-rule: #b9a39b;
-  --color-stamp: #ead9dc;
   --font-ledger: Georgia, "Times New Roman", serif;
 }
 
@@ -49,27 +48,40 @@
     padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   }
 
+  .ledger-dock-item {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 0.65rem;
+  }
+
   @media (min-width: 48rem) {
     .ledger-perimeter::before {
       position: absolute;
       z-index: -1;
       inset: 0;
-      border: clamp(2.75rem, 6vw, 6rem) solid transparent;
+      border: clamp(3.75rem, 8.4vw, 8rem) solid transparent;
       border-image: url("/art/frame.webp") 222 stretch;
+      filter: contrast(1.15);
       mix-blend-mode: darken;
       pointer-events: none;
       content: "";
     }
 
     .ledger-result {
-      min-block-size: 24rem;
+      min-block-size: clamp(25rem, calc(100dvh - 19rem), 39rem);
     }
 
     .ledger-result::before {
-      inset: -0.75rem -1rem 0 0;
+      inset: 0 -2.25rem 0 -0.5rem;
       background-image: url("/art/mural-desktop.webp");
-      background-position: right center;
-      opacity: 0.44;
+      background-position: right bottom;
+      opacity: 0.54;
+    }
+
+    .ledger-dock-item {
+      min-block-size: 3rem;
+      padding-inline: 1.1rem;
     }
   }
 

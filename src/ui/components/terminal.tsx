@@ -13,7 +13,7 @@ export function Panel({
 
   return (
     <section aria-labelledby={titleId} className={className}>
-      <div className="rounded-[1.1rem] border-4 border-double border-plum/65 px-4 py-5 sm:px-6 sm:py-6">
+      <div className="rounded-[1.1rem] border-[5px] border-double border-plum/80 px-4 py-5 sm:px-6 sm:py-6">
         <h2 id={titleId} className="mb-2 text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
         {children}
       </div>
@@ -53,9 +53,17 @@ export function Table({
   );
 }
 
-export function TraceTree({ label, children }: { label: string; children: ReactNode }) {
+export function TraceTree({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <details className="border-y border-rule py-2.5">
+    <details className={`border-y border-rule py-3 ${className ?? ""}`}>
       <summary className="cursor-pointer font-medium text-plum underline-offset-4 hover:underline">{label}</summary>
       <div className="mt-3 pl-4">{children}</div>
     </details>

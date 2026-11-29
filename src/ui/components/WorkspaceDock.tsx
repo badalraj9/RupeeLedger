@@ -13,7 +13,7 @@ export function WorkspaceDock({
   return (
     <nav
       aria-label="Workspace views"
-      className="ledger-dock fixed left-1/2 z-10 max-w-[calc(100%-1rem)] -translate-x-1/2 rounded-full border border-plum/40 bg-sheet px-1.5 py-1.5"
+      className="ledger-dock fixed left-1/2 z-10 max-w-[calc(100%-1rem)] -translate-x-1/2 rounded-full border border-plum/55 bg-paper p-1.5 md:px-2"
     >
       <ul className="flex items-center justify-center gap-0.5 sm:gap-1">
         {views.map((view) => {
@@ -25,12 +25,12 @@ export function WorkspaceDock({
                   aria-current={view === active ? "page" : undefined}
                   prefetch={false}
                   href={href}
-                  className="flex min-h-11 items-center rounded-full px-2.5 text-sm font-medium text-plum underline-offset-4 hover:underline aria-[current=page]:bg-stamp aria-[current=page]:font-bold sm:px-4"
+                  className="ledger-dock-item rounded-full border border-transparent text-sm font-medium text-plum underline-offset-4 hover:underline aria-[current=page]:border-plum/50 aria-[current=page]:bg-sheet aria-[current=page]:font-bold md:text-base"
                 >
                   {view}
                 </Link>
               ) : (
-                <span role="link" aria-disabled="true" className="flex min-h-11 items-center px-2.5 text-sm text-muted-ink sm:px-4">
+                <span role="link" aria-disabled="true" className="ledger-dock-item text-sm text-muted-ink md:text-base">
                   {view}<span className="sr-only"> unavailable</span>
                 </span>
               )}
