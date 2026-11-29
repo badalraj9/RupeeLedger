@@ -9,7 +9,7 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and instructed agents to tick a task only after its gate, checks, and commit are complete. | [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md), [Build plan](03-BUILD-PLAN.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Added the T-020 new-regime slab function using SPR-01 data; full tax, harvesting, and debt engines remain scheduled. | [E-021](#e-021--implement-new-regime-slab-tax), [E-017](#e-017--add-statutory-parameter-data), [E-016](#e-016--implement-civil-date-arithmetic) |
+| 4. Build | Implementation of the calculation engines and interface | Added the T-020 new-regime slab function using SPR-01 data; T-021 is blocked because the required cess rate is absent from the statutory parameter register. | [E-022](#e-022--log-t-021-cess-parameter-blocker), [E-021](#e-021--implement-new-regime-slab-tax), [E-017](#e-017--add-statutory-parameter-data) |
 | 5. Test | Exact vectors, property tests, and invariants | All 15 vector fixtures validate, and new-regime slab tests pass at every boundary and in each taxed band. | [E-021](#e-021--implement-new-regime-slab-tax), [E-019](#e-019--transcribe-and-validate-mandatory-vectors), [E-018](#e-018--add-core-purity-scanning) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
@@ -669,3 +669,29 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [SRS §3.2](01-SRS.md#32-slab-function), [SPR-01 data](../src/core/params/index.ts), [slab implementation](../src/core/tax/slabs.ts), [slab tests](../tests/core/tax-slabs.test.ts), [Income-tax Act 2025 section 202](https://wmstatic-prd.incometaxindia.gov.in/web/guest/w/section-202-78), and [Finance Act 2026 memorandum](https://www.indiabudget.gov.in/doc/memo.pdf).
+
+### E-022 — Log T-021 cess parameter blocker
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 2. Plan, 4. Build |
+| Task | T-021 — NEW `computeTax` |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH to statutory tax logic; the effort selection was not exposed. |
+| Verdict | BLOCKED |
+| Commit(s) | Pending |
+
+**Outcome** — No implementation files were changed. SRS §3.5 requires 4% cess (`400` basis points), but SRS §0 has no cess register row and `src/core/params/index.ts` exposes no cess parameter. AGENTS.md INV-06 prohibits hardcoding statutory rates. T-021 and its BUILD.md checkbox remain blocked until the architect authorizes a register entry and status.
+
+**Verification**
+
+- Inspected SRS §§0 and 3.5, `src/core/params/index.ts`, and AGENTS.md INV-06; the missing cess parameter is confirmed.
+- Required code checks were not run because implementation did not begin.
+- No frontend files were changed.
+
+**Evidence**
+
+- [SRS statutory register](01-SRS.md#0-statutory-parameters-register), [SRS tax calculation §3.5](01-SRS.md#35-cess-and-total), [statutory parameter data](../src/core/params/index.ts), and [agent invariants](../AGENTS.md#3-non-negotiable-invariants).
