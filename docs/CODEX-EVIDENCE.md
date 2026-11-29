@@ -9,7 +9,7 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Documented the engraved frame, two-column workspace, bottom dock, and interactive tax-cliff demo. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-004](#e-004--integrate-the-frame-and-mural) |
-| 4. Build | Implementation of the calculation engines and interface | Exported the static workspace with the local rosette, engraved frame, and responsive mural. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-004](#e-004--integrate-the-frame-and-mural) |
+| 4. Build | Implementation of the calculation engines and interface | Refined the static rupee-note workspace against the visual reference, including the salary panel, frame, mural, and dock. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-005](#e-005--refine-the-workspace-against-the-reference) |
 | 5. Test | Exact vectors, property tests, and invariants | Verified the scaffold, accessible UI primitives, and responsive artwork in the exported app. | [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-004](#e-004--integrate-the-frame-and-mural) |
 | 6. Review | Findings, statutory verification, and fixes | — | — |
 | 7. Ship | Release, demo path, and verification of the shipped app | — | — |
@@ -170,3 +170,29 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Artwork exports](../public/art), [artwork styles](../src/app/globals.css), and [workspace shell run](#e-003--build-the-rupee-note-workspace-shell).
+
+### E-005 — Refine the workspace against the reference
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 3. Design, 4. Build, 5. Test |
+| Task | T-040 — Tailwind tokens and terminal primitives |
+| Codex surface | Codex desktop with shell and in-app browser |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and LOW to layout work. The actual picker values could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | `4b6040f30037f79576e966ecfddf8ef3302b7cba` |
+
+**Outcome** — Increased the frame contrast and corner size, extended the mural down and right behind the result, separated the salary display from the expandable household sections, and increased the desktop dock size. The workspace communicates that tax calculations are unavailable. Presets, import/export, and engine-backed inputs and results remain scheduled for later tasks.
+
+**Verification**
+
+- `npm run typecheck`, `npm run lint`, and `npm run build` — passed.
+- `npm run test` and `npm run test:invariants` — passed. Two files and seven tests in each run.
+- Local browser — the desktop workspace fit within a 1280 × 820 viewport without scrolling. The dock remained visible with no horizontal overflow at 390 px and 320 px. Enter opened and closed the Capital gains disclosure.
+
+**Evidence**
+
+- [Workspace page](../src/app/page.tsx), [layout styles](../src/app/globals.css), and [artwork integration](#e-004--integrate-the-frame-and-mural).
