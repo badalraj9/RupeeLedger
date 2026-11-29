@@ -27,6 +27,14 @@ describe("ledger workspace", () => {
     expect(html).toContain("Salaried household</h2>");
   });
 
+  it("limits the engraved treatment to the household card", () => {
+    const workspace = renderToStaticMarkup(<Home />);
+    const standardPanel = renderToStaticMarkup(<Panel title="Audit">Calculation steps</Panel>);
+
+    expect(workspace.match(/\bledger-household\b/g)).toHaveLength(1);
+    expect(standardPanel).not.toContain("ledger-household");
+  });
+
   it("provides a spoken label for an unavailable amount", () => {
     const html = renderToStaticMarkup(<Stat announcement="Estimate unavailable">₹—</Stat>);
 

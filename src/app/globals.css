@@ -84,15 +84,28 @@
   .ledger-household {
     position: relative;
     isolation: isolate;
-    border: 1px solid var(--color-rule);
-    border-radius: 0.375rem;
-    background-color: var(--color-sheet);
+    border: 1px solid #977863;
+    border-radius: 0.5rem;
+    background-color: #c6a584;
+  }
+
+  .ledger-household::after {
+    position: absolute;
+    z-index: -2;
+    inset: 0 0.1875rem 0.3125rem 0;
+    border: 1px solid #d0b79b;
+    border-block-start-color: #fff9e9;
+    border-inline-start-color: #fff9e9;
+    border-radius: 0.4375rem;
+    background-color: #fbefda;
+    pointer-events: none;
+    content: "";
   }
 
   .ledger-household::before {
     position: absolute;
     z-index: -1;
-    inset: 0.125rem;
+    inset: 0.0625rem 0.25rem 0.375rem 0.0625rem;
     border: clamp(2rem, 4vw, 3.25rem) solid transparent;
     border-image: url("/art/frame.webp") 222 stretch;
     mix-blend-mode: darken;
@@ -100,8 +113,13 @@
     content: "";
   }
 
-  .ledger-salary {
-    border: 3px double color-mix(in srgb, var(--color-plum) 56%, var(--color-sheet));
+  .ledger-household .ledger-salary {
+    border: 3px double #ad8b70;
+    border-block-start-color: #745749;
+    border-inline-start-color: #745749;
+    border-block-end-color: #c3a383;
+    border-inline-end-color: #c3a383;
+    background-color: #f1e1c5;
   }
 
   .ledger-headline {
@@ -297,7 +315,8 @@
     .ledger-dock,
     .ledger-perimeter::before,
     .ledger-result::before,
-    .ledger-household::before {
+    .ledger-household::before,
+    .ledger-household::after {
       display: none;
     }
   }

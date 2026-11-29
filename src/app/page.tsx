@@ -6,7 +6,7 @@ export default function Home() {
     <>
       <main className="ledger-content grid items-start">
         <Panel title="Salaried household" engraved>
-          <dl className="ledger-salary mb-4 rounded-sm bg-paper/50 px-4 py-3 max-[22rem]:mb-3 max-[22rem]:py-2.5 lg:mb-6 lg:px-5 lg:py-3.5">
+          <dl className="ledger-salary mb-4 rounded-sm px-4 py-3 max-[22rem]:mb-3 max-[22rem]:py-2.5 lg:mb-6 lg:px-5 lg:py-3.5">
             <dt className="text-xs font-semibold tracking-[0.09em] text-muted-ink uppercase">Annual salary</dt>
             <dd className="ledger-amount mt-2 text-[clamp(2.5rem,5vw,4rem)]">
               <span aria-hidden="true"><span className="ledger-currency">₹</span>—</span><span className="sr-only">No salary entered</span>
