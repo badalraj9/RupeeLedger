@@ -8,9 +8,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | --- | --- | --- | --- |
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
-| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Documented the proposed rupee-note identity, single-screen layout, and interactive tax-cliff demo. | [Design DNA discussion](codex-evidence/prompts/design-dna.md) |
-| 4. Build | Implementation of the calculation engines and interface | Built and exported the static Next.js scaffold locally. | [E-002](#e-002--build-and-verify-the-static-scaffold) |
-| 5. Test | Exact vectors, property tests, and invariants | The initial suite verifies static export configuration and strict TypeScript. | [E-002 verification](#e-002--build-and-verify-the-static-scaffold) |
+| 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Documented the engraved frame, two-column workspace, bottom dock, and interactive tax-cliff demo. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-004](#e-004--integrate-the-frame-and-mural) |
+| 4. Build | Implementation of the calculation engines and interface | Exported the static workspace with the local rosette, engraved frame, and responsive mural. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-004](#e-004--integrate-the-frame-and-mural) |
+| 5. Test | Exact vectors, property tests, and invariants | Verified the scaffold, accessible UI primitives, and responsive artwork in the exported app. | [E-003](#e-003--build-the-rupee-note-workspace-shell), [E-004](#e-004--integrate-the-frame-and-mural) |
 | 6. Review | Findings, statutory verification, and fixes | — | — |
 | 7. Ship | Release, demo path, and verification of the shipped app | — | — |
 | 8. Automate | CI, traceability, and repeatable checks | — | — |
@@ -117,3 +117,56 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 
 - [Verification script](../scripts/verify.sh) and [scaffold tests](../tests/invariants/scaffold.test.ts).
 - [Next.js Webpack flags](https://nextjs.org/docs/app/api-reference/cli/next) and [Tailwind's Next.js integration](https://tailwindcss.com/docs/installation/framework-guides/nextjs).
+
+### E-003 — Build the rupee-note workspace shell
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 3. Design, 4. Build, 5. Test |
+| Task | T-040 — Tailwind tokens and terminal primitives |
+| Codex surface | Codex desktop with shell and in-app browser |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The build plan assigns FAST and LOW to layout work. The actual picker values could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | `e5ca69d2f3df473048db2a390f070e10258c5b03` |
+
+**Outcome** — Applied the user-supplied rupee-note design to the static workspace shell. Added the two-column desktop layout, mobile stacking, bottom dock, local rosette, and accessible Panel, Stat, Table, and TraceTree primitives. The calculator engine and unbuilt dock destinations remain unavailable at this stage.
+
+**Verification**
+
+- `npm run typecheck`, `npm run lint`, and `npm run build` — passed. The static export included the local favicon.
+- `npm run test` and `npm run test:invariants` — passed. Two files, seven tests, including five new workspace tests.
+- Local browser — checked the desktop layout at 1280 px and the mobile layout at 390 px and 320 px. The dock fit without horizontal overflow, and the rosette loaded.
+
+**Evidence**
+
+- [UI specification](02-DESIGN.md#4-ui-specification-rupee-note-workspace), [design DNA](codex-evidence/prompts/design-dna.md), and [workspace tests](../tests/invariants/workspace.test.tsx).
+
+### E-004 — Integrate the frame and mural
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 3. Design, 4. Build, 5. Test |
+| Task | T-040 — Tailwind tokens and terminal primitives |
+| Codex surface | Codex desktop with shell and in-app browser |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The build plan assigns FAST and LOW to layout work. The actual picker values could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | `c2d5aa2a2085f19762a20f213f9275847efa0594` |
+
+**Outcome** — Integrated the replacement frame and street mural supplied by the user. The desktop frame uses sliced corners and edges. The result panel uses separate desktop and mobile WebP sizes generated from the same mural. Adjusted the paper blend after finding a visible seam in the first browser check.
+
+**Verification**
+
+- `npm run typecheck`, `npm run lint`, and `npm run build` — passed.
+- `npm run test` and `npm run test:invariants` — passed. Two files, seven tests in each run.
+- Static export — contained the frame and both mural sizes.
+- Local browser — verified the desktop frame and mural at a 1280 px viewport and the mobile mural at a 390 px viewport. The dock fit and neither view had horizontal overflow.
+
+**Evidence**
+
+- [Artwork exports](../public/art), [artwork styles](../src/app/globals.css), and [workspace shell run](#e-003--build-the-rupee-note-workspace-shell).
