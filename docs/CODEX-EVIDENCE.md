@@ -807,7 +807,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Unavailable |
 | Model and effort fit | The plan assigns STRONG and HIGH to independent tax-vector re-derivation; GPT-6 is the model shown, but the effort and Cloud runtime could not be verified. |
 | Verdict | BLOCKED |
-| Commit(s) | N/A — blocked before acceptance |
+| Commit(s) | `5f6077f` — blocker evidence record; no acceptance commit |
 
 **Outcome** — No scratch re-derivation was run: T-024 explicitly requires a Cloud task, and this session exposes local Codex tools but no Cloud execution surface. The independent comparison and zero-diff gate remain outstanding. No implementation or frontend files were changed, and T-024 remains unchecked in `BUILD.md`.
 
