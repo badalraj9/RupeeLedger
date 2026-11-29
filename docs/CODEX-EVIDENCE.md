@@ -521,7 +521,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Unavailable |
 | Model and effort fit | The plan assigns FAST and MEDIUM to transcription from the SRS register. The actual picker selections could not be verified. |
 | Verdict | ACCEPTED |
-| Commit(s) | `0fc810cf4614b5415f23b7fd07ef2cd7cc688bd5` |
+| Commit(s) | `0fc810cf4614b5415f23b7fd07ef2cd7cc688bd5`, `d70597def39cc7fec4e2e7a702a814bead1d8c20` |
 
 **Outcome** — Added all twelve SPR rows as typed client-side data with IDs, source statuses, and `verified` flags. Statutory amounts use paise and rates use basis points. No sub-section citations are stored for SPR-03; SPR-11 has no invented friction rates because the SRS requires a user-supplied table.
 
@@ -537,3 +537,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Parameter register data](../src/core/params/index.ts), [parameter tests](../tests/core/params.test.ts), and [traceability](TRACEABILITY.md).
+
+### Correction to E-017 (2026-11-29 IST)
+
+- Project status — Updated [README.md](../README.md) to reflect completion of T-010–T-013 and accurately list the remaining scanner, fixture, and solver work. The parameter implementation and verification results are unchanged; the README update is commit `d70597def39cc7fec4e2e7a702a814bead1d8c20`.
