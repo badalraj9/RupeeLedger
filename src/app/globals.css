@@ -2,7 +2,7 @@
 
 @theme {
   --color-paper: #f8efdd;
-  --color-sheet: #fff8e9;
+  --color-sheet: #fbf1de;
   --color-ink: #20191a;
   --color-plum: #42152d;
   --color-muted-ink: #66564f;
@@ -20,7 +20,25 @@
 
 @layer components {
   .ledger-perimeter {
-    border: 4px double var(--color-rule);
+    position: relative;
+    isolation: isolate;
+  }
+
+  .ledger-result {
+    position: relative;
+    isolation: isolate;
+    min-block-size: 15rem;
+  }
+
+  .ledger-result::before {
+    position: absolute;
+    z-index: -1;
+    inset: 2rem -1rem 0 0;
+    background: url("/art/mural-mobile.webp") right bottom / cover no-repeat;
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 80%, transparent);
+    opacity: 0.32;
+    pointer-events: none;
+    content: "";
   }
 
   .ledger-dock {
@@ -31,14 +49,34 @@
     padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   }
 
-  @media (max-width: 47.99rem) {
-    .ledger-perimeter {
-      border: 0;
+  @media (min-width: 48rem) {
+    .ledger-perimeter::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      border: clamp(2.75rem, 6vw, 6rem) solid transparent;
+      border-image: url("/art/frame.webp") 222 stretch;
+      mix-blend-mode: darken;
+      pointer-events: none;
+      content: "";
+    }
+
+    .ledger-result {
+      min-block-size: 24rem;
+    }
+
+    .ledger-result::before {
+      inset: -0.75rem -1rem 0 0;
+      background-image: url("/art/mural-desktop.webp");
+      background-position: right center;
+      opacity: 0.44;
     }
   }
 
   @media print {
-    .ledger-dock {
+    .ledger-dock,
+    .ledger-perimeter::before,
+    .ledger-result::before {
       display: none;
     }
   }

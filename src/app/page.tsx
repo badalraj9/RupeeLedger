@@ -21,7 +21,7 @@ export default function Home() {
             </div>
           </dl>
         </Panel>
-        <section aria-labelledby="estimate-title" className="min-w-0 pb-4 md:col-start-2 md:row-start-1 lg:pt-4">
+        <section aria-labelledby="estimate-title" className="ledger-result min-w-0 pb-4 md:col-start-2 md:row-start-1 lg:pt-4">
           <h1 id="estimate-title" className="text-sm font-semibold tracking-[0.14em] text-plum uppercase">
             Estimated tax
           </h1>
