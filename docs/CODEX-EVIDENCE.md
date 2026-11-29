@@ -651,7 +651,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Unavailable |
 | Model and effort fit | The plan assigns STRONG and HIGH to slab arithmetic because boundary errors propagate; the effort selection was not exposed. |
 | Verdict | ACCEPTED |
-| Commit(s) | Pending |
+| Commit(s) | `8e90f5e` |
 
 **Outcome** — Added pure `slabTaxNew` logic that reads its bands from SPR-01 and applies rates through `applyBps`. Added exact tests for all six cumulative slab tops, five interior values, and income above the final threshold. Updated R-101 traceability. No frontend files were changed.
 

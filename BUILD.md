@@ -23,7 +23,7 @@ Estimates are focused engineering hours. They include implementation, task-speci
 
 ### P2 — New-regime tax engine · 14–24 hours
 
-- [ ] T-020 — Implement `slabTaxNew` and tests at every slab top. **2–4 h**
+- [x] T-020 — Implement `slabTaxNew` and tests at every slab top. **2–4 h**
 - [ ] T-021 — Implement NEW `computeTax`, including deductions, gains, rebate, marginal relief, and cess. **5–8 h**
 - [ ] T-022 — Add audit steps for each tax sub-calculation and snapshot coverage. **2–4 h**
 - [ ] T-023 — Add slab monotonicity, relief-continuity, and cess-identity properties. **3–5 h**
