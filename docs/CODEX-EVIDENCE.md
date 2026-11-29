@@ -196,3 +196,29 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Workspace page](../src/app/page.tsx), [layout styles](../src/app/globals.css), and [artwork integration](#e-004--integrate-the-frame-and-mural).
+
+### E-006 — Reconcile documentation with current progress
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 2. Plan, 3. Design |
+| Task | T-040 — Documentation closeout for the workspace shell |
+| Codex surface | Codex desktop with shell |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | Low effort suits a documentation reconciliation against existing commits and check output. The actual picker values could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | `3d8655bed049da63b1b17a09f12460f7acb2381c` |
+
+**Outcome** — Updated the project status, documented the artwork in use, and replaced fixed evidence ranges in the build plan with task-based references. Filled the eight-stage index with verified progress and pending work. The calculator engines, financial vectors, formal review, CI, and public release remain pending.
+
+**Verification**
+
+- Checked 46 local documentation links and heading references before appending this record.
+- `npm run typecheck`, `npm run lint`, and `npm run build` — passed.
+- `npm run test` and `npm run test:invariants` — passed. Two files and seven tests in each run.
+
+**Evidence**
+
+- [Current project status](../README.md), [evidence mapping](03-BUILD-PLAN.md#4-evidence-mapping-to-the-rubric), and [artwork in use](codex-evidence/prompts/design-dna.md#artwork-in-the-current-build).
