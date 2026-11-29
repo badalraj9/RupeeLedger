@@ -492,7 +492,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Unavailable |
 | Model and effort fit | The plan assigns STRONG and HIGH to calendar boundary logic. The actual picker selections could not be verified. |
 | Verdict | ACCEPTED |
-| Commit(s) | Pending |
+| Commit(s) | `f8b5017377729d8bbe9c0b4e27d577fbf82e1976` |
 
 **Outcome** — Added pure ISO civil-date validation, day indices, signed day differences, strict date ordering, and month addition with target-month clamping. All integer division goes through `divRoundHalfEven` with a floor correction for calendar eras and month indices.
 
