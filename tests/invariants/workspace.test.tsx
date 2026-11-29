@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import RootLayout from "../../src/app/layout";
+import { generateStaticParams } from "../../src/app/[view]/page";
 import Home from "../../src/app/page";
 import { advanceDockSpring } from "../../src/ui/components/dockSpring";
 import { WorkspaceDock } from "../../src/ui/components/WorkspaceDock";
@@ -62,14 +63,20 @@ describe("ledger workspace", () => {
     expect(html).toContain("Slab tax");
   });
 
-  it("marks the current dock route and presents unbuilt views without dead links", () => {
-    const html = renderToStaticMarkup(<WorkspaceDock active="Tax" />);
+  it("links each view, marks the current one, and renders one shared droplet", () => {
+    const html = renderToStaticMarkup(<WorkspaceDock active="Harvest" />);
 
-    expect(html).toContain('aria-current="page"');
-    expect(html).toContain('href="/"');
-    expect(html.match(/<a /g)).toHaveLength(1);
-    expect(html.match(/aria-disabled="true"/g)).toHaveLength(3);
+    expect(html.match(/aria-current="page"/g)).toHaveLength(1);
+    expect(html).toContain('aria-current="page" href="/harvest/"');
+    for (const path of ["/", "/harvest/", "/debt/", "/audit/"]) {
+      expect(html).toContain(`href="${path}"`);
+    }
+    expect(html.match(/<a /g)).toHaveLength(4);
     expect(html.match(/class="ledger-dock-drop" aria-hidden="true"/g)).toHaveLength(1);
+  });
+
+  it("statically exports the three additional workspace views", () => {
+    expect(generateStaticParams()).toEqual([{ view: "harvest" }, { view: "debt" }, { view: "audit" }]);
   });
 });
 

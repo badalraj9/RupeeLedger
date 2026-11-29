@@ -166,13 +166,37 @@
     outline-offset: 2px;
   }
 
-  .ledger-dock-drop {
+  .ledger-dock-drop,
+  .ledger-dock:not([data-drop-positioned]) a[aria-current="page"]::before {
     position: absolute;
     z-index: -1;
-    inset: 1px 3px;
-    border-radius: 46% 54% 50% 50% / 54% 48% 52% 46%;
-    background-color: var(--color-plum);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    border-inline-end-color: rgb(0 0 0 / 0.22);
+    border-block-end-color: rgb(0 0 0 / 0.22);
+    border-radius: 48% 52% 50% 50% / 54% 48% 52% 46%;
+    background-color: rgb(255 255 255 / 0.24);
+    backdrop-filter: blur(4px);
     pointer-events: none;
+  }
+
+  .ledger-dock-drop {
+    display: none;
+    inset-block: 5px;
+    left: 0;
+  }
+
+  .ledger-dock[data-drop-positioned] .ledger-dock-drop {
+    display: block;
+  }
+
+  .ledger-dock:not([data-drop-positioned]) a[aria-current="page"]::before {
+    inset: 0 1px;
+    content: "";
+  }
+
+  .ledger-dock a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
   }
 
   .ledger-disclosure > summary {
@@ -243,12 +267,6 @@
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .ledger-dock-drop {
-      transform: none !important;
-    }
-  }
-
   @media (max-width: 22rem) {
     .ledger-content {
       gap: 1rem;
@@ -308,6 +326,10 @@
     .ledger-dock-item {
       min-block-size: 3rem;
       padding-inline: 1.3rem;
+    }
+
+    .ledger-dock-drop {
+      inset-block: 7px;
     }
   }
 

@@ -1,9 +1,9 @@
-import { WorkspaceDock } from "../ui/components/WorkspaceDock";
+import { Workspace } from "../ui/components/Workspace";
 import { Panel, Stat, TraceTree } from "../ui/components/terminal";
 
 export default function Home() {
   return (
-    <>
+    <Workspace tax={
       <main className="ledger-content grid items-start">
         <Panel title="Salaried household" engraved>
           <dl className="ledger-salary mb-4 rounded-sm px-4 py-3 max-[22rem]:mb-3 max-[22rem]:py-2.5 lg:mb-6 lg:px-5 lg:py-3.5">
@@ -33,7 +33,6 @@ export default function Home() {
           </p>
         </section>
       </main>
-      <WorkspaceDock active="Tax" />
-    </>
+    } />
   );
 }

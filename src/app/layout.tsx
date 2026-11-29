@@ -14,6 +14,10 @@ export const viewport = { viewportFit: "cover" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN">
+      <head>
+        <link rel="preload" as="image" href="/art/mural-desktop.webp" media="(min-width: 48rem)" />
+        <link rel="preload" as="image" href="/art/mural-mobile.webp" media="(width < 48rem)" />
+      </head>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased md:py-3">
         <div className="ledger-perimeter">
           <div className="ledger-sheet mx-auto max-w-[90rem]">
