@@ -9,9 +9,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax` using the statutory register and verified cess data; no frontend files changed. | [E-023](#e-023--implement-new-regime-tax-engine), [E-021](#e-021--implement-new-regime-slab-tax), [E-017](#e-017--add-statutory-parameter-data) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021 passes all 11 required new-regime tax vectors with exact paise intermediates and totals. | [E-023](#e-023--implement-new-regime-tax-engine), [E-021](#e-021--implement-new-regime-slab-tax), [E-019](#e-019--transcribe-and-validate-mandatory-vectors) |
-| 6. Review | Findings, statutory verification, and fixes | The cess rate now has primary-source verification; broader statutory review and independent code review remain pending. | [E-023](#e-023--implement-new-regime-tax-engine), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax` and added T-022's ordered 18-step audit trace; no frontend files changed. | [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [E-023](#e-023--implement-new-regime-tax-engine), [E-021](#e-021--implement-new-regime-slab-tax) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, and T-022 snapshots representative rebate, relief, NPS, and special-rate traces. | [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [E-023](#e-023--implement-new-regime-tax-engine), [E-019](#e-019--transcribe-and-validate-mandatory-vectors) |
+| 6. Review | Findings, statutory verification, and fixes | T-022 checks audit rule IDs and unverified references; the P2 Claude diff review remains pending. | [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [E-023](#e-023--implement-new-regime-tax-engine), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -731,3 +731,34 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [SRS statutory register](01-SRS.md#0-statutory-parameters-register), [parameter data](../src/core/params/index.ts), [tax engine](../src/core/tax/compute.ts), [tax vector tests](../tests/core/tax-compute.test.ts), and [traceability](TRACEABILITY.md).
+
+### E-024 — Add detailed new-regime tax audit steps
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-30 |
+| Stage(s) | 4. Build, 5. Test, 6. Review |
+| Task | T-022 — Audit steps for every tax sub-calculation with rule IDs |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and MEDIUM to tax audit traceability; the exact effort selection was not exposed. |
+| Verdict | ACCEPTED |
+| Commit(s) | `0b3c12a` |
+
+**Outcome** — Replaced the single NEW-regime summary step with an ordered 18-step trace covering deductions, taxable income, gains, slabs, rebate, marginal relief, surcharge state, cess, total tax, and effective rate. Each step carries an SRS rule or SPR ID. Unverified parameter use is marked false and section references are omitted for unverified steps. Added a snapshot for representative rebate, relief, NPS, and special-rate cases; all 11 T-021 vectors still assert exact totals and intermediates. No frontend files were changed.
+
+**Verification**
+
+- `npm.cmd run test -- tests/core/tax-compute.test.ts -u` — passed, 1 file and 17 tests; one snapshot updated.
+- `npm.cmd run typecheck` — passed; Next.js generated route types and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 10 files and 83 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 9 source files, and 4 files with 22 invariant tests passed.
+- Initial sandboxed `npm.cmd run build` — failed with `EPERM` creating a `.next` route directory; elevated retry passed and generated `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- `git diff --check` and `git diff --cached --check` — passed.
+- T-022 acceptance gate — each successful tax result has the same 18 ordered, rule-linked steps; the snapshot covers five representative rebate, relief, NPS, STCG, and LTCG cases. No frontend files changed.
+
+**Evidence**
+
+- [Tax engine](../src/core/tax/compute.ts), [tax tests](../tests/core/tax-compute.test.ts), [audit snapshots](../tests/core/__snapshots__/tax-compute.test.ts.snap), and [traceability](TRACEABILITY.md).
