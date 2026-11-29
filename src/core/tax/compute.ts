@@ -46,13 +46,21 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
     input.ltcgEquityGross > STATUTORY_PARAMETERS['SPR-06'].value.equityLtcgExemptionPaise
       ? input.ltcgEquityGross - STATUTORY_PARAMETERS['SPR-06'].value.equityLtcgExemptionPaise
       : 0n;
-  const specialTaxPaise =
-    applyBps(input.stcgEquity, STATUTORY_PARAMETERS['SPR-06'].value.equityStcgRateBps) +
-    applyBps(ltcgTaxablePaise, STATUTORY_PARAMETERS['SPR-06'].value.equityLtcgRateBps);
+  const stcgTaxPaise = applyBps(
+    input.stcgEquity,
+    STATUTORY_PARAMETERS['SPR-06'].value.equityStcgRateBps,
+  );
+  const ltcgTaxPaise = applyBps(
+    ltcgTaxablePaise,
+    STATUTORY_PARAMETERS['SPR-06'].value.equityLtcgRateBps,
+  );
+  const specialTaxPaise = stcgTaxPaise + ltcgTaxPaise;
   const slabTaxPaise = slabTaxNew(normalTaxablePaise);
 
   const rebateLimitPaise = STATUTORY_PARAMETERS['SPR-04'].value.totalIncomeLimitPaise;
   const maximumRebatePaise = STATUTORY_PARAMETERS['SPR-04'].value.maximumRebatePaise;
+  const excessPaise =
+    totalIncomePaise > rebateLimitPaise ? totalIncomePaise - rebateLimitPaise : 0n;
   let rebatePaise = 0n;
   let marginalReliefPaise = 0n;
   let slabTaxAfterPaise = slabTaxPaise;
@@ -61,7 +69,6 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
     rebatePaise = slabTaxPaise < maximumRebatePaise ? slabTaxPaise : maximumRebatePaise;
     slabTaxAfterPaise = slabTaxPaise - rebatePaise;
   } else {
-    const excessPaise = totalIncomePaise - rebateLimitPaise;
     const maximumSlabAfterReliefPaise =
       excessPaise > specialTaxPaise ? excessPaise - specialTaxPaise : 0n;
     slabTaxAfterPaise =
@@ -83,6 +90,29 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
     totalIncomePaise > 0n
       ? divRoundHalfEven(totalTaxPaise * 10_000n, totalIncomePaise)
       : 0n;
+  const normalTaxableVerified =
+    STATUTORY_PARAMETERS['SPR-05'].verified && STATUTORY_PARAMETERS['SPR-07'].verified;
+  const totalIncomeVerified = normalTaxableVerified;
+  const specialTaxVerified = STATUTORY_PARAMETERS['SPR-06'].verified;
+  const slabTaxVerified = STATUTORY_PARAMETERS['SPR-01'].verified && normalTaxableVerified;
+  const rebateVerified =
+    STATUTORY_PARAMETERS['SPR-04'].verified && totalIncomeVerified && slabTaxVerified;
+  const marginalReliefVerified =
+    STATUTORY_PARAMETERS['SPR-04'].verified &&
+    totalIncomeVerified &&
+    slabTaxVerified &&
+    specialTaxVerified;
+  const slabTaxAfterVerified =
+    slabTaxVerified && rebateVerified && marginalReliefVerified;
+  const taxBeforeSurchargeVerified = slabTaxAfterVerified && specialTaxVerified;
+  const surchargeVerified =
+    STATUTORY_PARAMETERS['SPR-09'].verified && !input.surchargeEnabled;
+  const cessVerified =
+    STATUTORY_PARAMETERS['SPR-13'].verified &&
+    taxBeforeSurchargeVerified &&
+    surchargeVerified;
+  const totalTaxVerified = taxBeforeSurchargeVerified && surchargeVerified && cessVerified;
+  const sections = STATUTORY_PARAMETERS['SPR-02'].value;
 
   const result: TaxBreakdown = {
     regime: 'NEW',
@@ -101,22 +131,248 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
 
   const auditSteps = new AuditBuilder()
     .addStep({
-      stepId: 'tax-new-summary',
+      stepId: 'TAX.NEW.STANDARD_DEDUCTION',
       ruleId: 'R-101',
       statuteRef: null,
-      description: 'NEW-regime tax summary; employer NPS rate SPR-07 is unverified.',
+      description: 'New-regime salary standard deduction, capped at gross salary.',
+      inputs: {
+        grossSalaryPaise: input.grossSalary.toString(),
+        standardDeductionCapPaise:
+          STATUTORY_PARAMETERS['SPR-05'].value.newRegimePaise.toString(),
+      },
+      formula: 'standardDeduction = min(grossSalary, standardDeductionCap)',
+      result: standardDeductionPaise.toString(),
+      verified: STATUTORY_PARAMETERS['SPR-05'].verified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.NPS_CAP',
+      ruleId: 'R-104',
+      statuteRef: null,
+      description: 'Employer NPS cap from SPR-07; the rate is unverified.',
+      inputs: {
+        basicDaPaise: input.basicDa.toString(),
+        capRateBps:
+          STATUTORY_PARAMETERS['SPR-07'].value.newRegimeEmployerNpsCapBps.toString(),
+      },
+      formula: 'employerNpsCap = applyBps(basicDa, capRate)',
+      result: employerNpsCapPaise.toString(),
+      verified: STATUTORY_PARAMETERS['SPR-07'].verified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.NPS_DEDUCTION',
+      ruleId: 'R-104',
+      statuteRef: null,
+      description: 'Employer NPS deduction limited by the unverified SPR-07 cap.',
+      inputs: {
+        employerNpsPaise: input.employerNps.toString(),
+        employerNpsCapPaise: employerNpsCapPaise.toString(),
+      },
+      formula: 'employerNpsDeduction = min(employerNps, employerNpsCap)',
+      result: employerNpsDeductionPaise.toString(),
+      verified: STATUTORY_PARAMETERS['SPR-07'].verified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.NORMAL_TAXABLE',
+      ruleId: 'R-101',
+      statuteRef: null,
+      description: 'Normal taxable income after salary deduction and employer NPS.',
+      inputs: {
+        grossSalaryPaise: input.grossSalary.toString(),
+        otherNormalIncomePaise: input.otherNormalIncome.toString(),
+        standardDeductionPaise: standardDeductionPaise.toString(),
+        employerNpsDeductionPaise: employerNpsDeductionPaise.toString(),
+      },
+      formula: 'normalTaxable = max(0, salary + otherIncome - standardDeduction - npsDeduction)',
+      result: normalTaxablePaise.toString(),
+      verified: normalTaxableVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.TOTAL_INCOME',
+      ruleId: 'R-102',
+      statuteRef: null,
+      description: 'Total income for the rebate test includes both equity gains.',
       inputs: {
         normalTaxablePaise: normalTaxablePaise.toString(),
+        stcgEquityPaise: input.stcgEquity.toString(),
+        ltcgEquityGrossPaise: input.ltcgEquityGross.toString(),
+      },
+      formula: 'totalIncome = normalTaxable + stcgEquity + ltcgEquityGross',
+      result: totalIncomePaise.toString(),
+      verified: totalIncomeVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.LTCG_EXEMPTION',
+      ruleId: 'SPR-06',
+      statuteRef: sections.equityLtcg,
+      description: 'Apply the annual equity LTCG exemption before computing LTCG tax.',
+      inputs: {
+        ltcgEquityGrossPaise: input.ltcgEquityGross.toString(),
+        equityLtcgExemptionPaise:
+          STATUTORY_PARAMETERS['SPR-06'].value.equityLtcgExemptionPaise.toString(),
+      },
+      formula: 'ltcgTaxable = max(0, ltcgGross - equityLtcgExemption)',
+      result: ltcgTaxablePaise.toString(),
+      verified: STATUTORY_PARAMETERS['SPR-06'].verified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.STCG_TAX',
+      ruleId: 'SPR-06',
+      statuteRef: sections.equityStcg,
+      description: 'Tax equity short-term gains at the SPR-06 rate.',
+      inputs: {
+        stcgEquityPaise: input.stcgEquity.toString(),
+        equityStcgRateBps: STATUTORY_PARAMETERS['SPR-06'].value.equityStcgRateBps.toString(),
+      },
+      formula: 'stcgTax = applyBps(stcgEquity, equityStcgRate)',
+      result: stcgTaxPaise.toString(),
+      verified: specialTaxVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.LTCG_TAX',
+      ruleId: 'SPR-06',
+      statuteRef: sections.equityLtcg,
+      description: 'Tax equity long-term gains above the SPR-06 exemption.',
+      inputs: {
+        ltcgTaxablePaise: ltcgTaxablePaise.toString(),
+        equityLtcgRateBps: STATUTORY_PARAMETERS['SPR-06'].value.equityLtcgRateBps.toString(),
+      },
+      formula: 'ltcgTax = applyBps(ltcgTaxable, equityLtcgRate)',
+      result: ltcgTaxPaise.toString(),
+      verified: specialTaxVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.SPECIAL_TAX',
+      ruleId: 'R-101',
+      statuteRef: `${sections.equityStcg}, ${sections.equityLtcg}`,
+      description: 'Combined tax on equity short-term and long-term gains.',
+      inputs: {
+        stcgTaxPaise: stcgTaxPaise.toString(),
+        ltcgTaxPaise: ltcgTaxPaise.toString(),
+      },
+      formula: 'specialTax = stcgTax + ltcgTax',
+      result: specialTaxPaise.toString(),
+      verified: specialTaxVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.SLAB_TAX',
+      ruleId: 'R-101',
+      statuteRef: slabTaxVerified ? sections.newRegimeSlabs : null,
+      description: 'Progressive new-regime slab tax on normal taxable income.',
+      inputs: { normalTaxablePaise: normalTaxablePaise.toString() },
+      formula: 'slabTax = slabTaxNew(normalTaxable)',
+      result: slabTaxPaise.toString(),
+      verified: slabTaxVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.REBATE',
+      ruleId: 'R-102',
+      statuteRef: rebateVerified ? sections.rebate : null,
+      description: 'New-regime rebate applies only when total income is at or below its limit.',
+      inputs: {
         totalIncomePaise: totalIncomePaise.toString(),
+        totalIncomeLimitPaise: rebateLimitPaise.toString(),
+        maximumRebatePaise: maximumRebatePaise.toString(),
+        slabTaxPaise: slabTaxPaise.toString(),
+      },
+      formula: 'rebate = totalIncome <= limit ? min(maximumRebate, slabTax) : 0',
+      result: rebatePaise.toString(),
+      verified: rebateVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.MARGINAL_RELIEF',
+      ruleId: 'R-103',
+      statuteRef: marginalReliefVerified ? sections.rebate : null,
+      description: 'Marginal relief limits tax above the rebate threshold to excess income.',
+      inputs: {
+        totalIncomePaise: totalIncomePaise.toString(),
+        totalIncomeLimitPaise: rebateLimitPaise.toString(),
+        excessPaise: excessPaise.toString(),
+        slabTaxPaise: slabTaxPaise.toString(),
+        specialTaxPaise: specialTaxPaise.toString(),
+      },
+      formula:
+        'relief = totalIncome > limit ? slabTax - min(slabTax, max(0, excess - specialTax)) : 0',
+      result: marginalReliefPaise.toString(),
+      verified: marginalReliefVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.SLAB_AFTER',
+      ruleId: 'R-103',
+      statuteRef: slabTaxAfterVerified ? sections.rebate : null,
+      description: 'Slab tax after rebate or marginal relief; special-rate tax is unchanged.',
+      inputs: {
         slabTaxPaise: slabTaxPaise.toString(),
         rebatePaise: rebatePaise.toString(),
         marginalReliefPaise: marginalReliefPaise.toString(),
+      },
+      formula: 'slabTaxAfter = slabTax - rebate - marginalRelief',
+      result: slabTaxAfterPaise.toString(),
+      verified: slabTaxAfterVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.TAX_BEFORE_SURCHARGE',
+      ruleId: 'R-101',
+      statuteRef: null,
+      description: 'Add post-relief slab tax and special-rate tax.',
+      inputs: {
+        slabTaxAfterPaise: slabTaxAfterPaise.toString(),
         specialTaxPaise: specialTaxPaise.toString(),
+      },
+      formula: 'taxBeforeSurcharge = slabTaxAfter + specialTax',
+      result: taxBeforeSurchargePaise.toString(),
+      verified: taxBeforeSurchargeVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.SURCHARGE',
+      ruleId: 'R-105',
+      statuteRef: null,
+      description: 'Surcharge is disabled; its unverified SPR-09 calculation is not applied.',
+      inputs: { surchargeEnabled: input.surchargeEnabled.toString() },
+      formula: 'surcharge = 0 when surchargeEnabled is false',
+      result: surchargePaise.toString(),
+      verified: surchargeVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.CESS',
+      ruleId: 'SPR-13',
+      statuteRef: null,
+      description: 'Apply the verified cess rate to a tax base affected by unverified SPR-07.',
+      inputs: {
+        taxBeforeSurchargePaise: taxBeforeSurchargePaise.toString(),
+        surchargePaise: surchargePaise.toString(),
         cessRateBps: STATUTORY_PARAMETERS['SPR-13'].value.rateBps.toString(),
       },
-      formula: 'totalTax = slabTaxAfter + specialTax + surcharge + cess',
+      formula: 'cess = applyBps(taxBeforeSurcharge + surcharge, cessRate)',
+      result: cessPaise.toString(),
+      verified: cessVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.TOTAL_TAX',
+      ruleId: 'R-101',
+      statuteRef: null,
+      description: 'Total tax is tax before surcharge plus surcharge and cess.',
+      inputs: {
+        taxBeforeSurchargePaise: taxBeforeSurchargePaise.toString(),
+        surchargePaise: surchargePaise.toString(),
+        cessPaise: cessPaise.toString(),
+      },
+      formula: 'totalTax = taxBeforeSurcharge + surcharge + cess',
       result: totalTaxPaise.toString(),
-      verified: STATUTORY_PARAMETERS['SPR-07'].verified,
+      verified: totalTaxVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.EFFECTIVE_RATE',
+      ruleId: 'R-101',
+      statuteRef: null,
+      description: 'Effective rate is total tax divided by total income, in basis points.',
+      inputs: {
+        totalTaxPaise: totalTaxPaise.toString(),
+        totalIncomePaise: totalIncomePaise.toString(),
+      },
+      formula:
+        'effectiveRateBps = divRoundHalfEven(totalTax * 10000, totalIncome) when income > 0; otherwise 0',
+      result: effectiveRateBps.toString(),
+      verified: totalTaxVerified && totalIncomeVerified,
     })
     .build();
 

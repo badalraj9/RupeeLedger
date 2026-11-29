@@ -10,6 +10,30 @@ const taxVectors = loadVectorFixtures().filter(
     fixture.kind === 'tax' && fixture.id !== 'TV-07' && fixture.id !== 'TV-09',
 );
 
+const expectedAuditStepIds = [
+  'TAX.NEW.STANDARD_DEDUCTION',
+  'TAX.NEW.NPS_CAP',
+  'TAX.NEW.NPS_DEDUCTION',
+  'TAX.NEW.NORMAL_TAXABLE',
+  'TAX.NEW.TOTAL_INCOME',
+  'TAX.NEW.LTCG_EXEMPTION',
+  'TAX.NEW.STCG_TAX',
+  'TAX.NEW.LTCG_TAX',
+  'TAX.NEW.SPECIAL_TAX',
+  'TAX.NEW.SLAB_TAX',
+  'TAX.NEW.REBATE',
+  'TAX.NEW.MARGINAL_RELIEF',
+  'TAX.NEW.SLAB_AFTER',
+  'TAX.NEW.TAX_BEFORE_SURCHARGE',
+  'TAX.NEW.SURCHARGE',
+  'TAX.NEW.CESS',
+  'TAX.NEW.TOTAL_TAX',
+  'TAX.NEW.EFFECTIVE_RATE',
+] as const;
+
+const expectedAuditRuleIds = ['R-101', 'R-102', 'R-103', 'R-104', 'R-105', 'SPR-06', 'SPR-13'];
+const auditSnapshotVectorIds = ['TV-02', 'TV-04', 'TV-08', 'TV-10', 'TV-11'] as const;
+
 function toTaxInput(input: TaxVector['input']): TaxInput {
   return {
     regime: input.regime,
@@ -37,12 +61,12 @@ describe('computeTax for the NEW regime', () => {
     expect(outcome.status).toBe('OK');
     expect(outcome.reason).toBeUndefined();
     expect(outcome.result?.totalTax).toBe(BigInt(vector.expected.totalTaxPaise));
-    expect(outcome.auditSteps).toHaveLength(1);
-    expect(outcome.auditSteps[0]).toMatchObject({
-      ruleId: 'R-101',
-      statuteRef: null,
-      verified: false,
-    });
+    expect(outcome.auditSteps.map((step) => step.stepId)).toEqual(expectedAuditStepIds);
+    expect(outcome.auditSteps.every((step) => expectedAuditRuleIds.includes(step.ruleId))).toBe(true);
+    expect(outcome.auditSteps.every((step) => step.verified || step.statuteRef === null)).toBe(true);
+    for (const step of outcome.auditSteps) {
+      if (step.statuteRef !== null) expect(step.statuteRef).not.toMatch(/\d+\s*\(/);
+    }
 
     const breakdown = outcome.result;
     if (breakdown === undefined) throw new Error('Expected a tax breakdown.');
@@ -66,6 +90,42 @@ describe('computeTax for the NEW regime', () => {
     for (const [name, expectedPaise] of Object.entries(vector.expected.intermediates)) {
       expect(expectedIntermediates[name], `${vector.id} ${name}`).toBe(BigInt(expectedPaise));
     }
+  });
+
+  it('snapshots rebate, relief, NPS, and special-rate audit traces', () => {
+    const snapshots = auditSnapshotVectorIds.map((vectorId) => {
+      const vector = taxVectors.find((item) => item.id === vectorId);
+      if (vector === undefined) throw new Error(`Expected ${vectorId} in the tax fixtures.`);
+      const outcome = computeTax(toTaxInput(vector.input));
+      if (outcome.status !== 'OK') {
+        throw new Error(`Expected ${vector.id} to return a successful tax result.`);
+      }
+      return { vectorId: vector.id, auditSteps: outcome.auditSteps };
+    });
+
+    expect(snapshots).toMatchSnapshot();
+  });
+
+  it('marks steps using unverified inputs and their dependent results as unverified', () => {
+    const vector = taxVectors.find((item) => item.id === 'TV-08');
+    if (vector === undefined) throw new Error('Expected TV-08 in the tax fixtures.');
+    const outcome = computeTax(toTaxInput(vector.input));
+    const standardDeduction = outcome.auditSteps.find(
+      (step) => step.stepId === 'TAX.NEW.STANDARD_DEDUCTION',
+    );
+    const npsCap = outcome.auditSteps.find((step) => step.stepId === 'TAX.NEW.NPS_CAP');
+    const normalTaxable = outcome.auditSteps.find(
+      (step) => step.stepId === 'TAX.NEW.NORMAL_TAXABLE',
+    );
+    const specialTax = outcome.auditSteps.find((step) => step.stepId === 'TAX.NEW.SPECIAL_TAX');
+    const surcharge = outcome.auditSteps.find((step) => step.stepId === 'TAX.NEW.SURCHARGE');
+
+    expect(standardDeduction?.verified).toBe(true);
+    expect(npsCap?.verified).toBe(false);
+    expect(normalTaxable?.verified).toBe(false);
+    expect(specialTax?.verified).toBe(true);
+    expect(surcharge?.verified).toBe(false);
+    expect(npsCap?.statuteRef).toBeNull();
   });
 
   it('returns an explicit unsupported result for OLD and COMPARE regimes', () => {
