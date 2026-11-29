@@ -9,8 +9,8 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Gave the engraved household card a layered paper edge and a recessed salary inset. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-008](#e-008--engrave-the-household-card-and-refine-the-dock), [E-009](#e-009--give-the-household-card-a-paper-finish) |
-| 4. Build | Implementation of the calculation engines and interface | Added a spring-driven droplet to the active Tax link in the stationary dock. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-007](#e-007--polish-the-rupee-note-workspace), [E-008](#e-008--engrave-the-household-card-and-refine-the-dock) |
-| 5. Test | Exact vectors, property tests, and invariants | Eleven scaffold and UI checks passed, and Chromium found the canvas outside the refinished card pixel-identical at three viewport sizes. | [E-008](#e-008--engrave-the-household-card-and-refine-the-dock), [E-009](#e-009--give-the-household-card-a-paper-finish), [UI traceability](TRACEABILITY.md) |
+| 4. Build | Implementation of the calculation engines and interface | Added three static status pages and a glass droplet that travels between views within the stationary dock. | [E-002](#e-002--build-and-verify-the-static-scaffold), [E-009](#e-009--give-the-household-card-a-paper-finish), [E-010](#e-010--make-the-glass-droplet-travel-between-views) |
+| 5. Test | Exact vectors, property tests, and invariants | Twelve scaffold and UI checks passed, and Chromium verified dock travel and navigation with zero post-load requests at three viewport sizes. | [E-009](#e-009--give-the-household-card-a-paper-finish), [E-010](#e-010--make-the-glass-droplet-travel-between-views), [UI traceability](TRACEABILITY.md) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -309,3 +309,31 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Card styles](../src/app/globals.css), [workspace invariant](../tests/invariants/workspace.test.tsx), and [UI traceability](TRACEABILITY.md).
+
+### E-010 — Make the glass droplet travel between views
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 3. Design, 4. Build, 5. Test |
+| Task | T-040 — Tailwind tokens and terminal primitives |
+| Codex surface | Codex desktop with shell and Chromium viewport checks |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The build plan assigns FAST and LOW to UI layout and presentation. The actual picker values could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | `9941554584065eb9b812e8e507d79d52e0e925d9` |
+
+**Outcome** — Made the droplet untinted and translucent and kept one droplet mounted as the spring moves its position and width between tabs. Harvest, Debt, and Audit now have statically exported pages that say “Yet to be made.” Native history changes switch the workspace in place, preserving the dock and avoiding route fetches after load.
+
+**Verification**
+
+- `npm run typecheck` and `npm run lint` — passed with no errors or warnings.
+- `npm run test` and `npm run test:invariants` — passed. Two files and twelve tests per command, including assertions for four links, one active state, one droplet, and the three static route parameters.
+- `npm run build` — passed. Next.js 16.4.6 with Webpack exported `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- Chromium — at 1280 × 820, 390 × 844, and 320 × 640, verified direct entry to Audit, labeled status pages, keyboard activation, Back and Forward, an intermediate spring position between links, exact reuse of the droplet node, and fixed rail bounds.
+- Reduced motion snapped the droplet to the selected link. Navigation from a direct Audit entry across all four views made zero requests after initial load in all three viewports.
+
+**Evidence**
+
+- [Dock styles](../src/app/globals.css), [workspace navigation](../src/ui/components/WorkspaceDock.tsx), [droplet motion](../src/ui/components/useDockDroplet.ts), [workspace invariants](../tests/invariants/workspace.test.tsx), and [UI traceability](TRACEABILITY.md).
