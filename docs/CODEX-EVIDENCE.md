@@ -550,7 +550,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Unavailable |
 | Model and effort fit | The plan assigns FAST and MEDIUM to a focused guardrail task. The actual picker selections could not be verified. |
 | Verdict | ACCEPTED |
-| Commit(s) | Pending |
+| Commit(s) | `429bc460e9565aede5338cb1765f69a23f62aa2f` |
 
 **Outcome** — Added a deterministic scanner for banned core tokens, runtime APIs, and restricted imports, plus invariant tests for clean input and injected numeric, clock, dynamic type-escape, framework, platform, and app-layer imports. Wired the scan into `test:invariants`. Initial scans caught a section-reference false positive and numeric text in a parameter status; the comment and matcher were refined. A first typecheck caught missing test annotations, which were added. No frontend files were changed.
 
