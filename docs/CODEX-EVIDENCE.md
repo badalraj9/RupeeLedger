@@ -621,7 +621,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Unavailable |
 | Model and effort fit | Documentation work benefits from careful transcription of the approved task IDs, estimates, gates, and scope; the session did not expose an effort selection. |
 | Verdict | ACCEPTED |
-| Commit(s) | Pending |
+| Commit(s) | `9590a7c` |
 
 **Outcome** — Created root `BUILD.md` with completed checkboxes, the 23-task engine/non-frontend estimate, dependency notes, and explicit frontend exclusions. Added an `AGENTS.md` rule that agents update only their current task checkbox after its gate, required checks, and commit pass. Left `docs/03-BUILD-PLAN.md` unchanged.
 
