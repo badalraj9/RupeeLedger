@@ -13,8 +13,8 @@ export function Panel({
 
   return (
     <section aria-labelledby={titleId} className={className}>
-      <div className="rounded-[1.1rem] border-[5px] border-double border-plum/80 px-4 py-5 sm:px-6 sm:py-6">
-        <h2 id={titleId} className="mb-2 text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
+      <div className="rounded-2xl border-[6px] border-double border-plum/85 bg-sheet px-4 py-5 max-[22rem]:py-4 sm:px-6 lg:border-[8px] lg:px-7 lg:py-7">
+        <h2 id={titleId} className="mb-4 text-xl leading-tight font-bold tracking-tight text-ink lg:mb-5 lg:text-[1.7rem]">{title}</h2>
         {children}
       </div>
     </section>
@@ -23,7 +23,7 @@ export function Panel({
 
 export function Stat({ announcement, children }: { announcement?: string; children: ReactNode }) {
   return (
-    <p className="my-3 break-words font-ledger text-[clamp(3rem,10vw,8.5rem)] leading-[0.95] tracking-[-0.075em] text-plum tabular-nums sm:my-5">
+    <p className="ledger-amount ledger-headline break-words">
       {announcement ? <><span aria-hidden="true">{children}</span><span className="sr-only">{announcement}</span></> : children}
     </p>
   );
@@ -47,7 +47,7 @@ export function Table({
             {columnHeaders.map((header) => <th key={header} scope="col" className="px-2 py-2.5">{header}</th>)}
           </tr>
         </thead>
-        <tbody className="divide-y divide-rule/60 [&_td]:px-2 [&_td]:py-2.5 [&_td]:font-mono">{children}</tbody>
+        <tbody className="divide-y divide-rule/60 [&_td]:px-2 [&_td]:py-2.5 [&_td]:font-mono [&_td]:tabular-nums">{children}</tbody>
       </table>
     </div>
   );
@@ -63,9 +63,9 @@ export function TraceTree({
   children: ReactNode;
 }) {
   return (
-    <details className={`border-y border-rule py-3 ${className ?? ""}`}>
-      <summary className="cursor-pointer font-medium text-plum underline-offset-4 hover:underline">{label}</summary>
-      <div className="mt-3 pl-4">{children}</div>
+    <details className={`ledger-disclosure border-y border-rule ${className ?? ""}`}>
+      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-2 py-3 text-sm font-semibold text-plum">{label}</summary>
+      <div className="px-2 pt-1 pb-4 text-sm leading-relaxed text-muted-ink">{children}</div>
     </details>
   );
 }

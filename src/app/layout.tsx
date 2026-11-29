@@ -9,25 +9,27 @@ export const metadata: Metadata = {
   icons: { icon: "/art/rosette.png" },
 };
 
+export const viewport = { viewportFit: "cover" };
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN">
-      <body className="min-h-screen bg-paper font-sans text-ink antialiased md:p-4 lg:p-6">
-        <div className="ledger-perimeter min-h-[calc(100dvh-3rem)] bg-sheet">
-          <div className="mx-auto max-w-[90rem] px-4 sm:px-8 md:px-11 lg:px-16">
-            <header className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-rule py-5 sm:py-6 md:pt-8">
-              <div className="flex items-center gap-3 text-plum">
-                <span className="text-3xl leading-none tracking-tight"><strong>Rupee</strong>Ledger</span>
-                <span className="relative grid size-10 shrink-0 place-items-center" aria-hidden="true">
-                  <Image src="/art/rosette.png" alt="" width={40} height={40} unoptimized />
+      <body className="min-h-screen bg-paper font-sans text-ink antialiased md:py-3">
+        <div className="ledger-perimeter">
+          <div className="ledger-sheet mx-auto max-w-[90rem]">
+            <header className="ledger-header grid items-center gap-x-5 gap-y-2.5 border-b border-rule pb-4 max-[22rem]:pb-2 md:pb-5">
+              <div className="flex items-center gap-2.5 text-plum">
+                <span className="text-[clamp(1.75rem,3.5vw,2.25rem)] leading-none tracking-[-0.055em]"><strong className="font-extrabold">Rupee</strong>Ledger</span>
+                <span className="relative grid size-9 shrink-0 place-items-center md:size-10" aria-hidden="true">
+                  <Image src="/art/rosette.png" alt="" width={40} height={40} loading="eager" unoptimized />
                   <span className="absolute text-base font-semibold">₹</span>
                 </span>
               </div>
-              <p className="text-sm leading-tight sm:border-l sm:border-rule sm:pl-5">
-                <span className="text-xs tracking-wide text-muted-ink sm:block sm:uppercase">Tax year</span>{" "}
-                <span className="font-mono">2026–27</span>
+              <p className="flex items-baseline gap-x-2 text-xs leading-tight text-plum md:block md:border-l md:border-rule md:pl-5">
+                <span className="text-[0.625rem] font-semibold tracking-[0.13em] text-muted-ink uppercase md:block">Tax year</span>{" "}
+                <span className="font-mono text-[0.8125rem] font-medium tabular-nums">2026–27</span>
               </p>
-              <p className="text-xs font-semibold tracking-widest text-plum sm:ml-auto">NOT TAX ADVICE</p>
+              <p className="justify-self-end text-[0.625rem] font-bold tracking-[0.12em] text-plum sm:text-xs">NOT TAX ADVICE</p>
             </header>
             {children}
           </div>

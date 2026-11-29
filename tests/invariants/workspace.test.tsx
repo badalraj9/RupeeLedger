@@ -1,9 +1,22 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import RootLayout from "../../src/app/layout";
+import Home from "../../src/app/page";
 import { WorkspaceDock } from "../../src/ui/components/WorkspaceDock";
 import { Panel, Stat, Table, TraceTree } from "../../src/ui/components/terminal";
 
 describe("ledger workspace", () => {
+  it("keeps the disclaimer, one dock and explicit unavailable states in the shell", () => {
+    const html = renderToStaticMarkup(<RootLayout><Home /></RootLayout>);
+
+    expect(html).toContain("NOT TAX ADVICE");
+    expect(html.match(/<nav\b/g)).toHaveLength(1);
+    expect(html).toContain("No salary entered");
+    expect(html).toContain("Estimate unavailable");
+    expect(html).toContain("Tax calculations are unavailable in this build.");
+    expect(html).not.toMatch(/<(button|input|select)\b/);
+  });
+
   it("labels a panel with its visible heading", () => {
     const html = renderToStaticMarkup(<Panel title="Salaried household">Annual salary</Panel>);
     const headingId = html.match(/<h2 id="([^"]+)"/)?.[1];

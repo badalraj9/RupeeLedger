@@ -4,31 +4,31 @@ import { Panel, Stat, TraceTree } from "../ui/components/terminal";
 export default function Home() {
   return (
     <>
-      <main className="ledger-content grid items-start gap-8 pt-8 md:grid-cols-[minmax(0,4.3fr)_minmax(0,5.7fr)] md:gap-8 md:pt-8 lg:gap-12 lg:pt-11">
-        <Panel title="Salaried household" className="md:row-start-1">
-          <dl className="my-4 rounded-lg border-4 border-double border-plum/55 px-4 py-3 sm:px-5">
-            <dt className="font-medium">Annual salary</dt>
-            <dd className="mt-1 font-ledger text-[clamp(2.25rem,5vw,4.25rem)] leading-none text-plum">
-              <span aria-hidden="true">₹—</span><span className="sr-only">No salary entered</span>
+      <main className="ledger-content grid items-start">
+        <Panel title="Salaried household">
+          <dl className="mb-4 rounded-md border border-plum/45 bg-paper/50 px-4 py-3.5 max-[22rem]:mb-3 max-[22rem]:py-3 lg:mb-6 lg:px-5 lg:py-4">
+            <dt className="text-xs font-semibold tracking-[0.09em] text-muted-ink uppercase">Annual salary</dt>
+            <dd className="ledger-amount mt-2 text-[clamp(2.5rem,5vw,4rem)]">
+              <span aria-hidden="true"><span className="ledger-currency">₹</span>—</span><span className="sr-only">No salary entered</span>
             </dd>
           </dl>
           <TraceTree label="Capital gains">
-            <p className="text-sm leading-relaxed text-muted-ink">
-              The estimate considers gains from listed equity, with separate treatment for short-term and long-term gains.
+            <p>
+              The tax engine will treat short-term and long-term gains from listed equity separately.
             </p>
           </TraceTree>
           <TraceTree label="Deductions and other income" className="border-t-0">
-            <p className="text-sm leading-relaxed text-muted-ink">
-              Other taxable income, eligible deductions, and the selected regime affect the estimate.
+            <p>
+              The tax engine will account for other taxable income and eligible deductions under the selected regime.
             </p>
           </TraceTree>
         </Panel>
-        <section aria-labelledby="estimate-title" className="ledger-result min-w-0 pb-4 md:col-start-2 md:row-start-1 md:pt-6 lg:pt-10">
-          <h1 id="estimate-title" className="text-sm font-semibold tracking-[0.14em] text-plum uppercase">
+        <section aria-labelledby="estimate-title" className="ledger-result min-w-0">
+          <h1 id="estimate-title" className="text-xs font-bold tracking-[0.17em] text-plum uppercase md:text-sm">
             Estimated tax
           </h1>
-          <Stat announcement="Estimate unavailable">₹—</Stat>
-          <p className="max-w-[38ch] border-t border-rule pt-4 text-base leading-relaxed text-muted-ink sm:text-lg">
+          <Stat announcement="Estimate unavailable"><span className="ledger-currency">₹</span>—</Stat>
+          <p className="max-w-[29ch] border-t border-rule pt-3 text-sm leading-relaxed text-muted-ink md:pt-4 md:text-base">
             Tax calculations are unavailable in this build.
           </p>
         </section>
