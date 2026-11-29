@@ -7,10 +7,10 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | Stage | What it covers | Progress summary | Evidence |
 | --- | --- | --- | --- |
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
-| 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Separated scaffold verification, fixture validation, and solver verification in the build plan. | [Build plan](03-BUILD-PLAN.md), [E-001](#e-001--check-scaffold-prerequisites) |
+| 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added the T-002 purity scanner; the T-003 vector fixtures and loader remain pending. | [E-018](#e-018--add-core-purity-scanning), [Build plan](03-BUILD-PLAN.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
 | 4. Build | Implementation of the calculation engines and interface | Added core types, audit and serialization plumbing, bigint arithmetic, civil-date helpers, and all SPR data; the tax, harvesting, and debt solvers remain scheduled. | [E-017](#e-017--add-statutory-parameter-data), [E-016](#e-016--implement-civil-date-arithmetic), [E-015](#e-015--implement-half-even-and-rate-arithmetic) |
-| 5. Test | Exact vectors, property tests, and invariants | Tests cover all SPR identifiers, statuses, and values alongside civil-date boundaries and fixed-seed arithmetic properties; financial vectors remain scheduled. | [E-017](#e-017--add-statutory-parameter-data), [E-016](#e-016--implement-civil-date-arithmetic), [E-015](#e-015--implement-half-even-and-rate-arithmetic) |
+| 5. Test | Exact vectors, property tests, and invariants | The core purity scan now runs with invariant tests; parameter, date, and arithmetic checks pass while the 15 vector fixtures remain pending. | [E-018](#e-018--add-core-purity-scanning), [E-017](#e-017--add-statutory-parameter-data), [E-015](#e-015--implement-half-even-and-rate-arithmetic) |
 | 6. Review | Findings, statutory verification, and fixes | The browser review informed UI refinements, and formal code review and primary-source statutory verification are pending. | [E-005](#e-005--refine-the-workspace-against-the-reference), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -537,6 +537,39 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Parameter register data](../src/core/params/index.ts), [parameter tests](../tests/core/params.test.ts), and [traceability](TRACEABILITY.md).
+
+### E-018 — Add core purity scanning
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-29 |
+| Stage(s) | 2. Plan, 5. Test |
+| Task | T-002 — `check-core-purity.mjs` banned-token scan and tests |
+| Codex surface | Codex desktop with shell |
+| Model | Unavailable |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and MEDIUM to a focused guardrail task. The actual picker selections could not be verified. |
+| Verdict | ACCEPTED |
+| Commit(s) | Pending |
+
+**Outcome** — Added a deterministic scanner for banned core tokens, runtime APIs, and restricted imports, plus invariant tests for clean input and injected numeric, clock, dynamic type-escape, framework, platform, and app-layer imports. Wired the scan into `test:invariants`. Initial scans caught a section-reference false positive and numeric text in a parameter status; the comment and matcher were refined. A first typecheck caught missing test annotations, which were added. No frontend files were changed.
+
+**Verification**
+
+- Initial `node scripts/check-core-purity.mjs` — failed on a false positive for a section reference in a comment; corrected before acceptance.
+- Intermediate broad numeric-token scan — flagged `number` in SPR status strings; narrowed matching to TypeScript type syntax and verified the parameter data passes.
+- Initial `npm.cmd run typecheck` — failed on implicit test parameter types; added explicit string types.
+- `node scripts/check-core-purity.mjs` — passed, 7 core source files scanned.
+- `npm.cmd run typecheck` — passed; Next.js generated route types and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 7 files and 50 tests.
+- `npm.cmd run test:invariants` — passed, scanner clean and 3 files with 18 tests.
+- `npm.cmd run build` — passed; Next.js 16.4.6 generated static `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit` routes.
+- T-002 acceptance gate — injected numeric type, clock API, dynamic type escape, framework import, platform import, and app-layer import each cause the scanner to fail.
+
+**Evidence**
+
+- [Purity scanner](../scripts/check-core-purity.mjs), [scanner invariant tests](../tests/invariants/core-purity.test.ts), [invariant command](../package.json), and [traceability](TRACEABILITY.md).
 
 ### Correction to E-017 (2026-11-29 IST)
 

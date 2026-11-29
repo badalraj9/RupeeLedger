@@ -70,7 +70,7 @@ export function addMonths(value: IsoDate, monthsToAdd: bigint): IsoDate {
   const targetMonth = monthIndex - targetYear * 12n + 1n;
   const targetDay = daysInMonth(targetYear, targetMonth);
 
-  // R-004, SRS §4.1: clamp a day that does not exist in the target month.
+  // R-004: clamp a day that does not exist in the target month.
   return formatIsoDate({
     year: targetYear,
     month: targetMonth,
