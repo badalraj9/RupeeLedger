@@ -27,8 +27,14 @@ export function WorkspaceDock({ active }: { active: WorkspaceView }) {
     <nav
       ref={rail}
       aria-label="Workspace views"
-      className="ledger-dock fixed left-1/2 z-10 isolate max-w-[calc(100%-1.5rem)] -translate-x-1/2 rounded-full border border-plum/45 bg-paper/85 p-1 md:p-1.5"
+      className="ledger-dock fixed left-1/2 z-10 isolate max-w-[calc(100%-1.5rem)] -translate-x-1/2 rounded-full p-1 md:p-1.5"
     >
+      <svg width="0" height="0" aria-hidden="true" className="absolute">
+        <filter id="workspace-dock-refraction" primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+          <feImage href="/art/dock-refraction.png" preserveAspectRatio="none" x="0" y="0" width="1" height="1" result="lens" />
+          <feDisplacementMap in="SourceGraphic" in2="lens" scale="0.22" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
       <span ref={drop} className="ledger-dock-drop" aria-hidden="true" />
       <ul className="flex items-center justify-center gap-0.5 sm:gap-1">
         {workspaceViews.map(({ name, path }) => {

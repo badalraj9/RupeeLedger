@@ -78,6 +78,14 @@ describe("ledger workspace", () => {
   it("statically exports the three additional workspace views", () => {
     expect(generateStaticParams()).toEqual([{ view: "harvest" }, { view: "debt" }, { view: "audit" }]);
   });
+
+  it("mounts one dock refraction filter with a local displacement map", () => {
+    const html = renderToStaticMarkup(<WorkspaceDock active="Tax" />);
+
+    expect(html.match(/id="workspace-dock-refraction"/g)).toHaveLength(1);
+    expect(html).toContain('href="/art/dock-refraction.png"');
+    expect(html).toContain('<feDisplacementMap in="SourceGraphic" in2="lens"');
+  });
 });
 
 describe("dock spring", () => {

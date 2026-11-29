@@ -55,7 +55,23 @@
   }
 
   .ledger-header {
+    position: relative;
     grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ledger-header::after {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 2px;
+    border-block-end: 1px solid rgb(107 69 61 / 0.24);
+    pointer-events: none;
+    content: "";
+  }
+
+  .ledger-disclaimer {
+    padding: 0.12rem 0.35rem;
+    border: 1px solid rgb(96 57 63 / 0.52);
+    background-color: var(--color-sheet);
   }
 
   .ledger-header > :first-child {
@@ -120,6 +136,41 @@
     border-block-end-color: #c3a383;
     border-inline-end-color: #c3a383;
     background-color: #f1e1c5;
+    outline: 1px solid rgb(116 87 73 / 0.24);
+    outline-offset: -6px;
+  }
+
+  .ledger-salary dt {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .ledger-salary dt::after {
+    flex: 1;
+    border-block: 1px solid rgb(116 87 73 / 0.28);
+    block-size: 3px;
+    content: "";
+  }
+
+  .ledger-salary-status {
+    padding-block-end: 0.16rem;
+    border-block-end: 1px solid rgb(116 87 73 / 0.39);
+  }
+
+  .ledger-household .ledger-disclosure {
+    border-inline: 1px solid rgb(116 87 73 / 0.33);
+    background-color: rgb(237 216 182 / 0.24);
+  }
+
+  .ledger-household .ledger-disclosure + .ledger-disclosure {
+    background-color: rgb(237 216 182 / 0.1);
+  }
+
+  .ledger-estimate-status {
+    padding: 0.45rem 0.68rem;
+    border: 3px double rgb(102 61 65 / 0.56);
+    background-color: #f8ead4;
   }
 
   .ledger-headline {
@@ -148,7 +199,32 @@
   }
 
   .ledger-dock {
-    bottom: calc(0.625rem + env(safe-area-inset-bottom));
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    border: 1px solid #a8876f;
+    border-block-end-color: #87634e;
+    background-color: #ceae8b;
+  }
+
+  .ledger-dock::before,
+  .ledger-dock::after {
+    position: absolute;
+    z-index: -2;
+    border-radius: inherit;
+    pointer-events: none;
+    content: "";
+  }
+
+  .ledger-dock::before {
+    inset: 0 0.0625rem 0.1875rem 0.0625rem;
+    border: 1px solid #d3b799;
+    border-block-start-color: #fff9eb;
+    background-color: #f8ebd4;
+  }
+
+  .ledger-dock::after {
+    inset: 0.4375rem;
+    border: 1px solid rgb(113 84 66 / 0.23);
+    border-block-start-color: rgb(255 255 255 / 0.7);
   }
 
   .ledger-dock-item {
@@ -160,6 +236,7 @@
 
   .ledger-dock a {
     white-space: nowrap;
+    text-decoration: none;
   }
 
   .ledger-dock a:focus-visible {
@@ -170,19 +247,34 @@
   .ledger-dock:not([data-drop-positioned]) a[aria-current="page"]::before {
     position: absolute;
     z-index: -1;
-    border: 1px solid rgb(255 255 255 / 0.9);
-    border-inline-end-color: rgb(0 0 0 / 0.22);
-    border-block-end-color: rgb(0 0 0 / 0.22);
+    border: 1px solid rgb(255 255 255 / 0.96);
+    border-inline-end-color: rgb(42 32 25 / 0.3);
+    border-block-end-color: rgb(42 32 25 / 0.36);
     border-radius: 48% 52% 50% 50% / 54% 48% 52% 46%;
-    background-color: rgb(255 255 255 / 0.24);
-    backdrop-filter: blur(4px);
+    background-color: rgb(255 255 255 / 0.14);
+    backdrop-filter: blur(0.65px);
     pointer-events: none;
+  }
+
+  @supports (backdrop-filter: url("#workspace-dock-refraction")) {
+    .ledger-dock-drop,
+    .ledger-dock:not([data-drop-positioned]) a[aria-current="page"]::before {
+      backdrop-filter: url("#workspace-dock-refraction") blur(0.65px);
+    }
   }
 
   .ledger-dock-drop {
     display: none;
     inset-block: 5px;
     left: 0;
+  }
+
+  .ledger-dock-drop::after {
+    position: absolute;
+    inset: 2px 6px 45%;
+    border-block-start: 1px solid rgb(255 255 255 / 0.74);
+    border-radius: 50%;
+    content: "";
   }
 
   .ledger-dock[data-drop-positioned] .ledger-dock-drop {
@@ -192,11 +284,6 @@
   .ledger-dock:not([data-drop-positioned]) a[aria-current="page"]::before {
     inset: 0 1px;
     content: "";
-  }
-
-  .ledger-dock a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: 0.22em;
   }
 
   .ledger-disclosure > summary {
@@ -229,11 +316,6 @@
   @media (hover: hover) {
     .ledger-disclosure > summary:hover {
       background-color: color-mix(in srgb, var(--color-plum) 9%, transparent);
-    }
-
-    .ledger-dock a:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.22em;
     }
   }
 
@@ -277,6 +359,16 @@
       margin-block-end: 0.5rem;
       font-size: 4.25rem;
     }
+
+    .ledger-estimate-status {
+      padding-block: 0.32rem;
+    }
+  }
+
+  @media (min-width: 23rem) {
+    .ledger-dock {
+      bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    }
   }
 
   @media (min-width: 48rem) {
@@ -295,11 +387,23 @@
     }
 
     .ledger-header {
-      grid-template-columns: auto auto minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     }
 
     .ledger-header > :first-child {
       grid-column: auto;
+    }
+
+    .ledger-tax-year {
+      position: relative;
+      min-inline-size: 7rem;
+      padding: 0.38rem 0.65rem;
+      border: 3px double rgb(102 61 65 / 0.46);
+      background-color: #f8ead4;
+    }
+
+    .ledger-disclaimer {
+      padding: 0.28rem 0.55rem;
     }
 
     .ledger-content {
@@ -323,6 +427,10 @@
       opacity: 0.86;
     }
 
+    .ledger-dock {
+      bottom: calc(2.75rem + env(safe-area-inset-bottom));
+    }
+
     .ledger-dock-item {
       min-block-size: 3rem;
       padding-inline: 1.3rem;
@@ -330,6 +438,26 @@
 
     .ledger-dock-drop {
       inset-block: 7px;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .ledger-tax-year::before,
+    .ledger-tax-year::after {
+      position: absolute;
+      inset-block-start: calc(50% - 1px);
+      inline-size: clamp(1.5rem, 5vw, 4rem);
+      block-size: 4px;
+      border-block: 1px solid rgb(107 69 61 / 0.25);
+      content: "";
+    }
+
+    .ledger-tax-year::before {
+      inset-inline-end: calc(100% + 0.55rem);
+    }
+
+    .ledger-tax-year::after {
+      inset-inline-start: calc(100% + 0.55rem);
     }
   }
 

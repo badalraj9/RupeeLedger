@@ -29,11 +29,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   <span className="absolute text-base font-semibold">₹</span>
                 </span>
               </div>
-              <p className="flex items-baseline gap-x-2 text-xs leading-tight text-plum md:block md:border-l md:border-rule md:pl-5">
-                <span className="text-[0.625rem] font-semibold tracking-[0.13em] text-muted-ink uppercase md:block">Tax year</span>{" "}
+              <p className="ledger-tax-year flex items-baseline gap-x-2 text-xs leading-tight text-plum md:grid md:justify-items-center md:gap-y-1">
+                <span className="text-[0.625rem] font-semibold tracking-[0.13em] text-muted-ink uppercase">Tax year</span>{" "}
                 <span className="font-mono text-[0.8125rem] font-medium tabular-nums">2026–27</span>
               </p>
-              <p className="justify-self-end text-[0.625rem] font-bold tracking-[0.12em] text-plum sm:text-xs">NOT TAX ADVICE</p>
+              <p className="ledger-disclaimer justify-self-end text-[0.625rem] font-bold tracking-[0.12em] text-plum sm:text-xs">NOT TAX ADVICE</p>
             </header>
             {children}
           </div>
