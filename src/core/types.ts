@@ -116,6 +116,16 @@ export interface FifoRealization {
   realized: { stcg: Paise; ltcg: Paise; stcl: Paise; ltcl: Paise };
 }
 
+export interface LossSetoffResult {
+  netStcg: Paise;
+  netLtcg: Paise;
+  stclUsedAgainstStcg: Paise;
+  stclUsedAgainstLtcg: Paise;
+  ltclUsedAgainstLtcg: Paise;
+  carryForwardStcl: Paise;
+  carryForwardLtcl: Paise;
+}
+
 export interface FrictionModel {
   label: string;
   source: string;
