@@ -9,9 +9,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, and T-030 old-regime `computeTax`; no frontend files changed, and T-024 remains Cloud-blocked. | [E-027](#e-027--implement-old-regime-tax-calculation), [E-026](#e-026--record-t-024-cloud-validation-blocker), [E-025](#e-025--add-tax-engine-properties) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, and T-030 passes TV-07 plus HRA cases; T-024 remains unverified. | [E-027](#e-027--implement-old-regime-tax-calculation), [E-026](#e-026--record-t-024-cloud-validation-blocker), [E-025](#e-025--add-tax-engine-properties) |
-| 6. Review | Findings, statutory verification, and fixes | T-022 checks audit rule IDs and unverified references; P2 review, T-030's HIGH diff review, and P3 statutory verification O-1 remain pending. | [E-027](#e-027--implement-old-regime-tax-calculation), [E-026](#e-026--record-t-024-cloud-validation-blocker), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, and T-031 NEW surcharge relief; no frontend files changed, and T-024 remains Cloud-blocked. | [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-027](#e-027--implement-old-regime-tax-calculation), [E-026](#e-026--record-t-024-cloud-validation-blocker) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, and T-031 passes TV-09 and threshold continuity tests. | [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-027](#e-027--implement-old-regime-tax-calculation), [E-025](#e-025--add-tax-engine-properties) |
+| 6. Review | Findings, statutory verification, and fixes | T-031 keeps SPR-09 marked unverified; P2 review, T-031's HIGH diff review, and P3 statutory verification O-1 remain pending. | [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-027](#e-027--implement-old-regime-tax-calculation), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -855,3 +855,39 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 ### Correction to E-027 (2026-11-30 IST)
 
 - Verification — The initial `npm.cmd run typecheck` failed with TS18048 because TypeScript treated the TV-07 fixture lookup as possibly undefined. The lookup now uses a non-null assertion after the fixture loader verifies all required vector IDs; the rerun and final typecheck passed.
+
+### E-028 — Implement flagged surcharge and marginal relief
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-30 |
+| Stage(s) | 4. Build, 5. Test, 6. Review |
+| Task | T-031 — Flagged surcharge and marginal relief |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH to recursive tax relief logic; GPT-6 is the model shown, but the exact effort selection was not exposed. |
+| Verdict | ACCEPTED |
+| Commit(s) | `2711126` |
+
+**Outcome** — Added recursive NEW-regime surcharge and threshold marginal relief from SPR-09, with an ordered audit trail for unrelieved surcharge, threshold cap, relief, applied surcharge, and total relief. Special-rate gains return `UNSUPPORTED_SURCHARGE_WITH_SPECIAL_INCOME`. Per the user's clarification and the SRS register's missing OLD-regime cap, OLD surcharge remains `UNSUPPORTED`. SPR-09 remains unverified, so related audit steps are `verified: false` with no statute citation. Added TV-09 exact checks, 50L/1Cr/2Cr boundary and one-paise continuity tests, unsupported STCG/LTCG cases, the audit snapshot update, and the R-105 traceability row. No frontend files changed.
+
+**Verification**
+
+- Initial `npm.cmd run test -- tests/core/tax-surcharge.test.ts tests/core/tax-compute.test.ts` — failed with `ReferenceError: marginalReliefVerified is not defined`; renamed the rebate relief variable and reran.
+- Initial `npm.cmd run typecheck` — failed with TS2552 for the same renamed variable; corrected it and reran successfully.
+- `npm.cmd run test -- tests/core/tax-surcharge.test.ts tests/core/tax-compute.test.ts` — after the variable fix, calculation tests passed but the existing audit snapshot mismatched; `npm.cmd run test -- tests/core/tax-compute.test.ts -u` then passed, 20 tests, and updated the snapshot.
+- Initial `npm.cmd run lint` — failed on an unsafe optional-chain non-null assertion; replaced it with an explicit result check.
+- Initial `npm.cmd run test` and `npm.cmd run test:invariants` — failed because the purity scanner rejected the `[number]` indexed type in `tax/surcharge.ts`; replaced it with an explicit structural type.
+- `npm.cmd run test -- tests/core/tax-old.test.ts tests/core/tax-surcharge.test.ts` — passed, 2 files and 21 tests.
+- `npm.cmd run typecheck` — passed; Next.js generated route types and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 13 files and 119 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 11 source files, and 4 files with 22 invariant tests passed.
+- `npm.cmd run build` — passed; Next.js generated static routes for `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- `git diff --check` — passed.
+- T-031 acceptance gate — TV-09 matches exactly: unrelieved surcharge 11,100,000 paise, total-tax cap 118,000,000, applied surcharge 7,000,000, marginal relief 4,100,000, cess 4,720,000, and total tax 122,720,000. Tests cover exact and one-paise-above values at 50L, 1Cr, and 2Cr. T-031 is checked in `BUILD.md` after implementation commit `2711126`.
+
+**Evidence**
+
+- [Surcharge calculation](../src/core/tax/surcharge.ts), [tax engine](../src/core/tax/compute.ts), [surcharge tests](../tests/core/tax-surcharge.test.ts), [tax-vector tests](../tests/core/tax-compute.test.ts), [TV-09](../tests/vectors/TV-09.json), and [traceability](TRACEABILITY.md).
