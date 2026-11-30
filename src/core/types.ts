@@ -95,6 +95,27 @@ export interface Lot {
   costPerUnit: Paise;
 }
 
+export interface FifoInput {
+  lots: Lot[];
+  prices: Record<string, Paise>;
+  sellUnitsByInstrument: Record<string, bigint>;
+  sellDate: IsoDate;
+}
+
+export interface FifoRealizedLot {
+  lotId: string;
+  instrumentId: string;
+  units: bigint;
+  gain: Paise;
+  term: 'ST' | 'LT';
+}
+
+export interface FifoRealization {
+  consumedLots: FifoRealizedLot[];
+  remainingLots: Lot[];
+  realized: { stcg: Paise; ltcg: Paise; stcl: Paise; ltcl: Paise };
+}
+
 export interface FrictionModel {
   label: string;
   source: string;
