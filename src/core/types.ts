@@ -139,6 +139,33 @@ export interface FrictionModel {
   flatPerOrder: Paise;
 }
 
+export interface RoundTripFrictionInput {
+  units: bigint;
+  pricePerUnitPaise: Paise;
+  model: FrictionModel;
+}
+
+export interface RoundTripFrictionResult {
+  sellValuePaise: Paise;
+  rebuyValuePaise: Paise;
+  sellCharges: {
+    sttPaise: Paise;
+    exchangePaise: Paise;
+    gstOnExchangePaise: Paise;
+    flatOrderPaise: Paise;
+    totalPaise: Paise;
+  };
+  rebuyCharges: {
+    sttPaise: Paise;
+    exchangePaise: Paise;
+    gstOnExchangePaise: Paise;
+    stampDutyPaise: Paise;
+    flatOrderPaise: Paise;
+    totalPaise: Paise;
+  };
+  totalPaise: Paise;
+}
+
 export interface HarvestInput {
   lots: Lot[];
   prices: Record<string, Paise>;
