@@ -9,9 +9,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, T-031 surcharge relief, T-032 regime comparison, T-033 salary sweep, T-050 FIFO realization, and T-051 loss set-off; T-024 remains Cloud-blocked, and no frontend files changed. | [E-033](#e-033--implement-stclltcl-set-off-and-carry-forward), [E-032](#e-032--implement-fifo-lot-realization-and-term-test), [E-031](#e-031--implement-bounded-salary-sweep) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, T-031 passes TV-09 and threshold continuity tests, T-032 passes the Rs 4,01,000 threshold, T-033 reproduces TV-02..TV-05, T-050 passes TV-14 FIFO fields plus calendar boundaries, and T-051 passes TV-14 net-LTCG and set-off/carry-forward cases. | [E-033](#e-033--implement-stclltcl-set-off-and-carry-forward), [E-032](#e-032--implement-fifo-lot-realization-and-term-test), [E-025](#e-025--add-tax-engine-properties) |
-| 6. Review | Findings, statutory verification, and fixes | T-050 and T-051's P5 Claude diff reviews, the P2 review, T-031 HIGH diff review, and statutory verification O-1 remain pending; SPR-09 remains unverified. | [E-033](#e-033--implement-stclltcl-set-off-and-carry-forward), [E-032](#e-032--implement-fifo-lot-realization-and-term-test), [E-030](#e-030--implement-regime-comparison-and-break-even-search), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, T-031 surcharge relief, T-032 regime comparison, T-033 salary sweep, T-050 FIFO realization, T-051 loss set-off, and T-052 round-trip friction; T-024 remains Cloud-blocked, and no frontend files changed. | [E-034](#e-034--implement-round-trip-friction), [E-033](#e-033--implement-stclltcl-set-off-and-carry-forward), [E-032](#e-032--implement-fifo-lot-realization-and-term-test) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, T-031 passes TV-09 and threshold continuity tests, T-032 passes the Rs 4,01,000 threshold, T-033 reproduces TV-02..TV-05, T-050 passes TV-14 FIFO fields plus calendar boundaries, T-051 passes TV-14 net-LTCG and set-off/carry-forward cases, and T-052 passes hand-computed two-entry friction cases. | [E-034](#e-034--implement-round-trip-friction), [E-033](#e-033--implement-stclltcl-set-off-and-carry-forward), [E-025](#e-025--add-tax-engine-properties) |
+| 6. Review | Findings, statutory verification, and fixes | T-050 through T-052's P5 Claude diff reviews, the P2 review, T-031 HIGH diff review, and statutory verification O-1 remain pending; SPR-09 and SPR-11 remain unverified. | [E-034](#e-034--implement-round-trip-friction), [E-033](#e-033--implement-stclltcl-set-off-and-carry-forward), [E-032](#e-032--implement-fifo-lot-realization-and-term-test), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -1052,3 +1052,35 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 ### Correction to E-033 (2026-11-30 IST)
 
 - Coverage measurement — `npm.cmd ls @vitest/coverage-v8` reported `(empty)` and `package.json` has no coverage script. No dependency was added under INV-10. The new set-off cases pass, but the repository-wide 95% `src/core` line-coverage requirement remains unmeasured, as noted in `BUILD.md`.
+
+### E-034 — Implement round-trip friction
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-30 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-052 — Friction model and round-trip cost |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and MEDIUM to Ppm arithmetic; this task required per-entry half-even fee calculation and hand-checked sell/rebuy aggregation. The session did not expose the selected effort. |
+| Verdict | ACCEPTED |
+| Commit(s) | `18bdeb8` |
+
+**Outcome** — Added `calculateRoundTripFriction` for sell and rebuy values, applying STT by side, `exchangeBoth` on each entry, GST only to exchange charges, stamp duty on the rebuy, and `flatPerOrder` to each actual order. Each rate charge uses the existing half-even helpers. Zero units produce no order fees. The ordered SPR-11 audit step records model provenance and `verified: false`. No frontend files changed.
+
+**Verification**
+
+- Initial `npm.cmd run typecheck` — failed with TS18048 because test helper results remained optional; the helper now returns the narrowed result, and rerun passed.
+- `npm.cmd run test -- tests/core/harvest-friction.test.ts` — passed, 1 file and 13 tests.
+- `npm.cmd run typecheck` — passed; Next.js route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 18 files and 165 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 16 source files, and 4 invariant files with 22 tests passed.
+- `npm.cmd run build` — passed; production build completed and prerendered `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- `git diff --check` — passed.
+- T-052 acceptance — hand-computed sell charges total 2,615 paise, rebuy charges total 1,765 paise, and round-trip friction totals 4,380 paise; SPR-11 remains unverified in the audit. T-052 is checked in `BUILD.md` after implementation commit `18bdeb8`.
+
+**Evidence**
+
+- [Friction engine](../src/core/harvest/friction.ts), [friction tests](../tests/core/harvest-friction.test.ts), [friction result types](../src/core/types.ts), [SRS §4.3](01-SRS.md#43-friction-model), and [traceability](TRACEABILITY.md).
