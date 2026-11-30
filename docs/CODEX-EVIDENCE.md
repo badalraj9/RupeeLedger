@@ -9,9 +9,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, and T-031 NEW surcharge relief; no frontend files changed, and T-024 remains Cloud-blocked. | [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-027](#e-027--implement-old-regime-tax-calculation), [E-026](#e-026--record-t-024-cloud-validation-blocker) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, and T-031 passes TV-09 and threshold continuity tests. | [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-027](#e-027--implement-old-regime-tax-calculation), [E-025](#e-025--add-tax-engine-properties) |
-| 6. Review | Findings, statutory verification, and fixes | T-031 keeps SPR-09 marked unverified; P2 review, T-031's HIGH diff review, and P3 statutory verification O-1 remain pending. | [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-027](#e-027--implement-old-regime-tax-calculation), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, and T-031 NEW surcharge relief; T-032 is blocked on the unspecified break-even deduction axis, T-024 remains Cloud-blocked, and no frontend files changed. | [E-029](#e-029--record-t-032-break-even-specification-blocker), [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-026](#e-026--record-t-024-cloud-validation-blocker) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, and T-031 passes TV-09 and threshold continuity tests; T-032 checks were not run while its search definition is unresolved. | [E-029](#e-029--record-t-032-break-even-specification-blocker), [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-025](#e-025--add-tax-engine-properties) |
+| 6. Review | Findings, statutory verification, and fixes | T-032 awaits clarification of the break-even deduction axis in SRS §3.8; SPR-09 remains unverified, and P2 review, T-031's HIGH diff review, and P3 statutory verification O-1 remain pending. | [E-029](#e-029--record-t-032-break-even-specification-blocker), [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -891,3 +891,29 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Surcharge calculation](../src/core/tax/surcharge.ts), [tax engine](../src/core/tax/compute.ts), [surcharge tests](../tests/core/tax-surcharge.test.ts), [tax-vector tests](../tests/core/tax-compute.test.ts), [TV-09](../tests/vectors/TV-09.json), and [traceability](TRACEABILITY.md).
+
+### E-029 — Record T-032 break-even specification blocker
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-30 |
+| Stage(s) | 4. Build, 5. Test, 6. Review |
+| Task | T-032 — Regime comparison and break-even search |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and MEDIUM to comparison orchestration; the exact effort selection was not exposed. |
+| Verdict | BLOCKED |
+| Commit(s) | Pending |
+
+**Outcome** — No implementation was made. SRS §3.8 specifies a search in Rs 1,000 steps up to Rs 5,00,000 for the deduction level where OLD first wins, but does not define which deduction field or aggregate amount is varied. DESIGN §2 adds no definition. A clarification was requested; T-032 remains unchecked in `BUILD.md`. No frontend files changed.
+
+**Verification**
+
+- Read `AGENTS.md`, SRS §§3.8–3.9, DESIGN §2, and BUILD-PLAN P3/T-032; confirmed the break-even deduction axis is unspecified.
+- Typecheck, lint, tests, invariants, and build — not run because implementation is blocked on the required specification choice.
+- `git diff --check` — pending evidence commit.
+
+**Evidence**
+
+- [SRS §3.8](01-SRS.md#38-regime-comparison), [BUILD-PLAN T-032](03-BUILD-PLAN.md#p3-old-regime-comparison-sweep-surcharge), [`TaxComparison` contract](../src/core/types.ts), and [T-032 tracker row](../BUILD.md).
