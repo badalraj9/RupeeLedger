@@ -2,7 +2,7 @@ import { AuditBuilder } from '../audit/builder';
 import { applyBps } from '../math/rate';
 import { divRoundHalfEven } from '../math/round';
 import { STATUTORY_PARAMETERS } from '../params';
-import type { Result, TaxBreakdown, TaxInput } from '../types';
+import type { Paise, Result, TaxBreakdown, TaxInput } from '../types';
 import { slabTaxOld } from './slabs';
 
 function unsupported(reason: string): Result<TaxBreakdown> {
@@ -13,9 +13,15 @@ function minimum(leftPaise: bigint, rightPaise: bigint): bigint {
   return leftPaise < rightPaise ? leftPaise : rightPaise;
 }
 
-export function computeOldTax(input: TaxInput): Result<TaxBreakdown> {
+export function computeOldTax(
+  input: TaxInput,
+  additionalAggregateDeductionPaise: Paise = 0n,
+): Result<TaxBreakdown> {
   if (input.regime !== 'OLD') {
     return unsupported('The old-regime calculation requires regime OLD.');
+  }
+  if (additionalAggregateDeductionPaise < 0n) {
+    return unsupported('The hypothetical aggregate OLD deduction cannot be negative.');
   }
   if (input.surchargeEnabled) {
     return unsupported('OLD-regime surcharge is unsupported because SPR-09 does not define its cap.');
@@ -67,7 +73,8 @@ export function computeOldTax(input: TaxInput): Result<TaxBreakdown> {
     section123DeductionPaise -
     section126DeductionPaise -
     homeLoanInterestDeductionPaise -
-    employerNpsDeductionPaise;
+    employerNpsDeductionPaise -
+    additionalAggregateDeductionPaise;
   const normalTaxablePaise = incomeAfterDeductionsPaise > 0n ? incomeAfterDeductionsPaise : 0n;
   const totalIncomePaise = normalTaxablePaise + input.stcgEquity + input.ltcgEquityGross;
   const ltcgTaxablePaise =
@@ -108,7 +115,10 @@ export function computeOldTax(input: TaxInput): Result<TaxBreakdown> {
     statutoryParameters['SPR-05'].verified &&
     statutoryParameters['SPR-12'].verified &&
     statutoryParameters['SPR-02'].verified;
-  const normalTaxableVerified = ordinaryDeductionsVerified && statutoryParameters['SPR-07'].verified;
+  const normalTaxableVerified =
+    ordinaryDeductionsVerified &&
+    statutoryParameters['SPR-07'].verified &&
+    additionalAggregateDeductionPaise === 0n;
   const totalIncomeVerified = normalTaxableVerified;
   const specialTaxVerified = statutoryParameters['SPR-06'].verified;
   const slabTaxVerified = statutoryParameters['SPR-08'].verified && normalTaxableVerified;
@@ -246,9 +256,17 @@ export function computeOldTax(input: TaxInput): Result<TaxBreakdown> {
         sec126DeductionPaise: section126DeductionPaise.toString(),
         homeLoanInterestDeductionPaise: homeLoanInterestDeductionPaise.toString(),
         employerNpsDeductionPaise: employerNpsDeductionPaise.toString(),
+        ...(additionalAggregateDeductionPaise === 0n
+          ? {}
+          : {
+              hypotheticalAggregateOldDeductionPaise:
+                additionalAggregateDeductionPaise.toString(),
+            }),
       },
       formula:
-        'normalTaxable = max(0, salary + otherIncome - standardDeduction - hra - sec123 - sec126 - homeLoanInterest - employerNps)',
+        additionalAggregateDeductionPaise === 0n
+          ? 'normalTaxable = max(0, salary + otherIncome - standardDeduction - hra - sec123 - sec126 - homeLoanInterest - employerNps)'
+          : 'normalTaxable = max(0, salary + otherIncome - standardDeduction - hra - sec123 - sec126 - homeLoanInterest - employerNps - hypotheticalAggregateOldDeduction)',
       result: normalTaxablePaise.toString(),
       verified: normalTaxableVerified,
     })

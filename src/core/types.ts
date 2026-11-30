@@ -64,6 +64,22 @@ export interface TaxComparison {
   old: TaxBreakdown;
   recommended: 'NEW' | 'OLD';
   savings: Paise;
+  /** Component amounts are OLD minus NEW and may be negative. */
+  componentDifferences: {
+    normalTaxable: Paise;
+    totalIncome: Paise;
+    slabTax: Paise;
+    rebate: Paise;
+    marginalRelief: Paise;
+    slabTaxAfter: Paise;
+    specialTax: Paise;
+    surcharge: Paise;
+    cess: Paise;
+    totalTax: Paise;
+    effectiveRateBps: Bps;
+  };
+  /** Smallest additional aggregate OLD deduction that makes OLD tax strictly lower, or null. */
+  breakEvenDeductionPaise: Paise | null;
 }
 
 export interface Lot {
