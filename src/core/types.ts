@@ -198,8 +198,34 @@ export interface Loan {
   startDate: IsoDate;
   emiDay: bigint;
   tenureMonths: bigint;
-  rateChanges: Array<{ from: IsoDate; annualRate: Bps }>;
+  rateChanges: LoanRateChange[];
   emi?: Paise;
+}
+
+export interface LoanRateChange {
+  from: IsoDate;
+  annualRate: Bps;
+}
+
+export interface LoanInterestInput {
+  openingBalance: Paise;
+  fromDate: IsoDate;
+  toDate: IsoDate;
+  annualRate: Bps;
+  rateChanges: LoanRateChange[];
+}
+
+export interface LoanInterestSegment {
+  from: IsoDate;
+  to: IsoDate;
+  annualRate: Bps;
+  days: bigint;
+  interest: Paise;
+}
+
+export interface LoanInterestResult {
+  segments: LoanInterestSegment[];
+  totalInterest: Paise;
 }
 
 export interface LoanSchedule {
