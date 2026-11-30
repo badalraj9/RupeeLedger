@@ -851,3 +851,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Old-regime engine](../src/core/tax/compute-old.ts), [tax dispatcher](../src/core/tax/compute.ts), [old-regime tests and snapshot](../tests/core/tax-old.test.ts), [slab tests](../tests/core/tax-slabs.test.ts), [TV-07](../tests/vectors/TV-07.json), and [traceability](TRACEABILITY.md).
+
+### Correction to E-027 (2026-11-30 IST)
+
+- Verification — The initial `npm.cmd run typecheck` failed with TS18048 because TypeScript treated the TV-07 fixture lookup as possibly undefined. The lookup now uses a non-null assertion after the fixture loader verifies all required vector IDs; the rerun and final typecheck passed.
