@@ -7,7 +7,7 @@ import { loadVectorFixtures, type TaxVector } from '../../src/tests-support/vect
 
 const taxVectors = loadVectorFixtures().filter(
   (fixture): fixture is TaxVector =>
-    fixture.kind === 'tax' && fixture.id !== 'TV-07' && fixture.id !== 'TV-09',
+    fixture.kind === 'tax' && fixture.id !== 'TV-07',
 );
 
 const expectedAuditStepIds = [
@@ -22,10 +22,14 @@ const expectedAuditStepIds = [
   'TAX.NEW.SPECIAL_TAX',
   'TAX.NEW.SLAB_TAX',
   'TAX.NEW.REBATE',
-  'TAX.NEW.MARGINAL_RELIEF',
+  'TAX.NEW.REBATE_MARGINAL_RELIEF',
   'TAX.NEW.SLAB_AFTER',
   'TAX.NEW.TAX_BEFORE_SURCHARGE',
+  'TAX.NEW.SURCHARGE_UNRELIEVED',
+  'TAX.NEW.SURCHARGE_CAP',
+  'TAX.NEW.SURCHARGE_MARGINAL_RELIEF',
   'TAX.NEW.SURCHARGE',
+  'TAX.NEW.TOTAL_MARGINAL_RELIEF',
   'TAX.NEW.CESS',
   'TAX.NEW.TOTAL_TAX',
   'TAX.NEW.EFFECTIVE_RATE',
@@ -55,6 +59,12 @@ function toTaxInput(input: TaxVector['input']): TaxInput {
   };
 }
 
+function auditResultPaise(outcome: ReturnType<typeof computeTax>, stepId: string): bigint {
+  const result = outcome.auditSteps.find((step) => step.stepId === stepId)?.result;
+  if (result === undefined) throw new Error(`Expected audit result for ${stepId}.`);
+  return BigInt(result);
+}
+
 describe('computeTax for the NEW regime', () => {
   it.each(taxVectors)('$id matches its exact paise vector', (vector) => {
     const outcome = computeTax(toTaxInput(vector.input));
@@ -79,6 +89,12 @@ describe('computeTax for the NEW regime', () => {
       slabTaxAfterPaise: breakdown.slabTaxAfter,
       specialTaxPaise: breakdown.specialTax,
       cessPaise: breakdown.cess,
+      unrelievedSurchargePaise: auditResultPaise(
+        outcome,
+        'TAX.NEW.SURCHARGE_UNRELIEVED',
+      ),
+      surchargeCapPaise: auditResultPaise(outcome, 'TAX.NEW.SURCHARGE_CAP'),
+      surchargePaise: breakdown.surcharge,
       employerNpsCapPaise: applyBps(
         BigInt(vector.input.basicDaPaise),
         STATUTORY_PARAMETERS['SPR-07'].value.newRegimeEmployerNpsCapBps,
@@ -137,10 +153,21 @@ describe('computeTax for the NEW regime', () => {
     });
   });
 
-  it('returns explicit unsupported results for surcharge and statutory rounding', () => {
+  it('returns an explicit unsupported result for unverified statutory rounding', () => {
     const base = toTaxInput(taxVectors[0]!.input);
-    expect(computeTax({ ...base, surchargeEnabled: true }).status).toBe('UNSUPPORTED');
     expect(computeTax({ ...base, roundingMode: 'STATUTORY_10' }).status).toBe('UNSUPPORTED');
+  });
+
+  it.each([
+    ['STCG', { stcgEquity: 1n }],
+    ['LTCG', { ltcgEquityGross: 1n }],
+  ] as const)('returns unsupported for surcharge with special-rate %s income', (_kind, gain) => {
+    const base = toTaxInput(taxVectors[0]!.input);
+    expect(computeTax({ ...base, ...gain, surchargeEnabled: true })).toMatchObject({
+      status: 'UNSUPPORTED',
+      reason: 'UNSUPPORTED_SURCHARGE_WITH_SPECIAL_INCOME',
+      auditSteps: [],
+    });
   });
 
   it('does not treat a negative net capital gain as a tax deduction', () => {

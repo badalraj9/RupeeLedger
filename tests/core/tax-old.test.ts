@@ -164,8 +164,15 @@ describe('computeTax for the OLD regime', () => {
     expect(outcome.auditSteps).toMatchSnapshot();
   });
 
-  it('keeps surcharge and statutory rounding unsupported', () => {
-    expect(computeTax(oldTaxInput({ surchargeEnabled: true })).status).toBe('UNSUPPORTED');
+  it('keeps old-regime surcharge unsupported without a registered old-regime cap', () => {
+    expect(computeTax(oldTaxInput({ surchargeEnabled: true }))).toMatchObject({
+      status: 'UNSUPPORTED',
+      reason: 'OLD-regime surcharge is unsupported because SPR-09 does not define its cap.',
+      auditSteps: [],
+    });
+  });
+
+  it('keeps statutory rounding unsupported', () => {
     expect(computeTax(oldTaxInput({ roundingMode: 'STATUTORY_10' })).status).toBe('UNSUPPORTED');
   });
 });

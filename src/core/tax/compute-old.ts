@@ -18,7 +18,7 @@ export function computeOldTax(input: TaxInput): Result<TaxBreakdown> {
     return unsupported('The old-regime calculation requires regime OLD.');
   }
   if (input.surchargeEnabled) {
-    return unsupported('Surcharge is not supported until the surcharge task is implemented.');
+    return unsupported('OLD-regime surcharge is unsupported because SPR-09 does not define its cap.');
   }
   if (input.roundingMode === 'STATUTORY_10') {
     return unsupported('Statutory rounding is unverified and is not supported.');

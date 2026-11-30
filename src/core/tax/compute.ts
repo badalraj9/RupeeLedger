@@ -5,6 +5,7 @@ import { STATUTORY_PARAMETERS } from '../params';
 import type { Result, TaxBreakdown, TaxInput } from '../types';
 import { computeOldTax } from './compute-old';
 import { slabTaxNew } from './slabs';
+import { calculateNewRegimeSurcharge } from './surcharge';
 
 function unsupported(reason: string): Result<TaxBreakdown> {
   return { status: 'UNSUPPORTED', reason, auditSteps: [] };
@@ -17,14 +18,14 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
   if (input.regime !== 'NEW') {
     return unsupported('Only NEW and OLD regimes are supported by this task.');
   }
-  if (input.surchargeEnabled) {
-    return unsupported('Surcharge is not supported until the surcharge task is implemented.');
-  }
   if (input.roundingMode === 'STATUTORY_10') {
     return unsupported('Statutory rounding is unverified and is not supported.');
   }
   if (input.stcgEquity < 0n || input.ltcgEquityGross < 0n) {
     return unsupported('Capital gains must be non-negative after loss set-off.');
+  }
+  if (input.surchargeEnabled && (input.stcgEquity !== 0n || input.ltcgEquityGross !== 0n)) {
+    return unsupported('UNSUPPORTED_SURCHARGE_WITH_SPECIAL_INCOME');
   }
 
   const standardDeductionPaise =
@@ -66,7 +67,7 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
   const excessPaise =
     totalIncomePaise > rebateLimitPaise ? totalIncomePaise - rebateLimitPaise : 0n;
   let rebatePaise = 0n;
-  let marginalReliefPaise = 0n;
+  let rebateMarginalReliefPaise = 0n;
   let slabTaxAfterPaise = slabTaxPaise;
 
   if (totalIncomePaise <= rebateLimitPaise) {
@@ -80,11 +81,18 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
         ? slabTaxPaise
         : maximumSlabAfterReliefPaise;
     // R-103: Relief reduces slab tax only, preserving all special-rate tax.
-    marginalReliefPaise = slabTaxPaise - slabTaxAfterPaise;
+    rebateMarginalReliefPaise = slabTaxPaise - slabTaxAfterPaise;
   }
 
   const taxBeforeSurchargePaise = slabTaxAfterPaise + specialTaxPaise;
-  const surchargePaise = 0n;
+  const surchargeCalculation = calculateNewRegimeSurcharge(
+    normalTaxablePaise,
+    taxBeforeSurchargePaise,
+    input.surchargeEnabled,
+  );
+  const surchargePaise = surchargeCalculation.surchargePaise;
+  const marginalReliefPaise =
+    rebateMarginalReliefPaise + surchargeCalculation.marginalReliefPaise;
   const cessPaise = applyBps(
     taxBeforeSurchargePaise + surchargePaise,
     STATUTORY_PARAMETERS['SPR-13'].value.rateBps,
@@ -101,16 +109,20 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
   const slabTaxVerified = STATUTORY_PARAMETERS['SPR-01'].verified && normalTaxableVerified;
   const rebateVerified =
     STATUTORY_PARAMETERS['SPR-04'].verified && totalIncomeVerified && slabTaxVerified;
-  const marginalReliefVerified =
+  const rebateMarginalReliefVerified =
     STATUTORY_PARAMETERS['SPR-04'].verified &&
     totalIncomeVerified &&
     slabTaxVerified &&
     specialTaxVerified;
   const slabTaxAfterVerified =
-    slabTaxVerified && rebateVerified && marginalReliefVerified;
+    slabTaxVerified && rebateVerified && rebateMarginalReliefVerified;
   const taxBeforeSurchargeVerified = slabTaxAfterVerified && specialTaxVerified;
-  const surchargeVerified =
-    STATUTORY_PARAMETERS['SPR-09'].verified && !input.surchargeEnabled;
+  const surchargeVerified = STATUTORY_PARAMETERS['SPR-09'].verified;
+  const surchargeMarginalReliefVerified =
+    surchargeVerified && taxBeforeSurchargeVerified && input.surchargeEnabled;
+  const totalMarginalReliefVerified =
+    rebateMarginalReliefVerified &&
+    (!input.surchargeEnabled || surchargeMarginalReliefVerified);
   const cessVerified =
     STATUTORY_PARAMETERS['SPR-13'].verified &&
     taxBeforeSurchargeVerified &&
@@ -283,9 +295,9 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
       verified: rebateVerified,
     })
     .addStep({
-      stepId: 'TAX.NEW.MARGINAL_RELIEF',
+      stepId: 'TAX.NEW.REBATE_MARGINAL_RELIEF',
       ruleId: 'R-103',
-      statuteRef: marginalReliefVerified ? sections.rebate : null,
+      statuteRef: rebateMarginalReliefVerified ? sections.rebate : null,
       description: 'Marginal relief limits tax above the rebate threshold to excess income.',
       inputs: {
         totalIncomePaise: totalIncomePaise.toString(),
@@ -296,8 +308,8 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
       },
       formula:
         'relief = totalIncome > limit ? slabTax - min(slabTax, max(0, excess - specialTax)) : 0',
-      result: marginalReliefPaise.toString(),
-      verified: marginalReliefVerified,
+      result: rebateMarginalReliefPaise.toString(),
+      verified: rebateMarginalReliefVerified,
     })
     .addStep({
       stepId: 'TAX.NEW.SLAB_AFTER',
@@ -307,9 +319,9 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
       inputs: {
         slabTaxPaise: slabTaxPaise.toString(),
         rebatePaise: rebatePaise.toString(),
-        marginalReliefPaise: marginalReliefPaise.toString(),
+        marginalReliefPaise: rebateMarginalReliefPaise.toString(),
       },
-      formula: 'slabTaxAfter = slabTax - rebate - marginalRelief',
+      formula: 'slabTaxAfter = slabTax - rebate - rebateMarginalRelief',
       result: slabTaxAfterPaise.toString(),
       verified: slabTaxAfterVerified,
     })
@@ -327,14 +339,82 @@ export function computeTax(input: TaxInput): Result<TaxBreakdown> {
       verified: taxBeforeSurchargeVerified,
     })
     .addStep({
+      stepId: 'TAX.NEW.SURCHARGE_UNRELIEVED',
+      ruleId: 'R-105',
+      statuteRef: null,
+      description: 'Record unrelieved surcharge from an enabled SPR-09 band; otherwise zero.',
+      inputs: {
+        surchargeEnabled: input.surchargeEnabled.toString(),
+        taxBeforeSurchargePaise: taxBeforeSurchargePaise.toString(),
+        thresholdPaise: surchargeCalculation.thresholdPaise.toString(),
+        thresholdTotalTaxPaise: surchargeCalculation.thresholdTotalTaxPaise.toString(),
+        rateBps: surchargeCalculation.rateBps.toString(),
+      },
+      formula:
+        'unrelievedSurcharge = applyBps(taxBeforeSurcharge, activeRate) when enabled; otherwise 0',
+      result: surchargeCalculation.unrelievedSurchargePaise.toString(),
+      verified: surchargeVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.SURCHARGE_CAP',
+      ruleId: 'R-105',
+      statuteRef: null,
+      description: 'Record the total-tax cap for an active surcharge band; otherwise zero.',
+      inputs: {
+        thresholdPaise: surchargeCalculation.thresholdPaise.toString(),
+        thresholdTotalTaxPaise: surchargeCalculation.thresholdTotalTaxPaise.toString(),
+        incomeExcessPaise: surchargeCalculation.thresholdPaise > 0n
+          ? (normalTaxablePaise - surchargeCalculation.thresholdPaise).toString()
+          : '0',
+        taxBeforeSurchargePaise: taxBeforeSurchargePaise.toString(),
+      },
+      formula:
+        'totalTaxCap = TTS(threshold) + incomeExcess when a band is active; otherwise 0',
+      result: surchargeCalculation.totalTaxCapPaise.toString(),
+      verified: surchargeVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.SURCHARGE_MARGINAL_RELIEF',
+      ruleId: 'R-105',
+      statuteRef: null,
+      description: 'Reduce surcharge when needed to keep tax within the SPR-09 threshold cap.',
+      inputs: {
+        unrelievedSurchargePaise:
+          surchargeCalculation.unrelievedSurchargePaise.toString(),
+        appliedSurchargePaise: surchargePaise.toString(),
+      },
+      formula: 'surchargeMarginalRelief = unrelievedSurcharge - appliedSurcharge',
+      result: surchargeCalculation.marginalReliefPaise.toString(),
+      verified: surchargeMarginalReliefVerified,
+    })
+    .addStep({
       stepId: 'TAX.NEW.SURCHARGE',
       ruleId: 'R-105',
       statuteRef: null,
-      description: 'Surcharge is disabled; its unverified SPR-09 calculation is not applied.',
-      inputs: { surchargeEnabled: input.surchargeEnabled.toString() },
-      formula: 'surcharge = 0 when surchargeEnabled is false',
+      description: 'Apply SPR-09 surcharge after its marginal-relief cap.',
+      inputs: {
+        unrelievedSurchargePaise:
+          surchargeCalculation.unrelievedSurchargePaise.toString(),
+        totalTaxCapPaise: surchargeCalculation.totalTaxCapPaise.toString(),
+        surchargeEnabled: input.surchargeEnabled.toString(),
+      },
+      formula: 'surcharge = min(unrelievedSurcharge, totalTaxCap - taxBeforeSurcharge)',
       result: surchargePaise.toString(),
       verified: surchargeVerified,
+    })
+    .addStep({
+      stepId: 'TAX.NEW.TOTAL_MARGINAL_RELIEF',
+      ruleId: 'R-105',
+      statuteRef: null,
+      description: 'Total marginal relief combines rebate-edge and surcharge-threshold relief.',
+      inputs: {
+        rebateMarginalReliefPaise: rebateMarginalReliefPaise.toString(),
+        surchargeMarginalReliefPaise:
+          surchargeCalculation.marginalReliefPaise.toString(),
+      },
+      formula: 'marginalRelief = rebateMarginalRelief + surchargeMarginalRelief',
+      result: marginalReliefPaise.toString(),
+      verified: totalMarginalReliefVerified,
     })
     .addStep({
       stepId: 'TAX.NEW.CESS',
