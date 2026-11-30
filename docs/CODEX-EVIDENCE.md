@@ -1048,3 +1048,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Set-off engine](../src/core/harvest/setoff.ts), [set-off tests](../tests/core/harvest-setoff.test.ts), [set-off result type](../src/core/types.ts), [TV-14](../tests/vectors/TV-14.json), and [traceability](TRACEABILITY.md).
+
+### Correction to E-033 (2026-11-30 IST)
+
+- Coverage measurement — `npm.cmd ls @vitest/coverage-v8` reported `(empty)` and `package.json` has no coverage script. No dependency was added under INV-10. The new set-off cases pass, but the repository-wide 95% `src/core` line-coverage requirement remains unmeasured, as noted in `BUILD.md`.
