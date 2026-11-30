@@ -9,9 +9,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, T-031 surcharge relief, T-032 regime comparison, T-033 salary sweep, T-050 FIFO realization, T-051 loss set-off, T-052 round-trip friction, and T-053 bounded harvest solver; T-024 remains Cloud-blocked, and no frontend files changed. | [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-035](#e-035--clarify-harvest-solver-rules), [E-034](#e-034--implement-round-trip-friction) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, T-031 passes TV-09 and threshold continuity tests, T-032 passes the Rs 4,01,000 threshold, T-033 reproduces TV-02..TV-05, T-050 passes TV-14 FIFO fields plus calendar boundaries, T-051 passes TV-14 net-LTCG and set-off/carry-forward cases, T-052 passes hand-computed two-entry friction cases, and T-053 passes the tiny oracle, bounded-search, warning, and permutation tests. | [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-035](#e-035--clarify-harvest-solver-rules), [E-034](#e-034--implement-round-trip-friction) |
-| 6. Review | Findings, statutory verification, and fixes | T-050 through T-053's P5 Claude diff reviews, the P2 review, T-031 HIGH diff review, and statutory verification O-1 remain pending; SPR-09 and SPR-11 remain unverified. | [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-034](#e-034--implement-round-trip-friction), [E-033](#e-033--implement-stclltcl-set-off-and-carry-forward), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, T-031 surcharge relief, T-032 regime comparison, T-033 salary sweep, T-050 FIFO realization, T-051 loss set-off, T-052 round-trip friction, T-053 bounded harvest solver, and T-060 ACT/365 interest; T-024 remains Cloud-blocked, and no frontend files changed in these engine tasks. | [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-035](#e-035--clarify-harvest-solver-rules) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, T-031 passes TV-09 and threshold continuity tests, T-032 passes the Rs 4,01,000 threshold, T-033 reproduces TV-02..TV-05, T-050 passes TV-14 FIFO fields plus calendar boundaries, T-051 passes TV-14 net-LTCG and set-off/carry-forward cases, T-052 passes hand-computed two-entry friction cases, T-053 passes the tiny oracle, bounded-search, warning, and permutation tests, and T-060 passes TV-15 plus the leap-year and rate-segment cases. | [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-035](#e-035--clarify-harvest-solver-rules) |
+| 6. Review | Findings, statutory verification, and fixes | T-050 through T-053's P5 Claude diff reviews and T-060's P6 Claude review, the P2 review, T-031 HIGH diff review, and statutory verification O-1 remain pending; SPR-09 and SPR-11 remain unverified. | [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-034](#e-034--implement-round-trip-friction), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -1148,3 +1148,35 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Harvest solver](../src/core/harvest/solver.ts), [solver tests](../tests/core/harvest-solver.test.ts), [traceability](TRACEABILITY.md), [SRS §4.4](01-SRS.md#44-solver), [BUILD-PLAN T-053](03-BUILD-PLAN.md#p5-harvester), and [build tracker](../BUILD.md).
+
+### E-037 — Implement ACT/365 debt interest
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-30 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-060 — ACT/365 interest with rate-change segments |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH for day-count arithmetic and rate segmentation. The exact session effort was not exposed. |
+| Verdict | ACCEPTED — T-060 task gate passed; P6 Claude review remains pending |
+| Commit(s) | `f35efba` |
+
+**Outcome** — Added `calculateLoanInterest` and its input/result segment types. It uses civil-date day counts with the fixed ACT/365 denominator, applies rate changes effective on their dates, uses the latest prior rate at period start, splits at changes inside the half-open interval, rounds each segment with `divRoundHalfEven`, and returns an R-301 audit trace. Invalid dates, negative balances/rates, reversed periods, and duplicate rate-change dates return `UNSUPPORTED`. No frontend files changed.
+
+**Verification**
+
+- Initial focused run found incorrect hand-entered segment expectations; corrected the test expectations using the paise formula. The first core purity scan also caught array indexed-access types containing the banned `number` token; replaced those with named types.
+- `npm.cmd run typecheck` — passed; Next.js route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 20 files and 184 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 18 source files, and 4 invariant files with 22 tests passed.
+- `npm.cmd run build` — passed; production build compiled and prerendered `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- T-060 acceptance — the authoritative TV-15 fixture reproduces 764,384 paise, and the leap-year case counts 366 civil days while retaining the 365-day denominator. Hand-computed rate segments and input-order invariance also pass.
+- Coverage measurement — unavailable in the configured Vitest commands; the repository has no coverage script/provider installed, as recorded in the correction to E-033.
+- T-060 is checked in `BUILD.md` after implementation commit `f35efba`. The P6 Claude review remains outstanding.
+
+**Evidence**
+
+- [Debt interest engine](../src/core/debt/interest.ts), [debt interest tests](../tests/core/debt-interest.test.ts), [TV-15](../tests/vectors/TV-15.json), [traceability](TRACEABILITY.md), [SRS §5.1](01-SRS.md#51-interest), [BUILD-PLAN T-060](03-BUILD-PLAN.md#p6-debt-engine), and [build tracker](../BUILD.md).
