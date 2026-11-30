@@ -9,9 +9,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, and T-031 NEW surcharge relief; T-032 is blocked on the unspecified break-even deduction axis, T-024 remains Cloud-blocked, and no frontend files changed. | [E-029](#e-029--record-t-032-break-even-specification-blocker), [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-026](#e-026--record-t-024-cloud-validation-blocker) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, and T-031 passes TV-09 and threshold continuity tests; T-032 checks were not run while its search definition is unresolved. | [E-029](#e-029--record-t-032-break-even-specification-blocker), [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-025](#e-025--add-tax-engine-properties) |
-| 6. Review | Findings, statutory verification, and fixes | T-032 awaits clarification of the break-even deduction axis in SRS §3.8; SPR-09 remains unverified, and P2 review, T-031's HIGH diff review, and P3 statutory verification O-1 remain pending. | [E-029](#e-029--record-t-032-break-even-specification-blocker), [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, T-031 surcharge relief, and T-032 regime comparison; T-024 remains Cloud-blocked, and no frontend files changed. | [E-030](#e-030--implement-regime-comparison-and-break-even-search), [E-029](#e-029--record-t-032-break-even-specification-blocker), [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, T-031 passes TV-09 and threshold continuity tests, and T-032 passes the Rs 4,01,000 threshold and 501-candidate bound. | [E-030](#e-030--implement-regime-comparison-and-break-even-search), [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-025](#e-025--add-tax-engine-properties) |
+| 6. Review | Findings, statutory verification, and fixes | The T-032 deduction-axis question was clarified and implemented; SPR-09 remains unverified, and P2 review, T-031's HIGH diff review, and P3 statutory verification O-1 remain pending. | [E-030](#e-030--implement-regime-comparison-and-break-even-search), [E-029](#e-029--record-t-032-break-even-specification-blocker), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -39,7 +39,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Exact effort shown |
 | Model and effort fit | Why the choice suited this work |
 | Verdict | IN PROGRESS |
-| Commit(s) | Pending |
+| Commit(s) | `502949e` — blocker evidence record; no acceptance commit |
 
 **Outcome** — What changed, what was learned, or what blocked the run.
 
@@ -912,8 +912,43 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 
 - Read `AGENTS.md`, SRS §§3.8–3.9, DESIGN §2, and BUILD-PLAN P3/T-032; confirmed the break-even deduction axis is unspecified.
 - Typecheck, lint, tests, invariants, and build — not run because implementation is blocked on the required specification choice.
-- `git diff --check` — pending evidence commit.
+- `git diff --check` — passed before blocker evidence commit `502949e`.
 
 **Evidence**
 
 - [SRS §3.8](01-SRS.md#38-regime-comparison), [BUILD-PLAN T-032](03-BUILD-PLAN.md#p3-old-regime-comparison-sweep-surcharge), [`TaxComparison` contract](../src/core/types.ts), and [T-032 tracker row](../BUILD.md).
+
+### Correction to E-029 (2026-11-30 IST)
+
+- The user clarified that the break-even search should vary an aggregate OLD deduction independently of the current claims. The initial blocker was resolved and T-032 implementation continued; E-029 remains the record of the blocked interval before that clarification.
+
+### E-030 — Implement regime comparison and break-even search
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-30 |
+| Stage(s) | 4. Build, 5. Test, 6. Review |
+| Task | T-032 — Regime comparison and deterministic break-even search |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and MEDIUM to comparison orchestration; the exact effort selection was not exposed. |
+| Verdict | ACCEPTED |
+| Commit(s) | `a74f8d2` — implementation; `502949e` — initial blocker record |
+
+**Outcome** — Added `compareRegimes` to run NEW and OLD calculations, recommend the lower-tax regime with NEW winning ties, return OLD-minus-NEW differences for every breakdown component, and combine both regime audit traces with comparison steps. Per the user's clarification, the deterministic break-even search holds current OLD claims fixed and tests an additional hypothetical aggregate OLD deduction from 0 through Rs 5,00,000 in Rs 1,000 steps; it returns the first amount where OLD tax is strictly lower or `null` if none is found. Hypothetical deductions are explicit in the OLD audit and marked unverified. No frontend files changed.
+
+**Verification**
+
+- `npm.cmd run test -- tests/core/tax-compare.test.ts tests/core/tax-old.test.ts` — passed, 2 files and 20 tests.
+- `npm.cmd run typecheck` — passed; Next.js route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 14 files and 125 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 12 source files, and 4 invariant files with 22 tests passed.
+- `npm.cmd run build` — passed; production build completed and prerendered `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- `git diff --check` — passed.
+- T-032 acceptance — ties recommend NEW; output includes per-component differences and audit traces for both regimes; fixed input with existing Rs 4,00,000 OLD claims finds Rs 4,01,000 as the first strict-win aggregate deduction; no-break-even cases search all 501 candidates and return `null`. T-032 is checked in `BUILD.md` after implementation commit `a74f8d2`.
+
+**Evidence**
+
+- [Comparison engine](../src/core/tax/compare.ts), [OLD tax engine](../src/core/tax/compute-old.ts), [comparison tests](../tests/core/tax-compare.test.ts), [tax comparison types](../src/core/types.ts), and [traceability](TRACEABILITY.md).
