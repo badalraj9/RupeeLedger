@@ -128,13 +128,8 @@ describe('computeTax for the NEW regime', () => {
     expect(npsCap?.statuteRef).toBeNull();
   });
 
-  it('returns an explicit unsupported result for OLD and COMPARE regimes', () => {
+  it('returns an explicit unsupported result for the COMPARE regime', () => {
     const base = toTaxInput(taxVectors[0]!.input);
-    expect(computeTax({ ...base, regime: 'OLD' })).toMatchObject({
-      status: 'UNSUPPORTED',
-      reason: expect.any(String),
-      auditSteps: [],
-    });
     expect(computeTax({ ...base, regime: 'COMPARE' })).toMatchObject({
       status: 'UNSUPPORTED',
       reason: expect.any(String),

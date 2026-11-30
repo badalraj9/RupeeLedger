@@ -3,6 +3,7 @@ import { divRoundHalfEven } from '../math/round';
 import { applyBps } from '../math/rate';
 import { STATUTORY_PARAMETERS } from '../params';
 import type { Result, TaxBreakdown, TaxInput } from '../types';
+import { computeOldTax } from './compute-old';
 import { slabTaxNew } from './slabs';
 
 function unsupported(reason: string): Result<TaxBreakdown> {
@@ -10,8 +11,11 @@ function unsupported(reason: string): Result<TaxBreakdown> {
 }
 
 export function computeTax(input: TaxInput): Result<TaxBreakdown> {
+  if (input.regime === 'OLD') {
+    return computeOldTax(input);
+  }
   if (input.regime !== 'NEW') {
-    return unsupported('Only the NEW regime is supported by this task.');
+    return unsupported('Only NEW and OLD regimes are supported by this task.');
   }
   if (input.surchargeEnabled) {
     return unsupported('Surcharge is not supported until the surcharge task is implemented.');
