@@ -82,6 +82,11 @@ export interface TaxComparison {
   breakEvenDeductionPaise: Paise | null;
 }
 
+export interface SalarySweepPoint {
+  grossSalary: Paise;
+  totalTax: Paise;
+}
+
 export interface Lot {
   lotId: string;
   instrumentId: string;
