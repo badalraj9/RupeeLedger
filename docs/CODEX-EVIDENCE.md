@@ -9,9 +9,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, and T-023 tax properties; T-024's Cloud check is blocked because that surface is unavailable. | [E-026](#e-026--record-t-024-cloud-validation-blocker), [E-025](#e-025--add-tax-engine-properties), [E-024](#e-024--add-detailed-new-regime-tax-audit-steps) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-022 snapshots representative traces, and T-023 runs 15,000 seeded tax property cases; T-024 remains unverified pending Cloud execution. | [E-026](#e-026--record-t-024-cloud-validation-blocker), [E-025](#e-025--add-tax-engine-properties), [E-019](#e-019--transcribe-and-validate-mandatory-vectors) |
-| 6. Review | Findings, statutory verification, and fixes | T-022 checks audit rule IDs and unverified references; the P2 Claude diff review remains pending, and T-024 is blocked by unavailable Cloud execution. | [E-026](#e-026--record-t-024-cloud-validation-blocker), [E-024](#e-024--add-detailed-new-regime-tax-audit-steps), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, and T-030 old-regime `computeTax`; no frontend files changed, and T-024 remains Cloud-blocked. | [E-027](#e-027--implement-old-regime-tax-calculation), [E-026](#e-026--record-t-024-cloud-validation-blocker), [E-025](#e-025--add-tax-engine-properties) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, and T-030 passes TV-07 plus HRA cases; T-024 remains unverified. | [E-027](#e-027--implement-old-regime-tax-calculation), [E-026](#e-026--record-t-024-cloud-validation-blocker), [E-025](#e-025--add-tax-engine-properties) |
+| 6. Review | Findings, statutory verification, and fixes | T-022 checks audit rule IDs and unverified references; P2 review, T-030's HIGH diff review, and P3 statutory verification O-1 remain pending. | [E-027](#e-027--implement-old-regime-tax-calculation), [E-026](#e-026--record-t-024-cloud-validation-blocker), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -820,3 +820,34 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Build plan T-024](03-BUILD-PLAN.md#p2-new-regime-tax-engine), [T-024 tracker item](../BUILD.md), and [existing tax vectors](../tests/vectors/).
+
+### E-027 — Implement old-regime tax calculation
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-30 |
+| Stage(s) | 4. Build, 5. Test, 6. Review |
+| Task | T-030 — Old-regime slabs, HRA, deduction caps, age bands, and rebate |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH to interacting statutory tax rules; GPT-6 is the model shown, but the exact effort selection was not exposed. |
+| Verdict | ACCEPTED |
+| Commit(s) | `b31eee1` |
+
+**Outcome** — Added age-band old-regime slabs and an OLD branch in `computeTax`, including the old standard deduction, HRA formula and floor, s.123 and home-loan caps, the user-capped s.126 input, the SPR-07 employer NPS cap, rebate on slab tax only, equity special tax, cess, and an ordered audit trace. Added exact TV-07, slab, HRA, deduction-cap, rebate, verification-status, and snapshot tests, plus the R-106 traceability row. The existing `TaxInput` contains only `sec126`, so the engine treats it as the user-entered capped amount. No frontend files changed. Claude review of this HIGH diff and SRS O-1 statutory verification remain pending.
+
+**Verification**
+
+- `npm.cmd run test -- tests/core/tax-old.test.ts tests/core/tax-slabs.test.ts tests/core/tax-compute.test.ts` — passed, 3 files and 51 tests; generated the old-regime audit snapshot.
+- `npm.cmd run typecheck` — passed; Next.js generated route types and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 12 files and 108 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 10 source files, and 4 files with 22 invariant tests passed.
+- `npm.cmd run build` — passed; Next.js generated static routes for `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- `git diff --check` — passed.
+- T-030 acceptance gate — TV-07 matches exactly at 10,660,000 paise (taxable income 95,000,000; slab tax 10,250,000; cess 410,000), and all five HRA cap/floor cases pass. T-030 is checked in `BUILD.md` after implementation commit `b31eee1`.
+
+**Evidence**
+
+- [Old-regime engine](../src/core/tax/compute-old.ts), [tax dispatcher](../src/core/tax/compute.ts), [old-regime tests and snapshot](../tests/core/tax-old.test.ts), [slab tests](../tests/core/tax-slabs.test.ts), [TV-07](../tests/vectors/TV-07.json), and [traceability](TRACEABILITY.md).
