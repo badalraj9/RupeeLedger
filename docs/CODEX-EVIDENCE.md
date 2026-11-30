@@ -9,9 +9,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, T-031 surcharge relief, T-032 regime comparison, T-033 salary sweep, T-050 FIFO realization, T-051 loss set-off, and T-052 round-trip friction; T-053 awaits clarification of two underspecified solver rules, T-024 remains Cloud-blocked, and no frontend files changed. | [E-035](#e-035--clarify-harvest-solver-rules), [E-034](#e-034--implement-round-trip-friction), [E-033](#e-033--implement-stclltcl-set-off-and-carry-forward) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, T-031 passes TV-09 and threshold continuity tests, T-032 passes the Rs 4,01,000 threshold, T-033 reproduces TV-02..TV-05, T-050 passes TV-14 FIFO fields plus calendar boundaries, T-051 passes TV-14 net-LTCG and set-off/carry-forward cases, and T-052 passes hand-computed two-entry friction cases; T-053 has not entered implementation pending clarification. | [E-035](#e-035--clarify-harvest-solver-rules), [E-034](#e-034--implement-round-trip-friction), [E-033](#e-033--implement-stclltcl-set-off-and-carry-forward) |
-| 6. Review | Findings, statutory verification, and fixes | T-050 through T-052's P5 Claude diff reviews, the P2 review, T-031 HIGH diff review, and statutory verification O-1 remain pending; SPR-09 and SPR-11 remain unverified. | [E-034](#e-034--implement-round-trip-friction), [E-033](#e-033--implement-stclltcl-set-off-and-carry-forward), [E-032](#e-032--implement-fifo-lot-realization-and-term-test), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, T-031 surcharge relief, T-032 regime comparison, T-033 salary sweep, T-050 FIFO realization, T-051 loss set-off, T-052 round-trip friction, and T-053 bounded harvest solver; T-024 remains Cloud-blocked, and no frontend files changed. | [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-035](#e-035--clarify-harvest-solver-rules), [E-034](#e-034--implement-round-trip-friction) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, T-031 passes TV-09 and threshold continuity tests, T-032 passes the Rs 4,01,000 threshold, T-033 reproduces TV-02..TV-05, T-050 passes TV-14 FIFO fields plus calendar boundaries, T-051 passes TV-14 net-LTCG and set-off/carry-forward cases, T-052 passes hand-computed two-entry friction cases, and T-053 passes the tiny oracle, bounded-search, warning, and permutation tests. | [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-035](#e-035--clarify-harvest-solver-rules), [E-034](#e-034--implement-round-trip-friction) |
+| 6. Review | Findings, statutory verification, and fixes | T-050 through T-053's P5 Claude diff reviews, the P2 review, T-031 HIGH diff review, and statutory verification O-1 remain pending; SPR-09 and SPR-11 remain unverified. | [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-034](#e-034--implement-round-trip-friction), [E-033](#e-033--implement-stclltcl-set-off-and-carry-forward), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -1110,3 +1110,41 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [SRS §4.1–4.4](01-SRS.md#41-domain), [BUILD-PLAN T-053](03-BUILD-PLAN.md#p5-harvester), [harvest input and result contracts](../src/core/types.ts), and [T-053 tracker row](../BUILD.md).
+
+### Correction to E-035 (2026-11-30 IST)
+
+- The user clarified that sell-side friction is allocated by consumed FIFO lot sale value, half-even rounded, with any residual assigned to the last FIFO lot.
+- The user clarified that the exemption candidate is derived per instrument by simulating its FIFO sale against current YTD set-off and friction, then flooring the quantity at the exemption boundary.
+- The E-035 blocked-run record was committed as `b117383`; that SHA was not available when the record was first written. T-053 resumed after these answers. The BLOCKED verdict above accurately records the earlier run; implementation and verification are recorded in E-036.
+
+### E-036 — Implement bounded FIFO harvest solver
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-30 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-053 — Bounded harvest candidate search, tax objective, warnings, and abstention |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH for combinatorial search with tax cliffs. The exact session effort was not exposed. |
+| Verdict | ACCEPTED — T-053 task gate passed; P5 Claude diff review remains pending |
+| Commit(s) | `8bfb41d` |
+
+**Outcome** — Added `planHarvest` with per-instrument zero, cumulative FIFO-boundary, and simulated exemption candidates; exhaustive deterministic search with 8-instrument and 200,000-combination caps; FIFO realization, sale-friction allocation, loss set-off, and full tax evaluation; `tax + roundTripFriction` selection with deterministic tie-breaking; carry-forward reporting; the R-204 rebate-threshold warning; and informational rebuy-basis audit steps. User clarifications are captured above. No frontend files changed.
+
+**Verification**
+
+- `npm.cmd run typecheck` — passed; Next.js route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 19 files and 176 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 17 source files, and 4 invariant files with 22 tests passed.
+- `npm.cmd run build` — passed; production build compiled and prerendered `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- `git diff --cached --check` — passed before commit.
+- T-053 acceptance — the tiny brute-force oracle and full-result lot-permutation property pass; TV-14 FIFO lots are exercised through the solver's specified candidate set. The harvest test suite also covers friction allocation/residual, exemption candidate flooring, rebate warning, limits, unsupported pricing, COMPARE ties, and the zero-sale objective bound.
+- Coverage measurement — unavailable in the configured Vitest commands; the repository has no coverage script/provider installed, as recorded in the correction to E-033.
+- T-053 is checked in `BUILD.md` after implementation commit `8bfb41d`. The P5 Claude diff review remains outstanding.
+
+**Evidence**
+
+- [Harvest solver](../src/core/harvest/solver.ts), [solver tests](../tests/core/harvest-solver.test.ts), [traceability](TRACEABILITY.md), [SRS §4.4](01-SRS.md#44-solver), [BUILD-PLAN T-053](03-BUILD-PLAN.md#p5-harvester), and [build tracker](../BUILD.md).
