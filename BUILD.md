@@ -42,7 +42,7 @@ Estimates are focused engineering hours. They include implementation, task-speci
 
 ### P5 — FIFO harvest engine · 13–23 hours
 
-- [ ] T-050 — Implement FIFO lot consumption and the calendar-month long-term test. **3–5 h**
+- [x] T-050 — Implement FIFO lot consumption and the calendar-month long-term test. **3–5 h**
 - [ ] T-051 — Implement STCL/LTCL set-off and carry-forward reporting. **2–4 h**
 - [ ] T-052 — Implement the friction model and round-trip cost. **2–4 h**
 - [ ] T-053 — Implement bounded candidate search, tax objective, warnings, and abstention behavior. **6–10 h**
