@@ -9,8 +9,8 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, T-031 surcharge relief, and T-032 regime comparison; T-024 remains Cloud-blocked, and no frontend files changed. | [E-030](#e-030--implement-regime-comparison-and-break-even-search), [E-029](#e-029--record-t-032-break-even-specification-blocker), [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, T-031 passes TV-09 and threshold continuity tests, and T-032 passes the Rs 4,01,000 threshold and 501-candidate bound. | [E-030](#e-030--implement-regime-comparison-and-break-even-search), [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief), [E-025](#e-025--add-tax-engine-properties) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, T-031 surcharge relief, T-032 regime comparison, and T-033 salary sweep; T-024 remains Cloud-blocked, and no frontend files changed. | [E-031](#e-031--implement-bounded-salary-sweep), [E-030](#e-030--implement-regime-comparison-and-break-even-search), [E-028](#e-028--implement-flagged-surcharge-and-marginal-relief) |
+| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, T-031 passes TV-09 and threshold continuity tests, T-032 passes the Rs 4,01,000 threshold, and T-033 reproduces TV-02..TV-05 with the 2,000-point bound. | [E-031](#e-031--implement-bounded-salary-sweep), [E-030](#e-030--implement-regime-comparison-and-break-even-search), [E-025](#e-025--add-tax-engine-properties) |
 | 6. Review | Findings, statutory verification, and fixes | The T-032 deduction-axis question was clarified and implemented; SPR-09 remains unverified, and P2 review, T-031's HIGH diff review, and P3 statutory verification O-1 remain pending. | [E-030](#e-030--implement-regime-comparison-and-break-even-search), [E-029](#e-029--record-t-032-break-even-specification-blocker), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -952,3 +952,34 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Comparison engine](../src/core/tax/compare.ts), [OLD tax engine](../src/core/tax/compute-old.ts), [comparison tests](../tests/core/tax-compare.test.ts), [tax comparison types](../src/core/types.ts), and [traceability](TRACEABILITY.md).
+
+### E-031 — Implement bounded salary sweep
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-11-30 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-033 — Bounded salary sweep |
+| Codex surface | Codex desktop with shell |
+| Model | GPT-6 |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and MEDIUM to a bounded loop over the verified tax engine; the exact effort selection was not exposed. |
+| Verdict | ACCEPTED |
+| Commit(s) | `5dfaa11` |
+
+**Outcome** — Added `salarySweep(input, fromSalary, toSalary, step)` for NEW and OLD inputs. Per the user's clarification, it enforces a fixed Rs 1,000 increment, includes the start and evaluates each point through the end bound when it lands on that increment, and returns an `ABSTAIN` before computing any tax if the range exceeds 2,000 points. Each returned point contains gross salary and total tax, with an ordered audit point. No frontend files changed.
+
+**Verification**
+
+- `npm.cmd run test -- tests/core/tax-sweep.test.ts tests/core/tax-compute.test.ts` — passed, 2 files and 28 tests.
+- `npm.cmd run typecheck` — passed; Next.js route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 15 files and 133 tests.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 13 source files, and 4 invariant files with 22 tests passed.
+- `npm.cmd run build` — passed; production build completed and prerendered `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- `git diff --check` — passed.
+- T-033 acceptance — one-point sweeps reproduce TV-02, TV-03, TV-04, and TV-05 exactly; the sweep returns 2,000 points at the limit and abstains at 2,001. T-033 is checked in `BUILD.md` after implementation commit `5dfaa11`.
+
+**Evidence**
+
+- [Salary sweep engine](../src/core/tax/sweep.ts), [salary sweep tests](../tests/core/tax-sweep.test.ts), [sweep result type](../src/core/types.ts), and [traceability](TRACEABILITY.md).

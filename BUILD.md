@@ -36,7 +36,7 @@ Estimates are focused engineering hours. They include implementation, task-speci
 - [x] T-030 — Implement old-regime slabs, HRA, deduction caps, age bands, and rebate. **4–8 h**
 - [x] T-031 — Implement flagged surcharge and marginal relief, with explicit unsupported cases. **4–8 h**
 - [x] T-032 — Implement regime comparison and deterministic break-even search. **2–4 h**
-- [ ] T-033 — Implement the bounded salary sweep. **2–4 h**
+- [x] T-033 — Implement the bounded salary sweep. **2–4 h**
 
 **Gate:** TV-07 and TV-09 pass; comparison and sweep acceptance checks pass; SRS O-1 is completed by its assigned owner.
 
