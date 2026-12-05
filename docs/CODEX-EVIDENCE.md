@@ -1493,3 +1493,36 @@ BUILD-PLAN T-090's acceptance gate is a green run on main, not a local YAML chec
 **Evidence**
 
 - [Successful CI run](https://github.com/badalraj9/RupeeLedger/actions/runs/47504045525), [successful verification job](https://github.com/badalraj9/RupeeLedger/actions/runs/47504045525/job/145624217387), [CI workflow](../.github/workflows/ci.yml), and [build tracker](../BUILD.md).
+
+### E-047 — Enforce requirement traceability and vector count
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 8. Automate, 5. Test |
+| Task | T-091 — CI requirement-traceability and vector-count check |
+| Codex surface | Codex desktop with shell |
+| Model | gpt-6.1-sol |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and LOW to this script and its failure-path tests; exact session effort was not exposed. |
+| Verdict | BLOCKED — checker implemented; five real SRS test mappings remain absent |
+| Commit(s) | `a3267a5` |
+
+**Outcome** — Added a strict checker deriving requirement and vector IDs from the binding SRS, expanding requirement ranges, validating existing local test links and checking exact vector filenames/IDs. Added `test:traceability` and a mandatory CI step. Tests prove complete fixtures pass and missing mappings/files, unknown IDs, unsafe paths and malformed vector sets fail. Added only genuine missing references to existing tests for R-007, R-008 and R-102; no exclusions or placeholder mappings were introduced.
+
+The actual repository reports 33/38 requirements mapped and all 15 vectors present. R-402, R-404 and R-406 require unfinished frontend/browser work; R-502 lacks measured coverage and R-503 lacks timing verification. These cannot be honestly resolved by adding links to unrelated tests. T-091 remains unchecked. **Pushing this strict check will make CI fail until these five gaps are resolved**, even though the existing unit and invariant suites pass. No push was performed.
+
+**Verification**
+
+- Focused checker/workflow tests — passed, 2 files and 8 tests.
+- `npm.cmd run typecheck` — PASS; route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — PASS with zero warnings.
+- `npm.cmd run test` — PASS, 27 files and 285 tests, including uncommitted T-073 candidate checks.
+- `npm.cmd run test:invariants` — PASS; purity scan covered 21 core files and 6 invariant files with 30 tests passed.
+- `npm.cmd run build` — PASS with the permission needed for this workspace's recurring generated-directory sandbox errors; all five routes prerendered.
+- `npm.cmd run test:traceability` — FAIL as intended on the actual missing R-402/R-404/R-406/R-502/R-503 mappings; 33/38 requirements and 15 vector files reported.
+- `git diff --cached --check` — PASS before implementation commit. Existing vector values, core logic and frontend files were not changed.
+
+**Evidence**
+
+- [Checker](../scripts/check-traceability.mjs), [checker tests](../tests/invariants/traceability-check.test.ts), [gap report](codex-evidence/prompts/T-091-traceability-gaps.md), [traceability](TRACEABILITY.md), and [CI workflow](../.github/workflows/ci.yml).
