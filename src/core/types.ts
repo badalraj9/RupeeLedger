@@ -257,3 +257,53 @@ export interface ScenarioComparison {
   indexDeployment: { gross: Paise; taxOnExit: Paise; netPosition: Paise };
   winner: 'TENURE' | 'EMI' | 'INDEX';
 }
+
+export type DebtStrategy = 'AVALANCHE' | 'SNOWBALL';
+
+export interface LoanFees {
+  loanId: string;
+  processingFee: Paise;
+  prepaymentPenaltyBps: Bps;
+}
+
+export interface ScenarioAssumptions {
+  horizonMonths: bigint;
+  annualReturnBps: Bps;
+  tax: TaxInput;
+  lumpSum?: Paise;
+  fees?: LoanFees[];
+  employerNpsOption?: Paise;
+}
+
+export interface DebtPortfolioInput {
+  mode: 'TENURE' | 'EMI' | 'INDEX';
+  surplus: Paise;
+  horizonMonths: bigint;
+  annualReturnBps: Bps;
+  lumpSum?: Paise;
+  fees?: LoanFees[];
+  strategy?: DebtStrategy;
+  rollFreedEmis?: boolean;
+}
+
+export interface DebtPortfolio {
+  horizon: IsoDate;
+  gross: Paise;
+  invested: Paise;
+  outstanding: Paise;
+  totalInterest: Paise;
+  totalFees: Paise;
+  payoffDate: IsoDate;
+  newEmi: Paise;
+  schedules: Array<{ loanId: string; schedule: LoanSchedule }>;
+  allocations: Array<{ date: IsoDate; loanId: string; principal: Paise; penalty: Paise }>;
+}
+
+export interface MultiLoanComparison {
+  strategy: DebtStrategy;
+  totalInterest: Paise;
+  payoffDate: IsoDate;
+  unusedCash: Paise;
+  schedules: DebtPortfolio['schedules'];
+  allocations: DebtPortfolio['allocations'];
+}
