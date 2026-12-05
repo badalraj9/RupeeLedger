@@ -1193,7 +1193,7 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 | Reasoning effort | Unavailable |
 | Model and effort fit | A documentation edit describing the implemented engines and local setup; exact session effort was not exposed. |
 | Verdict | ACCEPTED |
-| Commit(s) | Pending |
+| Commit(s) | `2dd9225` |
 
 **Outcome** — Rewrote the README as a product overview covering tax comparison, FIFO harvesting, ACT/365 loan interest, calculation precision, auditability, client-side privacy, the visual workspace, and local setup. Removed status lists, task IDs, roadmap and evidence links, and verification workflow from the README at the user's request. Kept descriptions within implemented engine capabilities and retained the educational disclaimer. No engine, frontend, or authoritative specification files changed.
 
