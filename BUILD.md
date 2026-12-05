@@ -63,7 +63,7 @@ Estimates are focused engineering hours. They include implementation, task-speci
 - [x] T-070 — Add five preset data files and a validating loader. **2–4 h**
 - [ ] T-073 — Generate and review golden outputs after all engines pass their vectors. **2–4 h**
 - [x] T-080 — Review the full core diff and triage findings. **4–8 h**
-- [ ] T-090 — Add CI for typecheck, tests, invariants, and build. **2–4 h**
+- [x] T-090 — Add CI for typecheck, tests, invariants, and build. **2–4 h**
 - [ ] T-091 — Add CI checks for requirement traceability and vector count. **2–4 h**
 - [ ] T-092 — Add the scheduled parameter-register freshness workflow. **2–3 h**
 

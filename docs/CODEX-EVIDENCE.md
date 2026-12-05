@@ -13,7 +13,7 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 5. Test | Exact vectors, property tests, and invariants | All five presets load and compute through their engines; the complete suite passes 276 tests across 24 files, including 46 preset validation and integration cases, with purity scans covering 21 core files. | [E-042](#e-042--add-five-validated-sample-presets), [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios) |
 | 6. Review | Findings, statutory verification, and fixes | T-080's full-core review and triage is complete with six open implementation findings; golden approval, Claude HIGH-diff reviews, statutory verification and coverage measurement remain outstanding. | [E-044](#e-044--review-the-complete-core-diff-and-triage-findings), [E-043](#e-043--prepare-preset-golden-candidates-for-required-review), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
-| 8. Automate | CI, traceability, and repeatable checks | T-090's push/PR verification workflow and local YAML contract tests are implemented; a green hosted-main run, traceability automation and freshness automation remain pending. | [E-045](#e-045--configure-required-github-actions-checks), [CI workflow](../.github/workflows/ci.yml), [Verification script](../scripts/verify.sh) |
+| 8. Automate | CI, traceability, and repeatable checks | T-090 is accepted after the required checks passed on hosted main at `5d0c016`; T-091 traceability automation and T-092 freshness automation remain pending. | [E-046](#e-046--verify-green-ci-on-main), [CI run](https://github.com/badalraj9/RupeeLedger/actions/runs/47504045525), [CI workflow](../.github/workflows/ci.yml) |
 
 ## Recording rules
 
@@ -1461,3 +1461,35 @@ BUILD-PLAN T-090's acceptance gate is a green run on main, not a local YAML chec
 **Evidence**
 
 - [CI workflow](../.github/workflows/ci.yml), [workflow tests](../tests/invariants/ci-workflow.test.ts), [traceability](TRACEABILITY.md), [BUILD-PLAN T-090](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8), and [build tracker](../BUILD.md).
+
+### Correction to E-045 (2026-12-05 IST)
+
+- The user reported green CI, and read-only GitHub CLI verification confirmed successful push-triggered run `47504045525` on main at `5d0c0163c04deaa136abbee0cbadc3901a921f5e`. The hosted gate that was open in E-045 is now met. E-046 records acceptance; no new push was performed by this verification run.
+
+### E-046 — Verify green CI on main
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 8. Automate, 5. Test |
+| Task | T-090 — Verify hosted-main acceptance and update progress |
+| Codex surface | Codex desktop with read-only GitHub CLI checks |
+| Model | gpt-6.1-sol |
+| Reasoning effort | Unavailable |
+| Model and effort fit | Read-only acceptance verification and a documentation update; exact session effort was not exposed. |
+| Verdict | ACCEPTED |
+| Commit(s) | `89b3b4f` — CI implementation; `5d0c016` — verified published head |
+
+**Outcome** — Confirmed that the user's reported green CI corresponds to the implemented workflow on main, not a stale or unrelated revision. All required steps succeeded, meeting BUILD-PLAN T-090's green-main gate. Checked only T-090 in `BUILD.md`. This run changes documentation only; golden approval, the six open T-080 findings, external reviews and coverage measurement remain separate.
+
+**Verification**
+
+- `gh run list --repo badalraj9/RupeeLedger --workflow ci.yml --branch main` — completed successful run `47504045525` for exact local implementation head `5d0c0163c04deaa136abbee0cbadc3901a921f5e`.
+- `gh run view 47504045525 --json headSha,event,jobs,url,conclusion` — event `push`, conclusion `success`; install, typecheck, lint, unit/property tests, invariants and production static build all completed successfully, with no required step skipped.
+- Hosted command summary: `npm ci` PASS; `npm run typecheck` PASS; `npm run lint` PASS; `npm run test` PASS (25 files); `npm run test:invariants` PASS (21 core source files scanned, 5 invariant test files); `npm run build` PASS.
+- Hosted logs confirm route-type generation and successful production compilation. The hosted suite excludes the deliberately uncommitted T-073 candidate test, so its file count differs from the earlier 26-file working-tree run.
+- No new tests added or local test suite repeated for this documentation-only acceptance update. The required checks were executed by the verified hosted run. No core, frontend, workflow or expected-vector files changed.
+
+**Evidence**
+
+- [Successful CI run](https://github.com/badalraj9/RupeeLedger/actions/runs/47504045525), [successful verification job](https://github.com/badalraj9/RupeeLedger/actions/runs/47504045525/job/145624217387), [CI workflow](../.github/workflows/ci.yml), and [build tracker](../BUILD.md).
