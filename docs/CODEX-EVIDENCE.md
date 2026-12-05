@@ -1252,3 +1252,44 @@ The user resolved the gaps in SRS §5.2 and DESIGN §2 during this run:
 **Evidence**
 
 - [Schedule engine](../src/core/debt/schedule.ts), [schedule tests](../tests/core/debt-schedule.test.ts), [types](../src/core/types.ts), [traceability](TRACEABILITY.md), [SRS §5.2](01-SRS.md#52-schedule), [BUILD-PLAN T-061](03-BUILD-PLAN.md#p6-debt-engine), and [build tracker](../BUILD.md).
+
+### E-040 — Compare common-horizon debt scenarios
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-062 — Scenarios A, B, C and common-horizon comparison |
+| Codex surface | Codex desktop with shell |
+| Model | gpt-6.1-sol |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH for financial cash flows and tax interplay; exact session effort was not exposed. |
+| Verdict | ACCEPTED — task gate passed; P6 Claude review remains outstanding |
+| Commit(s) | `7e7bae0` |
+
+**Outcome** — Implemented `compareScenarios` and a pure portfolio simulation shared by the debt engines. Tenure reduction, EMI reduction and index deployment use equal budgets, monthly compounding and a common horizon; terminal gains are passed through the full tax engine to capture incremental LTCG tax and rebate effects. The result includes lifetime interest/payoff information alongside horizon net positions. Supports multiple loans on a common calendar, explicit lump sums, rate changes, per-loan processing fees and affordable prepayment penalties, plus the NPS option feeding take-home change into monthly surplus. No frontend files or dependencies changed.
+
+The user clarified the following rules during this run:
+
+- Each strategy uses original EMIs plus surplus as a fixed monthly budget, investing unused cash and freed EMIs through the horizon; ties prefer TENURE, EMI, then INDEX.
+- Monthly investment return is annual return divided by 12 with half-even rounding; deposits are at month end and lump sums at inception.
+- Terminal gains use the SRS's explicit all-LTCG model, including recent contributions; exit tax is incremental versus the supplied tax baseline.
+- Shared prepayment cash follows avalanche order; processing fees are upfront and charged against inception cash, and prepayment fees are paid from available prepayment cash.
+- Required EMI/final clearing payments exceeding the monthly budget return `UNSUPPORTED`; `newEmi` reports the latest recalculated total.
+- The fixed-CTC NPS formula is monthly delta = half-even((tax before - tax after - extra annual employer NPS) / 12); locked NPS funds are not part of the liquid portfolio.
+- Common loan start dates and EMI days are supported; mixed calendars explicitly return `UNSUPPORTED`. Negative investment returns are explicitly unsupported because this model does not define terminal capital-loss treatment.
+
+**Verification**
+
+- `npm.cmd run typecheck` — passed; route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 22 files and 219 tests, including 13 new scenario tests and 100 seeded cash/principal-conservation cases.
+- `npm.cmd run test:invariants` — passed; purity scan covered 20 core files and 4 invariant files with 22 tests passed.
+- Initial `npm.cmd run build` — failed with EPERM creating a generated Next.js prerender directory; rerun with escalation passed, compiling and prerendering all five routes.
+- `git diff --cached --check` — passed before implementation commit.
+- Acceptance — the hand-derived two-period case yields 420 paise interest and 21,580 paise net wealth for TENURE/EMI, versus 448 paise interest and 21,552 paise net wealth for INDEX; stable ties choose TENURE. A terminal-LTCG case also reproduces the 6,240,000 paise rebate-loss tax effect.
+- T-062 is checked in `BUILD.md` after commit `7e7bae0`; P6 review and the existing unmeasured 95% coverage gate remain open.
+
+**Evidence**
+
+- [Scenario engine](../src/core/debt/scenarios.ts), [scenario tests](../tests/core/debt-scenarios.test.ts), [traceability](TRACEABILITY.md), [SRS §5.3](01-SRS.md#53-scenarios-for-a-monthly-surplus-s-and-optional-one-off-lump-sum), and [build tracker](../BUILD.md).
