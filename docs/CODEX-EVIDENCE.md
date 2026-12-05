@@ -9,11 +9,11 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented tax, FIFO harvest and T-060 through T-063 debt engines plus T-070's five bundled sample presets and validating loader; T-024 remains Cloud-blocked and these tasks did not change frontend files. | [E-042](#e-042--add-five-validated-sample-presets), [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios) |
-| 5. Test | Exact vectors, property tests, and invariants | All five presets load and compute through their engines; the complete suite passes 276 tests across 24 files, including 46 preset validation and integration cases, with purity scans covering 21 core files. | [E-042](#e-042--add-five-validated-sample-presets), [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented tax, FIFO harvest and T-060 through T-063 debt engines, T-041's Indian-grouped paise formatter, and T-070's five bundled sample presets and validating loader; T-024 remains Cloud-blocked. | [E-049](#e-049--add-the-indian-grouped-paise-display-formatter), [E-042](#e-042--add-five-validated-sample-presets), [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios) |
+| 5. Test | Exact vectors, property tests, and invariants | All five presets load and compute through their engines, and the complete suite passes 307 tests across 29 files, including exact formatter cases and 46 preset validation and integration cases, with purity scans covering 21 core files. | [E-049](#e-049--add-the-indian-grouped-paise-display-formatter), [E-042](#e-042--add-five-validated-sample-presets), [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios) |
 | 6. Review | Findings, statutory verification, and fixes | T-080's full-core review and triage is complete with six open implementation findings; golden approval, Claude HIGH-diff reviews, statutory verification and coverage measurement remain outstanding. | [E-044](#e-044--review-the-complete-core-diff-and-triage-findings), [E-043](#e-043--prepare-preset-golden-candidates-for-required-review), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
-| 8. Automate | CI, traceability, and repeatable checks | T-090 has a verified green-main run, T-091's strict checker exposes five real mapping gaps, and T-092's weekly freshness reminder workflow is locally validated and committed. | [E-048](#e-048--validate-the-parameter-freshness-reminder-workflow), [E-047](#e-047--enforce-requirement-traceability-and-vector-count), [E-046](#e-046--verify-green-ci-on-main) |
+| 8. Automate | CI, traceability, and repeatable checks | T-090 has a verified green-main run, T-091's strict checker now reports four real mapping gaps after R-406's formatter tests closed one, and T-092's weekly freshness reminder workflow is locally validated and committed. | [E-048](#e-048--validate-the-parameter-freshness-reminder-workflow), [E-047](#e-047--enforce-requirement-traceability-and-vector-count), [E-046](#e-046--verify-green-ci-on-main) |
 
 ## Recording rules
 
@@ -1559,3 +1559,33 @@ The actual repository reports 33/38 requirements mapped and all 15 vectors prese
 **Evidence**
 
 - [Reminder workflow](../.github/workflows/param-freshness.yml), [reminder script](../scripts/remind-param-freshness.mjs), [mocked tests](../tests/invariants/param-freshness.test.ts), [traceability](TRACEABILITY.md), and [build tracker](../BUILD.md).
+
+### E-049 — Add the Indian-grouped paise display formatter
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-041 — Paise display formatter (Indian grouping) plus tests |
+| Codex surface | OpenCode CLI with shell |
+| Model | DeepSeek V4.1 Flash Free |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and MEDIUM to this display-edge formatter and its exact tests; the session did not expose a reasoning-effort setting. |
+| Verdict | ACCEPTED — R-406 mapped; four traceability gaps remain |
+| Commit(s) | `ad248a0` |
+
+**Outcome** — Added `src/ui/format/money.ts`, a pure bigint formatter that converts paise to Indian-grouped rupee strings only at the display edge. It avoids locale APIs and Number conversion so values beyond the safe-integer range stay exact; signs stay outside the grouped amount and paise always render as two digits. Added exact unit cases for the SRS `12,34,567.89` example, zero, sub-rupee, negative, and large values, plus the R-406 traceability mapping. No core, engine, preset, or existing UI component changed.
+
+**Verification**
+
+- `npx vitest run tests/ui/money-format.test.ts` — PASS, 1 file and 14 tests.
+- `npm run typecheck` — PASS; route types generated and TypeScript reported no errors.
+- `npm run lint` — PASS with zero warnings.
+- `npm run test` — PASS, 29 files and 307 tests.
+- `npm run test:invariants` — PASS; purity scan covered 21 core source files and 7 invariant files with 38 tests passed.
+- `npm run build` — PASS; all static routes generated.
+- `npm run test:traceability` — FAIL by design on the four remaining genuine gaps (R-402, R-404, R-502, R-503); 34/38 requirements and 15 vector files reported. R-406 is now mapped.
+
+**Evidence**
+
+- [Money formatter](../src/ui/format/money.ts), [exact formatter tests](../tests/ui/money-format.test.ts), [traceability](TRACEABILITY.md), and [gap report](codex-evidence/prompts/T-091-traceability-gaps.md).

@@ -17,3 +17,5 @@ Added only legitimate missing references to existing tests for R-007, R-008 and 
 The new `npm run test:traceability` step is required in CI. **Pushing this version will make CI fail on the five gaps above until they are resolved.** No check is skipped and no placeholder mapping is introduced. T-091 stays unchecked in BUILD.md despite its checker implementation and unit tests being complete.
 
 Scope limitation: a valid mapping proves that a requirement row points at an existing test file; semantic completeness of the test remains a review responsibility. Existing partial mappings, such as R-403's data layer, are not proof of completed UI integration.
+
+Correction (2026-12-05 IST): R-406 is now mapped by the T-041 formatter tests recorded in E-049. The other four gaps remain open.
