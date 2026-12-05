@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "PRESET-05",
+  "name": "Multi-Loan Avalanche vs Snowball",
+  "kind": "MULTI_LOAN",
+  "taxYear": "2026-27",
+  "sampleData": true,
+  "description": "Sample home, car and personal loans sharing a monthly repayment budget.",
+  "assumptions": [
+    "Loan start date 2026-04-01, EMI day 5 and tenures 240/60/36 months are fictional sample assumptions.",
+    "The 60-month scenario horizon is specified in DESIGN; the 10% index return is illustrative.",
+    "No salary or capital gains are assumed for the illustrative terminal-tax baseline.",
+    "Fees and initial lump sum are zero; each regular EMI is calculated by the engine."
+  ],
+  "tax": {
+    "regime": "NEW",
+    "ageBand": "BELOW_60",
+    "grossSalary": "0",
+    "basicDa": "0",
+    "hraReceived": "0",
+    "rentPaid": "0",
+    "metro": false,
+    "employerNps": "0",
+    "otherNormalIncome": "0",
+    "stcgEquity": "0",
+    "ltcgEquityGross": "0",
+    "sec123": "0",
+    "sec126": "0",
+    "homeLoanInterest": "0",
+    "surchargeEnabled": false,
+    "roundingMode": "NONE"
+  },
+  "loans": [
+    {
+      "loanId": "HOME",
+      "principal": "400000000",
+      "annualRate": "860",
+      "startDate": "2026-04-01",
+      "emiDay": "5",
+      "tenureMonths": "240",
+      "rateChanges": []
+    },
+    {
+      "loanId": "CAR",
+      "principal": "60000000",
+      "annualRate": "950",
+      "startDate": "2026-04-01",
+      "emiDay": "5",
+      "tenureMonths": "60",
+      "rateChanges": []
+    },
+    {
+      "loanId": "PERSONAL",
+      "principal": "30000000",
+      "annualRate": "1350",
+      "startDate": "2026-04-01",
+      "emiDay": "5",
+      "tenureMonths": "36",
+      "rateChanges": []
+    }
+  ],
+  "surplus": "2500000",
+  "scenario": {
+    "horizonMonths": "60",
+    "annualReturnBps": "1000",
+    "lumpSum": "0"
+  }
+}

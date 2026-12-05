@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "id": "PRESET-04",
+  "name": "Pre-March Rs 1.25L LTCG and Loss Harvest",
+  "kind": "HARVEST",
+  "taxYear": "2026-27",
+  "sampleData": true,
+  "description": "Seven fictional investment lots across three instruments for FIFO harvesting.",
+  "assumptions": [
+    "Lots, quantities, purchase dates, prices and transaction fees are fictional sample data.",
+    "YTD LTCG is Rs 40,000 as specified; YTD STCG of Rs 50,000 is a sample input so losses can affect current tax.",
+    "Basic plus DA is an illustrative 40% of salary; all other unspecified claims are zero.",
+    "Transaction fees are ILLUSTRATIVE assumptions, not an official or broker tariff."
+  ],
+  "tax": {
+    "regime": "NEW",
+    "ageBand": "BELOW_60",
+    "grossSalary": "90000000",
+    "basicDa": "36000000",
+    "hraReceived": "0",
+    "rentPaid": "0",
+    "metro": false,
+    "employerNps": "0",
+    "otherNormalIncome": "0",
+    "stcgEquity": "0",
+    "ltcgEquityGross": "0",
+    "sec123": "0",
+    "sec126": "0",
+    "homeLoanInterest": "0",
+    "surchargeEnabled": false,
+    "roundingMode": "NONE"
+  },
+  "harvest": {
+    "sellDate": "2027-03-10",
+    "lots": [
+      {
+        "lotId": "A-LT",
+        "instrumentId": "ALPHA",
+        "quantity": "1000",
+        "buyDate": "2025-01-10",
+        "costPerUnit": "4000"
+      },
+      {
+        "lotId": "A-ST",
+        "instrumentId": "ALPHA",
+        "quantity": "200",
+        "buyDate": "2026-08-10",
+        "costPerUnit": "14000"
+      },
+      {
+        "lotId": "B-GAIN",
+        "instrumentId": "BETA",
+        "quantity": "1000",
+        "buyDate": "2025-02-01",
+        "costPerUnit": "15000"
+      },
+      {
+        "lotId": "B-LOSS",
+        "instrumentId": "BETA",
+        "quantity": "100",
+        "buyDate": "2025-06-01",
+        "costPerUnit": "22000"
+      },
+      {
+        "lotId": "B-ST",
+        "instrumentId": "BETA",
+        "quantity": "100",
+        "buyDate": "2026-09-01",
+        "costPerUnit": "23000"
+      },
+      {
+        "lotId": "G-GAIN",
+        "instrumentId": "GAMMA",
+        "quantity": "500",
+        "buyDate": "2025-01-15",
+        "costPerUnit": "5000"
+      },
+      {
+        "lotId": "G-LOSS",
+        "instrumentId": "GAMMA",
+        "quantity": "100",
+        "buyDate": "2025-10-15",
+        "costPerUnit": "13000"
+      }
+    ],
+    "prices": {
+      "ALPHA": "12000",
+      "BETA": "20000",
+      "GAMMA": "10000"
+    },
+    "realized": {
+      "stcg": "5000000",
+      "ltcg": "4000000",
+      "stcl": "0",
+      "ltcl": "0"
+    },
+    "friction": {
+      "label": "ILLUSTRATIVE sample transaction fees",
+      "source": "Fictional sample assumptions; not a broker tariff",
+      "asOfDate": "2026-04-01",
+      "illustrative": true,
+      "sttBuy": "1000",
+      "sttSell": "1000",
+      "exchangeBoth": "30",
+      "stampBuy": "150",
+      "gstOnExchange": "1800",
+      "flatPerOrder": "0"
+    }
+  }
+}

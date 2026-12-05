@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "PRESET-02",
+  "name": "Rs 18.5L Bengaluru Engineer + Rs 65L Home Loan",
+  "kind": "DEBT",
+  "taxYear": "2026-27",
+  "sampleData": true,
+  "description": "Sample salaried household comparing loan prepayment and investment.",
+  "assumptions": [
+    "Annual rent is Rs 28,000 multiplied by twelve; metro remains true as specified in DESIGN.",
+    "Loan starts on 2026-04-01 with first EMI in the next calendar month.",
+    "Supplied EMI of Rs 58,000 is a fictional sample payment, chosen to keep ACT/365 final clearing within the fixed monthly budget; it is not a lender quote.",
+    "The 60-month horizon and 10% annual investment return are fictional sample assumptions.",
+    "Loan fees and initial lump sum are zero; employer NPS is zero; age is below 60."
+  ],
+  "tax": {
+    "regime": "COMPARE",
+    "ageBand": "BELOW_60",
+    "grossSalary": "185000000",
+    "basicDa": "74000000",
+    "hraReceived": "37000000",
+    "rentPaid": "33600000",
+    "metro": true,
+    "employerNps": "0",
+    "otherNormalIncome": "0",
+    "stcgEquity": "0",
+    "ltcgEquityGross": "0",
+    "sec123": "15000000",
+    "sec126": "0",
+    "homeLoanInterest": "20000000",
+    "surchargeEnabled": false,
+    "roundingMode": "NONE"
+  },
+  "loans": [
+    {
+      "loanId": "HOME",
+      "principal": "650000000",
+      "annualRate": "875",
+      "startDate": "2026-04-01",
+      "emiDay": "5",
+      "tenureMonths": "240",
+      "emi": "5800000",
+      "rateChanges": []
+    }
+  ],
+  "surplus": "2000000",
+  "scenario": {
+    "horizonMonths": "60",
+    "annualReturnBps": "1000",
+    "lumpSum": "0"
+  }
+}

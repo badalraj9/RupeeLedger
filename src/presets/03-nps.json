@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "PRESET-03",
+  "name": "Rs 28L Old vs New + Employer NPS Optimizer",
+  "kind": "NPS",
+  "taxYear": "2026-27",
+  "sampleData": true,
+  "description": "Sample tax comparison with separate NEW and OLD employer NPS inputs.",
+  "assumptions": [
+    "Employer NPS is Rs 1,96,000 in the NEW comparison and Rs 1,40,000 in the OLD comparison.",
+    "Unspecified HRA, rent and other income are zero; age is below 60.",
+    "All figures are sample data, not an employer contribution recommendation."
+  ],
+  "tax": {
+    "regime": "COMPARE",
+    "ageBand": "BELOW_60",
+    "grossSalary": "280000000",
+    "basicDa": "140000000",
+    "hraReceived": "0",
+    "rentPaid": "0",
+    "metro": false,
+    "employerNps": "19600000",
+    "otherNormalIncome": "0",
+    "stcgEquity": "0",
+    "ltcgEquityGross": "0",
+    "sec123": "15000000",
+    "sec126": "2500000",
+    "homeLoanInterest": "20000000",
+    "surchargeEnabled": false,
+    "roundingMode": "NONE"
+  },
+  "nps": {
+    "newEmployerNps": "19600000",
+    "oldEmployerNps": "14000000"
+  }
+}

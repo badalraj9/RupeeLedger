@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "PRESET-01",
+  "name": "Rs 12.40L CTC - Marginal Relief Cliff",
+  "kind": "TAX",
+  "taxYear": "2026-27",
+  "sampleData": true,
+  "description": "Sample salary near the NEW-regime rebate threshold.",
+  "assumptions": [
+    "All money amounts are integer paise; rates use basis points or Ppm as named.",
+    "Unspecified income and deduction claims are zero; age is below 60.",
+    "The what-if salary is a separate scenario, not a point on the sweep grid."
+  ],
+  "tax": {
+    "regime": "NEW",
+    "ageBand": "BELOW_60",
+    "grossSalary": "124000000",
+    "basicDa": "49600000",
+    "hraReceived": "0",
+    "rentPaid": "0",
+    "metro": false,
+    "employerNps": "0",
+    "otherNormalIncome": "0",
+    "stcgEquity": "0",
+    "ltcgEquityGross": "0",
+    "sec123": "0",
+    "sec126": "0",
+    "homeLoanInterest": "0",
+    "surchargeEnabled": false,
+    "roundingMode": "NONE"
+  },
+  "salarySweep": {
+    "fromSalary": "120000000",
+    "toSalary": "140000000",
+    "step": "100000",
+    "whatIfSalary": "127510000"
+  }
+}
