@@ -13,7 +13,7 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 5. Test | Exact vectors, property tests, and invariants | All five presets load and compute through their engines; the complete suite passes 276 tests across 24 files, including 46 preset validation and integration cases, with purity scans covering 21 core files. | [E-042](#e-042--add-five-validated-sample-presets), [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios) |
 | 6. Review | Findings, statutory verification, and fixes | T-080's full-core review and triage is complete with six open implementation findings; golden approval, Claude HIGH-diff reviews, statutory verification and coverage measurement remain outstanding. | [E-044](#e-044--review-the-complete-core-diff-and-triage-findings), [E-043](#e-043--prepare-preset-golden-candidates-for-required-review), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
-| 8. Automate | CI, traceability, and repeatable checks | T-090 is accepted after the required checks passed on hosted main at `5d0c016`; T-091 traceability automation and T-092 freshness automation remain pending. | [E-046](#e-046--verify-green-ci-on-main), [CI run](https://github.com/badalraj9/RupeeLedger/actions/runs/47504045525), [CI workflow](../.github/workflows/ci.yml) |
+| 8. Automate | CI, traceability, and repeatable checks | T-090 has a verified green-main run, T-091's strict checker exposes five real mapping gaps, and T-092's weekly freshness reminder workflow is locally validated and committed. | [E-048](#e-048--validate-the-parameter-freshness-reminder-workflow), [E-047](#e-047--enforce-requirement-traceability-and-vector-count), [E-046](#e-046--verify-green-ci-on-main) |
 
 ## Recording rules
 
@@ -1526,3 +1526,36 @@ The actual repository reports 33/38 requirements mapped and all 15 vectors prese
 **Evidence**
 
 - [Checker](../scripts/check-traceability.mjs), [checker tests](../tests/invariants/traceability-check.test.ts), [gap report](codex-evidence/prompts/T-091-traceability-gaps.md), [traceability](TRACEABILITY.md), and [CI workflow](../.github/workflows/ci.yml).
+
+### E-048 — Validate the parameter freshness reminder workflow
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 8. Automate, 5. Test |
+| Task | T-092 — Scheduled reminders for unverified statutory parameters |
+| Codex surface | Codex desktop with shell; all issue API tests mocked |
+| Model | gpt-6.1-sol |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and LOW to this automation task; exact session effort was not exposed. |
+| Verdict | ACCEPTED — workflow validated locally; not yet pushed or activated |
+| Commit(s) | `5cdbd01` |
+
+**Outcome** — Added a Monday 04:00 UTC (09:30 IST) schedule and manual dispatch workflow. A dependency-free Node script reads the binding SRS register, identifies UNVERIFIED statuses, lists IDs without quoting unverified sub-section citations, and opens one reminder issue. Existing open reminders are found across all issue pages and reused, while pull requests and unrelated titles are ignored. All-verified registers cause no GitHub call. Only the reminder job receives issues-write permission; serialized runs prevent overlap. No issue was created during this task, no push was performed, and no core/frontend/parameter values were changed.
+
+**Verification**
+
+- Focused reminder tests — PASS, 1 file and 8 tests: status parsing, verified no-op, mocked creation, pagination/deduplication, PR exclusion, API/credential errors, actual-register dry run and workflow YAML validation.
+- `node scripts/remind-param-freshness.mjs --dry-run` — PASS; reports SPR-03, SPR-07, SPR-09, SPR-10 and SPR-11 without a token or network call.
+- `npm.cmd run typecheck` — PASS; route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — PASS with zero warnings.
+- `npm.cmd run test` — PASS, 28 files and 293 tests, including the uncommitted T-073 candidate checks.
+- `npm.cmd run test:invariants` — PASS; purity scan covered 21 core files and 7 invariant files with 38 tests passed.
+- `npm.cmd run build` — PASS with permission for the workspace's known generated-directory sandbox errors; all five routes prerendered.
+- `git diff --cached --check` — PASS before implementation commit.
+- The workflow was checked against the official [GitHub scheduled-event documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) and [issues REST API documentation](https://docs.github.com/en/rest/issues/issues?apiVersion=2022-11-28). Hosted scheduling and actual issue creation were not exercised.
+- Checked only T-092 in `BUILD.md` after commit `5cdbd01`. T-091 stays open: its separate strict traceability command fails on the five genuine gaps described in E-047 and will fail CI if pushed before they are resolved. Core coverage measurement and the six T-080 engine findings remain open.
+
+**Evidence**
+
+- [Reminder workflow](../.github/workflows/param-freshness.yml), [reminder script](../scripts/remind-param-freshness.mjs), [mocked tests](../tests/invariants/param-freshness.test.ts), [traceability](TRACEABILITY.md), and [build tracker](../BUILD.md).
