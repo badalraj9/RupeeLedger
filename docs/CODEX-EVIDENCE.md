@@ -9,9 +9,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented T-021 NEW `computeTax`, T-022's ordered 18-step audit trace, T-023 tax properties, T-030 old-regime `computeTax`, T-031 surcharge relief, T-032 regime comparison, T-033 salary sweep, T-050 FIFO realization, T-051 loss set-off, T-052 round-trip friction, T-053 bounded harvest solver, and T-060 ACT/365 interest; T-024 remains Cloud-blocked, and no frontend files changed in these engine tasks. | [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-035](#e-035--clarify-harvest-solver-rules) |
-| 5. Test | Exact vectors, property tests, and invariants | T-021's 11 tax vectors pass, T-023 runs 15,000 seeded tax property cases, T-030 passes TV-07/HRA cases, T-031 passes TV-09 and threshold continuity tests, T-032 passes the Rs 4,01,000 threshold, T-033 reproduces TV-02..TV-05, T-050 passes TV-14 FIFO fields plus calendar boundaries, T-051 passes TV-14 net-LTCG and set-off/carry-forward cases, T-052 passes hand-computed two-entry friction cases, T-053 passes the tiny oracle, bounded-search, warning, and permutation tests, and T-060 passes TV-15 plus the leap-year and rate-segment cases. | [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-035](#e-035--clarify-harvest-solver-rules) |
-| 6. Review | Findings, statutory verification, and fixes | T-050 through T-053's P5 Claude diff reviews and T-060's P6 Claude review, the P2 review, T-031 HIGH diff review, and statutory verification O-1 remain pending; SPR-09 and SPR-11 remain unverified. | [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver), [E-034](#e-034--implement-round-trip-friction), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented NEW/OLD tax, surcharge, comparison and sweep, FIFO harvesting, ACT/365 interest, and T-061 rational EMI and repayment schedules; T-024 remains Cloud-blocked and these engine tasks did not change frontend files. | [E-039](#e-039--implement-emi-and-repayment-schedules), [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver) |
+| 5. Test | Exact vectors, property tests, and invariants | The tax and harvest acceptance checks pass, TV-15 and leap-year rate segments pass, and T-061 adds 22 schedule tests including 200 seeded principal-conservation cases; the complete suite passes 206 tests. | [E-039](#e-039--implement-emi-and-repayment-schedules), [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver) |
+| 6. Review | Findings, statutory verification, and fixes | P5 Claude diff reviews, T-060/T-061 P6 Claude review, P2 review, T-031 HIGH review and statutory verification O-1 remain pending; SPR-09 and SPR-11 remain unverified. | [E-039](#e-039--implement-emi-and-repayment-schedules), [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -1212,3 +1212,43 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [README](../README.md).
+
+### E-039 — Implement EMI and repayment schedules
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-061 — EMI calculation and schedule, final-payment clearing |
+| Codex surface | Codex desktop with shell |
+| Model | gpt-6.1-sol |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and HIGH for repayment arithmetic and rounding drift; the exact session effort was not exposed. |
+| Verdict | ACCEPTED — task acceptance checks passed; P6 Claude review remains outstanding |
+| Commit(s) | `7962852` |
+
+**Outcome** — Added pure `calculateEmi` and `buildSchedule` with exact rational monthly-rate arithmetic, half-even paise rounding, monthly dates independently clamped from the EMI day, ACT/365 rate-segment interest, supplied or calculated EMI, early payoff, capped prepayments and exact final-payment clearing. Added the prepayment type and clarified that row principal includes prepayment. Domain errors and negative-amortization schedules return `UNSUPPORTED`. No frontend files changed, dependencies added, or unrelated staged assets committed.
+
+The user resolved the gaps in SRS §5.2 and DESIGN §2 during this run:
+
+- The first EMI is in the next calendar month on the requested day, clamped to month end.
+- Any outstanding balance at the stated tenure is cleared by adjusting the final payment, rather than extending tenure.
+- Prepayments are supported only on EMI dates, after the regular EMI, and capped at remaining principal.
+- Row `principal` includes all principal reduction; row `prepay` is a subset, so `sum(principal)` equals the original principal even with prepayments.
+
+**Verification**
+
+- Focused `npm.cmd run test -- tests/core/debt-schedule.test.ts` — passed, 1 file and 22 tests.
+- `npm.cmd run typecheck` — passed; Next.js route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 21 files and 206 tests, including existing vector checks and TV-15.
+- `npm.cmd run test:invariants` — passed; purity scan covered 19 core source files and 4 invariant files with 22 tests passed.
+- `npm.cmd run build` — passed; production build compiled and prerendered `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- `git diff --cached --check` — passed before implementation commit.
+- Acceptance — hand-derived schedules and 200 seeded cases finish at exactly zero closing balance and repay exactly the original principal; leap and non-leap month ends, floating-rate segments, half-even ties, supplied EMI, zero principal and permutation determinism are covered.
+- Coverage measurement remains unavailable without a configured provider, as recorded in the correction to E-033; this run does not establish the project-wide 95% line-coverage gate.
+- Checked only T-061 in `BUILD.md` after implementation commit `7962852`; P6 scenario and multi-loan work remains separate.
+
+**Evidence**
+
+- [Schedule engine](../src/core/debt/schedule.ts), [schedule tests](../tests/core/debt-schedule.test.ts), [types](../src/core/types.ts), [traceability](TRACEABILITY.md), [SRS §5.2](01-SRS.md#52-schedule), [BUILD-PLAN T-061](03-BUILD-PLAN.md#p6-debt-engine), and [build tracker](../BUILD.md).

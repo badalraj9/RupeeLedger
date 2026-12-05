@@ -52,7 +52,7 @@ Estimates are focused engineering hours. They include implementation, task-speci
 ### P6 — Debt engine · 14–26 hours
 
 - [x] T-060 — Implement ACT/365 interest with rate-change segments. **3–5 h**
-- [ ] T-061 — Implement EMI calculation and schedules with exact final-payment clearing. **4–8 h**
+- [x] T-061 — Implement EMI calculation and schedules with exact final-payment clearing. **4–8 h**
 - [ ] T-062 — Implement tenure, EMI, and index-deployment scenarios at a common horizon. **5–9 h**
 - [ ] T-063 — Implement deterministic avalanche and snowball ordering. **2–4 h**
 
