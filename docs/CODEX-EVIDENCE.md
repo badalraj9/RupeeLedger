@@ -1180,3 +1180,35 @@ Use `IN PROGRESS`, `ACCEPTED`, `REJECTED`, or `BLOCKED` for the verdict. Keep pr
 **Evidence**
 
 - [Debt interest engine](../src/core/debt/interest.ts), [debt interest tests](../tests/core/debt-interest.test.ts), [TV-15](../tests/vectors/TV-15.json), [traceability](TRACEABILITY.md), [SRS §5.1](01-SRS.md#51-interest), [BUILD-PLAN T-060](03-BUILD-PLAN.md#p6-debt-engine), and [build tracker](../BUILD.md).
+
+### E-038 — Present RupeeLedger in the README
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 1. Understand, 7. Ship |
+| Task | DOC-README — User-requested product description; outside the engine task checklist |
+| Codex surface | Codex desktop with shell |
+| Model | gpt-6.1-sol |
+| Reasoning effort | Unavailable |
+| Model and effort fit | A documentation edit describing the implemented engines and local setup; exact session effort was not exposed. |
+| Verdict | ACCEPTED |
+| Commit(s) | Pending |
+
+**Outcome** — Rewrote the README as a product overview covering tax comparison, FIFO harvesting, ACT/365 loan interest, calculation precision, auditability, client-side privacy, the visual workspace, and local setup. Removed status lists, task IDs, roadmap and evidence links, and verification workflow from the README at the user's request. Kept descriptions within implemented engine capabilities and retained the educational disclaimer. No engine, frontend, or authoritative specification files changed.
+
+**Verification**
+
+- Reviewed the README against the SRS, design, build plan, existing calculation engines, and package scripts.
+- `npm.cmd run test` — passed, 20 files and 184 tests.
+- `npm.cmd run test:invariants` — passed; purity scan covered 18 core files and 4 invariant files with 22 tests passed.
+- Initial typecheck encountered missing generated Next.js type files because the build began before typecheck had exited; sequential rerun follows the build.
+- `npm.cmd run typecheck` — sequential rerun passed; route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run build` — passed; production build compiled and prerendered `/`, `/_not-found`, `/harvest`, `/debt`, and `/audit`.
+- No tests added for this prose-only change.
+- `git diff --check` — passed; unrelated staged assets were preserved.
+
+**Evidence**
+
+- [README](../README.md).
