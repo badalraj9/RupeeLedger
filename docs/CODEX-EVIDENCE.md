@@ -1361,3 +1361,36 @@ DESIGN §6 omits complete lot/price/fee tables, loan start dates, multi-loan ten
 **Evidence**
 
 - [Preset datasets and loader](../src/presets/loader.ts), [schema and contracts](../src/presets/schema.ts), [preset tests](../tests/core/presets.test.ts), [traceability](TRACEABILITY.md), [DESIGN §6](02-DESIGN.md#6-presets-illustrative-figures-all-labelled-sample-data), and [build tracker](../BUILD.md).
+
+### E-043 — Prepare preset golden candidates for required review
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 5. Test, 6. Review |
+| Task | T-073 — Engine-generated preset golden files, reviewed before commit |
+| Codex surface | Codex desktop with shell |
+| Model | gpt-6.1-sol |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and LOW for deterministic snapshot generation; exact session effort was not exposed. |
+| Verdict | BLOCKED — candidates generated and checked; Claude and Raj approval is not available |
+| Commit(s) | Pending evidence-only commit; candidate goldens are deliberately uncommitted |
+
+**Outcome** — Prepared five engine-generated candidate JSON files in the existing `tests/core/__snapshots__/` folder, a reusable generator in `src/tests-support/`, a byte-comparison test and a readable review packet. Each candidate contains full solver results, the canonical preset input hash, the complete audit-trace fingerprint and unverified-rule IDs. Ordinary tests do not regenerate files. The user explicitly authorized T-073, T-080 and T-090 as a batch, retaining separate gates and records.
+
+BUILD-PLAN T-073 requires Claude and Raj review before golden files are committed. No such approval was provided, and the T-080 review identified open correctness findings. The generated candidates, helper, test and review packet remain uncommitted for review; the T-073 checkbox stays unchecked. No statutory rules, authoritative vectors or frontend files changed.
+
+**Verification**
+
+- Explicit generation using `UPDATE_PRESET_GOLDENS=1` with the focused Vitest file — passed; all five candidates generated from the actual engines.
+- Ordinary focused candidate and CI tests — passed, 2 files and 3 tests; regeneration is off by default.
+- `npm.cmd run typecheck` — passed; route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 26 files and 279 tests, including all existing vectors and the candidate comparisons.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 21 files and 5 invariant files with 24 tests passed.
+- Initial `npm.cmd run build` failed with the recurring generated-directory EPERM; permitted rerun passed and prerendered all five routes.
+- The candidate generator computes twice and compares canonical results byte-for-byte. This proves repeatability, not correctness or reviewer approval. Core coverage remains unmeasured.
+
+**Evidence**
+
+- Local uncommitted [review packet](codex-evidence/prompts/T-073-golden-review.md), [generator](../src/tests-support/preset-goldens.ts), [candidate tests](../tests/core/preset-goldens.test.ts), and [candidate 1](../tests/core/__snapshots__/PRESET-01.golden.json) through [candidate 5](../tests/core/__snapshots__/PRESET-05.golden.json). These local links are preparation artifacts and are not present in the committed tree until the prescribed review is complete.
