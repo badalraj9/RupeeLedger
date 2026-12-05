@@ -1,0 +1,47 @@
+T-080 dedicated Codex CLI review evidence
+CLI: codex-cli 0.169.0
+Model: gpt-6.1-sol
+Reasoning effort: high
+Sandbox: read-only; approval: never
+Input: full core diff 81ea3dfc6991de087b1bb391ea53744197388d8a..b18effb and the governing project documents/clarifications
+Core tree: bfdbc14814960d4cbf3066c5eba4d326bc8872ab
+Method: stdin packet; no tools, tests, edits or delegation
+The CLI-echoed input packet is omitted here; the completed reviewer output below is retained verbatim, including its duplicated final summary.
+
+codex
+The harvest solver can miss a required candidate, silently lose instrument IDs, and perform excessive work before abstaining; tax input validation also accepts invalid claims, while approved ledger modelling assumptions were not treated as defects. Files covered, all under src/core/: audit/{builder,serialize}.ts; date/civil.ts; debt/{interest,multiLoan,scenarios,schedule}.ts; harvest/{fifo,friction,setoff,solver}.ts; math/{rate,round}.ts; params/index.ts; tax/{compare,compute-old,compute,slabs,surcharge,sweep}.ts; types.ts. Limits: packet-only review with no tools or tests run, no independent test/coverage verification, and no statutory verification.
+
+Full review comments:
+
+- [P2] Search exemption crossings after the initial flat-fee discontinuity — D:/github/gfg-build-with-codex/RupeeLedger/src/core/harvest/solver.ts:405-408
+  When YTD LTCG already exceeds the exemption, a flat sell fee can move a small sale below it before larger sales cross back above it; this endpoint guard misses that crossing. For example, OLD salary `42_500_000n`, otherwise zero claims, realized LTCG `12_500_001n`, one LT lot of 200 units gaining `1n` per unit, and only `flatPerOrder=100n` produces candidates `{0,200}` and selects no sale with tax `650_000n`. Selling 99 units instead makes net LTCG exactly `12_500_000n`, eliminates that tax, and costs `200n` round-trip friction. Search the nonzero fee-adjusted segment too, consistent with the [E-035 clarification](docs/CODEX-EVIDENCE.md#correction-to-e-035-2026-11-30-ist).
+
+- [P2] Reject oversized candidate grids before generating them — D:/github/gfg-build-with-codex/RupeeLedger/src/core/harvest/solver.ts:581-587
+  With 200,000 positive-quantity lots in one instrument, zero plus the lot boundaries already exceeds the combination cap. Nevertheless, this loop performs growing `includes` scans, then exemption generation repeatedly runs full FIFO simulations, before the cap is checked. This incurs quadratic-or-worse work and can freeze the client for a request that must return `ABSTAIN` under [SRS §4.4](docs/01-SRS.md#44-solver). Preflight the boundary-count lower bound before constructing and simulating the candidate grid.
+
+- [P2] Reject negative deduction claims in both tax entry points — D:/github/gfg-build-with-codex/RupeeLedger/src/core/tax/compute.ts:24-26
+  Only capital gains are checked for negative amounts. For NEW salary `127_500_000n`, `employerNps=-10_000n`, and all other amounts zero, the negative NPS deduction increases taxable income and returns `10_400n` tax instead of rejecting the invalid claim. OLD likewise accepts negative deduction claims. Validate these non-negative monetary inputs before calculation in both entry points and return an explicit unsupported reason, as required by [AGENTS.md:27](AGENTS.md#L27).
+
+- [P2] Preserve prototype-named instrument IDs in sale records — D:/github/gfg-build-with-codex/RupeeLedger/src/core/harvest/solver.ts:91-96
+  For an instrument ID of `__proto__`, assigning a bigint to this ordinary object's inherited setter does not create an own property. Consequently, FIFO sees no requested sale even when the candidate quantity is positive. With positive YTD STCG and a beneficial ST-loss lot using that ID and a valid own price entry, the solver incorrectly recommends no sale. Use a null-prototype dictionary or another key-safe representation so valid string IDs are not silently dropped.
+
+- [P3] Read the holding-period threshold from the parameter register — D:/github/gfg-build-with-codex/RupeeLedger/src/core/harvest/fifo.ts:55-56
+  Every FIFO classification uses a literal `12n`, and the audit cutoff duplicates it, although SPR-06 already supplies `longTermHoldingMonths`. This bypasses the mandatory statutory-data source and leaves classification disconnected from its registered parameter, contrary to [AGENTS.md:25](AGENTS.md#L25). Use the registered threshold for both classification and audit calculations.
+The harvest solver can miss a required candidate, silently lose instrument IDs, and perform excessive work before abstaining; tax input validation also accepts invalid claims, while approved ledger modelling assumptions were not treated as defects. Files covered, all under src/core/: audit/{builder,serialize}.ts; date/civil.ts; debt/{interest,multiLoan,scenarios,schedule}.ts; harvest/{fifo,friction,setoff,solver}.ts; math/{rate,round}.ts; params/index.ts; tax/{compare,compute-old,compute,slabs,surcharge,sweep}.ts; types.ts. Limits: packet-only review with no tools or tests run, no independent test/coverage verification, and no statutory verification.
+
+Full review comments:
+
+- [P2] Search exemption crossings after the initial flat-fee discontinuity — D:/github/gfg-build-with-codex/RupeeLedger/src/core/harvest/solver.ts:405-408
+  When YTD LTCG already exceeds the exemption, a flat sell fee can move a small sale below it before larger sales cross back above it; this endpoint guard misses that crossing. For example, OLD salary `42_500_000n`, otherwise zero claims, realized LTCG `12_500_001n`, one LT lot of 200 units gaining `1n` per unit, and only `flatPerOrder=100n` produces candidates `{0,200}` and selects no sale with tax `650_000n`. Selling 99 units instead makes net LTCG exactly `12_500_000n`, eliminates that tax, and costs `200n` round-trip friction. Search the nonzero fee-adjusted segment too, consistent with the [E-035 clarification](docs/CODEX-EVIDENCE.md#correction-to-e-035-2026-11-30-ist).
+
+- [P2] Reject oversized candidate grids before generating them — D:/github/gfg-build-with-codex/RupeeLedger/src/core/harvest/solver.ts:581-587
+  With 200,000 positive-quantity lots in one instrument, zero plus the lot boundaries already exceeds the combination cap. Nevertheless, this loop performs growing `includes` scans, then exemption generation repeatedly runs full FIFO simulations, before the cap is checked. This incurs quadratic-or-worse work and can freeze the client for a request that must return `ABSTAIN` under [SRS §4.4](docs/01-SRS.md#44-solver). Preflight the boundary-count lower bound before constructing and simulating the candidate grid.
+
+- [P2] Reject negative deduction claims in both tax entry points — D:/github/gfg-build-with-codex/RupeeLedger/src/core/tax/compute.ts:24-26
+  Only capital gains are checked for negative amounts. For NEW salary `127_500_000n`, `employerNps=-10_000n`, and all other amounts zero, the negative NPS deduction increases taxable income and returns `10_400n` tax instead of rejecting the invalid claim. OLD likewise accepts negative deduction claims. Validate these non-negative monetary inputs before calculation in both entry points and return an explicit unsupported reason, as required by [AGENTS.md:27](AGENTS.md#L27).
+
+- [P2] Preserve prototype-named instrument IDs in sale records — D:/github/gfg-build-with-codex/RupeeLedger/src/core/harvest/solver.ts:91-96
+  For an instrument ID of `__proto__`, assigning a bigint to this ordinary object's inherited setter does not create an own property. Consequently, FIFO sees no requested sale even when the candidate quantity is positive. With positive YTD STCG and a beneficial ST-loss lot using that ID and a valid own price entry, the solver incorrectly recommends no sale. Use a null-prototype dictionary or another key-safe representation so valid string IDs are not silently dropped.
+
+- [P3] Read the holding-period threshold from the parameter register — D:/github/gfg-build-with-codex/RupeeLedger/src/core/harvest/fifo.ts:55-56
+  Every FIFO classification uses a literal `12n`, and the audit cutoff duplicates it, although SPR-06 already supplies `longTermHoldingMonths`. This bypasses the mandatory statutory-data source and leaves classification disconnected from its registered parameter, contrary to [AGENTS.md:25](AGENTS.md#L25). Use the registered threshold for both classification and audit calculations.

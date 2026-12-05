@@ -1374,7 +1374,7 @@ DESIGN §6 omits complete lot/price/fee tables, loan start dates, multi-loan ten
 | Reasoning effort | Unavailable |
 | Model and effort fit | The plan assigns FAST and LOW for deterministic snapshot generation; exact session effort was not exposed. |
 | Verdict | BLOCKED — candidates generated and checked; Claude and Raj approval is not available |
-| Commit(s) | Pending evidence-only commit; candidate goldens are deliberately uncommitted |
+| Commit(s) | `9820f4d` — evidence only; candidate goldens are deliberately uncommitted |
 
 **Outcome** — Prepared five engine-generated candidate JSON files in the existing `tests/core/__snapshots__/` folder, a reusable generator in `src/tests-support/`, a byte-comparison test and a readable review packet. Each candidate contains full solver results, the canonical preset input hash, the complete audit-trace fingerprint and unverified-rule IDs. Ordinary tests do not regenerate files. The user explicitly authorized T-073, T-080 and T-090 as a batch, retaining separate gates and records.
 
@@ -1394,3 +1394,36 @@ BUILD-PLAN T-073 requires Claude and Raj review before golden files are committe
 **Evidence**
 
 - Local uncommitted [review packet](codex-evidence/prompts/T-073-golden-review.md), [generator](../src/tests-support/preset-goldens.ts), [candidate tests](../tests/core/preset-goldens.test.ts), and [candidate 1](../tests/core/__snapshots__/PRESET-01.golden.json) through [candidate 5](../tests/core/__snapshots__/PRESET-05.golden.json). These local links are preparation artifacts and are not present in the committed tree until the prescribed review is complete.
+
+### E-044 — Review the complete core diff and triage findings
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 6. Review, 5. Test |
+| Task | T-080 — Full core diff review in Codex review mode |
+| Codex surface | Codex desktop plus user-authorized dedicated Codex CLI review |
+| Model | gpt-6.1-sol (builder and dedicated reviewer) |
+| Reasoning effort | Builder unavailable; dedicated reviewer high, shown in CLI header |
+| Model and effort fit | The plan assigns STRONG and HIGH to the final correctness review; dedicated reviewer settings and CLI 0.169.0 were recorded explicitly. |
+| Verdict | ACCEPTED — review and triage completed; six findings remain open |
+| Commit(s) | Pending review-artifact commit |
+
+**Outcome** — The user authorized a separate read-only reviewer. Its first attempt failed before inspecting files because the tool launcher could not start. A retry received the entire 21-file, 3,962-line core diff from `81ea3dfc6991de087b1bb391ea53744197388d8a` through `b18effb`, along with AGENTS, SRS, DESIGN, build plan and evidence clarifications, directly through stdin. The reviewer inspected that packet without tools or mutations and returned five findings. The builder reproduced concrete harvest/tax cases, statically confirmed the cap and parameter-source issues, and added one independently reproduced debt-validation finding. All six are prioritized with a builder follow-up and regression requirement in the triage report. No core logic was edited or claimed fixed.
+
+**Verification**
+
+- Dedicated review metadata — CLI 0.169.0, model gpt-6.1-sol, effort high, read-only sandbox, approval never. The first failure reviewed no files; the packet retry covered every core file and claimed no statutory verification or independent test execution.
+- Confirmed missing harvest candidate: candidates `[0,200]` preserve 650,000 paise tax, although selling 99 units reaches the fee-adjusted exemption and costs 200 paise round-trip with zero tax.
+- Confirmed prototype-named instrument loss: `__proto__` sells nothing, while an otherwise identical `SAFE` instrument sells one loss unit and saves 208 paise.
+- Confirmed negative employer-NPS acceptance and full-inception-payoff rejection; exact examples and source references are in the report. Oversized-grid work and the hardcoded holding threshold were statically verified without a destructive stress run.
+- `npm.cmd run typecheck` — passed; route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 26 files and 279 tests, including uncommitted T-073 candidate checks and T-090 configuration tests.
+- `npm.cmd run test:invariants` — passed; purity scan covered 21 core files and 5 invariant files with 24 tests passed.
+- Production build — passed after the recurring generated-directory EPERM required an escalated retry.
+- T-080's gate is findings triaged and logged, not findings fixed. P6/other Claude reviews, statutory verification and measurement of 95% core coverage remain separate open gates.
+
+**Evidence**
+
+- [Full-core review and triage](codex-evidence/prompts/T-080-core-review.md), [dedicated reviewer output](codex-evidence/prompts/T-080-cli-packet-review.log), [build tracker](../BUILD.md), and [BUILD-PLAN T-080](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7).
