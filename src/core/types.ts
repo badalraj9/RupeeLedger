@@ -228,12 +228,17 @@ export interface LoanInterestResult {
   totalInterest: Paise;
 }
 
+export interface LoanPrepayment {
+  date: IsoDate;
+  amount: Paise;
+}
+
 export interface LoanSchedule {
   rows: Array<{
     date: IsoDate;
     opening: Paise;
     interest: Paise;
-    principal: Paise;
+    principal: Paise; // R-302: total principal reduction, including prepay.
     prepay: Paise;
     closing: Paise;
   }>;
