@@ -9,9 +9,9 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented NEW/OLD tax, surcharge, comparison and sweep, FIFO harvesting, ACT/365 interest, and T-061 rational EMI and repayment schedules; T-024 remains Cloud-blocked and these engine tasks did not change frontend files. | [E-039](#e-039--implement-emi-and-repayment-schedules), [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver) |
-| 5. Test | Exact vectors, property tests, and invariants | The tax and harvest acceptance checks pass, TV-15 and leap-year rate segments pass, and T-061 adds 22 schedule tests including 200 seeded principal-conservation cases; the complete suite passes 206 tests. | [E-039](#e-039--implement-emi-and-repayment-schedules), [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver) |
-| 6. Review | Findings, statutory verification, and fixes | P5 Claude diff reviews, T-060/T-061 P6 Claude review, P2 review, T-031 HIGH review and statutory verification O-1 remain pending; SPR-09 and SPR-11 remain unverified. | [E-039](#e-039--implement-emi-and-repayment-schedules), [E-037](#e-037--implement-act365-debt-interest), [E-036](#e-036--implement-bounded-fifo-harvest-solver), [SRS open items](01-SRS.md#10-open-items) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented tax and FIFO harvest engines plus T-060 through T-063 debt interest, schedules, common-horizon scenarios and multi-loan strategies; T-024 remains Cloud-blocked and these engine tasks did not change frontend files. | [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios), [E-039](#e-039--implement-emi-and-repayment-schedules) |
+| 5. Test | Exact vectors, property tests, and invariants | The complete suite passes 230 tests across 23 files, including debt hand calculations, full-tax terminal gains, scenario ties, multi-loan ordering, permutation determinism and seeded conservation properties; purity scans cover 21 core files. | [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios), [E-039](#e-039--implement-emi-and-repayment-schedules) |
+| 6. Review | Findings, statutory verification, and fixes | P5/P6 Claude reviews, P2 review, T-031 HIGH review, statutory verification O-1 and measurement of the core coverage gate remain outstanding; SPR-09 and SPR-11 remain unverified. | [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios), [E-039](#e-039--implement-emi-and-repayment-schedules), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
 
@@ -1293,3 +1293,37 @@ The user clarified the following rules during this run:
 **Evidence**
 
 - [Scenario engine](../src/core/debt/scenarios.ts), [scenario tests](../tests/core/debt-scenarios.test.ts), [traceability](TRACEABILITY.md), [SRS §5.3](01-SRS.md#53-scenarios-for-a-monthly-surplus-s-and-optional-one-off-lump-sum), and [build tracker](../BUILD.md).
+
+### E-041 — Implement multi-loan avalanche and snowball
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-063 — Multi-loan avalanche versus snowball |
+| Codex surface | Codex desktop with shell |
+| Model | gpt-6.1-sol |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns STRONG and MEDIUM for ordering and tie-breaks; exact session effort was not exposed. |
+| Verdict | ACCEPTED — task gate passed; P6 Claude review remains outstanding |
+| Commit(s) | `b3b33e8` |
+
+**Outcome** — Added `compareMultiLoan` using the shared portfolio simulation. Avalanche prioritizes the current effective annual rate; snowball prioritizes the balance after all regular EMIs; equal priorities use loan ID. The API returns schedules, ordered allocations, lifetime interest, payoff date and unused cash through the original longest tenure, with explicit R-304 audit steps. No frontend files or dependencies changed.
+
+The user authorized both remaining debt tasks in this run and clarified the allocation model before implementation: pay every regular EMI first, allocate surplus in strategy order, spill overflow into the next eligible loan, roll freed EMIs into surplus starting the next month, and return `UNSUPPORTED` for mixed start dates or EMI days. T-062 and T-063 retain separate tests, verification gates, evidence IDs and commits.
+
+**Verification**
+
+- Focused `npm.cmd run test -- tests/core/debt-multi-loan.test.ts` — passed, 1 file and 11 tests.
+- `npm.cmd run typecheck` — passed; route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 23 files and 230 tests, including existing vector tests and TV-15.
+- `npm.cmd run test:invariants` — passed; purity scan covered 21 core files and 4 invariant files with 22 tests passed.
+- Initial `npm.cmd run build` — failed with EPERM creating a generated Next.js prerender directory; rerun with escalation passed, compiling and prerendering all five routes.
+- `git diff --cached --check` — passed before implementation commit.
+- Acceptance — a hand-derived two-loan case yields 121 paise interest under avalanche and 124 under snowball; both tie-break cases prioritize loan ID A. Tests cover rate-change ranking, post-EMI balances, overflow, next-month freed-EMI rollover and byte-identical output under input permutations. One hundred seeded cases exercise both strategies for principal and cash conservation.
+- T-063 is checked in `BUILD.md` after commit `b3b33e8`; T-060 through T-063 engine tasks are complete. The P6 Claude review and existing unmeasured 95% coverage gate remain open; T-064 frontend work is outside the authorized scope.
+
+**Evidence**
+
+- [Multi-loan engine](../src/core/debt/multiLoan.ts), [multi-loan tests](../tests/core/debt-multi-loan.test.ts), [shared simulation](../src/core/debt/scenarios.ts), [traceability](TRACEABILITY.md), [BUILD-PLAN T-063](03-BUILD-PLAN.md#p6-debt-engine), and [build tracker](../BUILD.md).
