@@ -13,7 +13,7 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 5. Test | Exact vectors, property tests, and invariants | All five presets load and compute through their engines; the complete suite passes 276 tests across 24 files, including 46 preset validation and integration cases, with purity scans covering 21 core files. | [E-042](#e-042--add-five-validated-sample-presets), [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios) |
 | 6. Review | Findings, statutory verification, and fixes | T-080's full-core review and triage is complete with six open implementation findings; golden approval, Claude HIGH-diff reviews, statutory verification and coverage measurement remain outstanding. | [E-044](#e-044--review-the-complete-core-diff-and-triage-findings), [E-043](#e-043--prepare-preset-golden-candidates-for-required-review), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
-| 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
+| 8. Automate | CI, traceability, and repeatable checks | T-090's push/PR verification workflow and local YAML contract tests are implemented; a green hosted-main run, traceability automation and freshness automation remain pending. | [E-045](#e-045--configure-required-github-actions-checks), [CI workflow](../.github/workflows/ci.yml), [Verification script](../scripts/verify.sh) |
 
 ## Recording rules
 
@@ -1427,3 +1427,37 @@ BUILD-PLAN T-073 requires Claude and Raj review before golden files are committe
 **Evidence**
 
 - [Full-core review and triage](codex-evidence/prompts/T-080-core-review.md), [dedicated reviewer output](codex-evidence/prompts/T-080-cli-packet-review.log), [build tracker](../BUILD.md), and [BUILD-PLAN T-080](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7).
+
+### E-045 — Configure required GitHub Actions checks
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 8. Automate, 5. Test |
+| Task | T-090 — GitHub Actions verification on push and pull request |
+| Codex surface | Codex desktop with shell and read-only GitHub CLI authentication check |
+| Model | gpt-6.1-sol |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and LOW for standard CI configuration; exact session effort was not exposed. |
+| Verdict | BLOCKED — local implementation verified; green hosted-main run still required |
+| Commit(s) | `89b3b4f` — workflow, tests and traceability |
+
+**Outcome** — Added `.github/workflows/ci.yml` for pushes, pull requests and manual dispatch. It checks out with read-only repository permissions and no persisted credentials, selects Node 22, caches the npm lockfile, installs with `npm ci`, then runs typecheck, lint, tests, invariants and production build as separate required steps. Added two workflow tests using the already installed ESLint toolchain's YAML parser; no runtime or development dependency was added. Frontend and core files were untouched.
+
+BUILD-PLAN T-090's acceptance gate is a green run on main, not a local YAML check. No push was made: AGENTS requires explicit push authorization, and the prescribed reviews of the existing HIGH engine diffs remain open. The workflow is committed locally, but T-090 remains unchecked until its hosted acceptance can actually be observed.
+
+**Verification**
+
+- Workflow YAML parses and tests verify event triggers, read-only permissions, Node/lockfile setup, the exact five checks, and absence of ignored failures or conditional check skipping.
+- `npm.cmd run typecheck` — passed; route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 26 files and 279 tests in the current working tree, including uncommitted T-073 golden candidate checks.
+- `npm.cmd run test:invariants` — passed; core purity scan covered 21 files and 5 invariant files with 24 tests passed.
+- Initial `npm.cmd run build` failed on a generated-directory EPERM; permitted rerun passed and prerendered all five routes.
+- GitHub CLI initially appeared unauthenticated inside the sandbox; the read-only escalated `gh auth status` succeeded. Credentials are available, but that is neither push authorization nor a green hosted run.
+- `git diff --cached --check` — passed before implementation commit. No authoritative vectors or expected results were weakened.
+- Action references and workflow syntax were checked against the official [checkout documentation](https://github.com/actions/checkout), [setup-node documentation](https://github.com/actions/setup-node), and [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax). Hosted execution remains unverified.
+
+**Evidence**
+
+- [CI workflow](../.github/workflows/ci.yml), [workflow tests](../tests/invariants/ci-workflow.test.ts), [traceability](TRACEABILITY.md), [BUILD-PLAN T-090](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8), and [build tracker](../BUILD.md).
