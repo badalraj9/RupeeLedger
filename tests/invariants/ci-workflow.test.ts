@@ -27,7 +27,7 @@ describe('CI workflow', () => {
     if (!Array.isArray(steps)) throw new Error('Expected workflow steps.');
     const mappings = steps.map((step: unknown) => record(step));
     expect(mappings.flatMap((step) => typeof step.run === 'string' ? [step.run] : [])).toEqual([
-      'npm ci', 'npm run typecheck', 'npm run lint', 'npm run test', 'npm run test:invariants', 'npm run build',
+      'npm ci', 'npm run typecheck', 'npm run lint', 'npm run test', 'npm run test:invariants', 'npm run test:traceability', 'npm run build',
     ]);
     expect(mappings.every((step) => step['continue-on-error'] === undefined && step.if === undefined)).toBe(true);
     const checkout = mappings.find((step) => typeof step.uses === 'string' && step.uses.startsWith('actions/checkout@'));

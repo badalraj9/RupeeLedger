@@ -39,5 +39,7 @@ jobs:
         run: npm run test
       - name: Core and workspace invariants
         run: npm run test:invariants
+      - name: Requirement traceability and mandatory vectors
+        run: npm run test:traceability
       - name: Production static build
         run: npm run build
