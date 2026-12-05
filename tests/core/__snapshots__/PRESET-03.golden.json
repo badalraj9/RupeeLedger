@@ -1,0 +1,117 @@
+{
+  "inputSha256": "731a39b3684d0bf2dfac0bd9603622164ac44a03954dd2f4c4d17649ac8dea1c",
+  "name": "Rs 28L Old vs New + Employer NPS Optimizer",
+  "outputs": {
+    "newNps": {
+      "auditSha256": "bd773d9d9bc6b485149a4363c8ef6e51b9674256792bb698ce2923ecafd1586a",
+      "auditStepCount": "22",
+      "result": {
+        "cess": "1354800",
+        "effectiveRateBps": "1393",
+        "marginalRelief": "0",
+        "normalTaxable": "252900000",
+        "rebate": "0",
+        "regime": "NEW",
+        "slabTax": "33870000",
+        "slabTaxAfter": "33870000",
+        "specialTax": "0",
+        "surcharge": "0",
+        "totalIncome": "252900000",
+        "totalTax": "35224800"
+      },
+      "unverifiedRules": [
+        "R-101",
+        "R-102",
+        "R-103",
+        "R-104",
+        "R-105",
+        "SPR-13"
+      ]
+    },
+    "oldNps": {
+      "auditSha256": "ceaaf991b8393000d617d59a890440efbe9f23508603b3dac4d7aeff735d7aae",
+      "auditStepCount": "22",
+      "result": {
+        "cess": "1932000",
+        "effectiveRateBps": "2248",
+        "marginalRelief": "0",
+        "normalTaxable": "223500000",
+        "rebate": "0",
+        "regime": "OLD",
+        "slabTax": "48300000",
+        "slabTaxAfter": "48300000",
+        "specialTax": "0",
+        "surcharge": "0",
+        "totalIncome": "223500000",
+        "totalTax": "50232000"
+      },
+      "unverifiedRules": [
+        "R-104",
+        "R-105",
+        "R-106",
+        "SPR-13"
+      ]
+    },
+    "taxComparison": {
+      "auditSha256": "0eecb2b17bf956b3fd2f4c1b07b576d619f50852d38406b7bdc46f6acecd4d11",
+      "auditStepCount": "47",
+      "result": {
+        "breakEvenDeductionPaise": "48200000",
+        "componentDifferences": {
+          "cess": "577200",
+          "effectiveRateBps": "855",
+          "marginalRelief": "0",
+          "normalTaxable": "-29400000",
+          "rebate": "0",
+          "slabTax": "14430000",
+          "slabTaxAfter": "14430000",
+          "specialTax": "0",
+          "surcharge": "0",
+          "totalIncome": "-29400000",
+          "totalTax": "15007200"
+        },
+        "new": {
+          "cess": "1354800",
+          "effectiveRateBps": "1393",
+          "marginalRelief": "0",
+          "normalTaxable": "252900000",
+          "rebate": "0",
+          "regime": "NEW",
+          "slabTax": "33870000",
+          "slabTaxAfter": "33870000",
+          "specialTax": "0",
+          "surcharge": "0",
+          "totalIncome": "252900000",
+          "totalTax": "35224800"
+        },
+        "old": {
+          "cess": "1932000",
+          "effectiveRateBps": "2248",
+          "marginalRelief": "0",
+          "normalTaxable": "223500000",
+          "rebate": "0",
+          "regime": "OLD",
+          "slabTax": "48300000",
+          "slabTaxAfter": "48300000",
+          "specialTax": "0",
+          "surcharge": "0",
+          "totalIncome": "223500000",
+          "totalTax": "50232000"
+        },
+        "recommended": "NEW",
+        "savings": "15007200"
+      },
+      "unverifiedRules": [
+        "R-101",
+        "R-102",
+        "R-103",
+        "R-104",
+        "R-105",
+        "R-106",
+        "R-107",
+        "SPR-13"
+      ]
+    }
+  },
+  "presetId": "PRESET-03"
+}

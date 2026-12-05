@@ -1,0 +1,872 @@
+{
+  "inputSha256": "730f130fe9d791c35af3842ef5a7b5b64a5a715ee06b7906c79a54a0c30f015c",
+  "name": "Rs 12.40L CTC - Marginal Relief Cliff",
+  "outputs": {
+    "salarySweep": {
+      "auditSha256": "493675c53cee8deef40cf3e17a7d43900aa9492d1b8add2cf0cd2e366858aea6",
+      "auditStepCount": "202",
+      "result": [
+        {
+          "grossSalary": "120000000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "120100000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "120200000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "120300000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "120400000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "120500000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "120600000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "120700000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "120800000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "120900000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "121000000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "121100000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "121200000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "121300000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "121400000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "121500000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "121600000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "121700000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "121800000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "121900000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "122000000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "122100000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "122200000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "122300000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "122400000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "122500000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "122600000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "122700000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "122800000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "122900000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "123000000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "123100000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "123200000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "123300000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "123400000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "123500000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "123600000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "123700000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "123800000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "123900000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "124000000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "124100000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "124200000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "124300000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "124400000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "124500000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "124600000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "124700000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "124800000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "124900000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "125000000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "125100000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "125200000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "125300000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "125400000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "125500000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "125600000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "125700000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "125800000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "125900000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "126000000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "126100000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "126200000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "126300000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "126400000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "126500000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "126600000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "126700000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "126800000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "126900000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "127000000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "127100000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "127200000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "127300000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "127400000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "127500000",
+          "totalTax": "0"
+        },
+        {
+          "grossSalary": "127600000",
+          "totalTax": "104000"
+        },
+        {
+          "grossSalary": "127700000",
+          "totalTax": "208000"
+        },
+        {
+          "grossSalary": "127800000",
+          "totalTax": "312000"
+        },
+        {
+          "grossSalary": "127900000",
+          "totalTax": "416000"
+        },
+        {
+          "grossSalary": "128000000",
+          "totalTax": "520000"
+        },
+        {
+          "grossSalary": "128100000",
+          "totalTax": "624000"
+        },
+        {
+          "grossSalary": "128200000",
+          "totalTax": "728000"
+        },
+        {
+          "grossSalary": "128300000",
+          "totalTax": "832000"
+        },
+        {
+          "grossSalary": "128400000",
+          "totalTax": "936000"
+        },
+        {
+          "grossSalary": "128500000",
+          "totalTax": "1040000"
+        },
+        {
+          "grossSalary": "128600000",
+          "totalTax": "1144000"
+        },
+        {
+          "grossSalary": "128700000",
+          "totalTax": "1248000"
+        },
+        {
+          "grossSalary": "128800000",
+          "totalTax": "1352000"
+        },
+        {
+          "grossSalary": "128900000",
+          "totalTax": "1456000"
+        },
+        {
+          "grossSalary": "129000000",
+          "totalTax": "1560000"
+        },
+        {
+          "grossSalary": "129100000",
+          "totalTax": "1664000"
+        },
+        {
+          "grossSalary": "129200000",
+          "totalTax": "1768000"
+        },
+        {
+          "grossSalary": "129300000",
+          "totalTax": "1872000"
+        },
+        {
+          "grossSalary": "129400000",
+          "totalTax": "1976000"
+        },
+        {
+          "grossSalary": "129500000",
+          "totalTax": "2080000"
+        },
+        {
+          "grossSalary": "129600000",
+          "totalTax": "2184000"
+        },
+        {
+          "grossSalary": "129700000",
+          "totalTax": "2288000"
+        },
+        {
+          "grossSalary": "129800000",
+          "totalTax": "2392000"
+        },
+        {
+          "grossSalary": "129900000",
+          "totalTax": "2496000"
+        },
+        {
+          "grossSalary": "130000000",
+          "totalTax": "2600000"
+        },
+        {
+          "grossSalary": "130100000",
+          "totalTax": "2704000"
+        },
+        {
+          "grossSalary": "130200000",
+          "totalTax": "2808000"
+        },
+        {
+          "grossSalary": "130300000",
+          "totalTax": "2912000"
+        },
+        {
+          "grossSalary": "130400000",
+          "totalTax": "3016000"
+        },
+        {
+          "grossSalary": "130500000",
+          "totalTax": "3120000"
+        },
+        {
+          "grossSalary": "130600000",
+          "totalTax": "3224000"
+        },
+        {
+          "grossSalary": "130700000",
+          "totalTax": "3328000"
+        },
+        {
+          "grossSalary": "130800000",
+          "totalTax": "3432000"
+        },
+        {
+          "grossSalary": "130900000",
+          "totalTax": "3536000"
+        },
+        {
+          "grossSalary": "131000000",
+          "totalTax": "3640000"
+        },
+        {
+          "grossSalary": "131100000",
+          "totalTax": "3744000"
+        },
+        {
+          "grossSalary": "131200000",
+          "totalTax": "3848000"
+        },
+        {
+          "grossSalary": "131300000",
+          "totalTax": "3952000"
+        },
+        {
+          "grossSalary": "131400000",
+          "totalTax": "4056000"
+        },
+        {
+          "grossSalary": "131500000",
+          "totalTax": "4160000"
+        },
+        {
+          "grossSalary": "131600000",
+          "totalTax": "4264000"
+        },
+        {
+          "grossSalary": "131700000",
+          "totalTax": "4368000"
+        },
+        {
+          "grossSalary": "131800000",
+          "totalTax": "4472000"
+        },
+        {
+          "grossSalary": "131900000",
+          "totalTax": "4576000"
+        },
+        {
+          "grossSalary": "132000000",
+          "totalTax": "4680000"
+        },
+        {
+          "grossSalary": "132100000",
+          "totalTax": "4784000"
+        },
+        {
+          "grossSalary": "132200000",
+          "totalTax": "4888000"
+        },
+        {
+          "grossSalary": "132300000",
+          "totalTax": "4992000"
+        },
+        {
+          "grossSalary": "132400000",
+          "totalTax": "5096000"
+        },
+        {
+          "grossSalary": "132500000",
+          "totalTax": "5200000"
+        },
+        {
+          "grossSalary": "132600000",
+          "totalTax": "5304000"
+        },
+        {
+          "grossSalary": "132700000",
+          "totalTax": "5408000"
+        },
+        {
+          "grossSalary": "132800000",
+          "totalTax": "5512000"
+        },
+        {
+          "grossSalary": "132900000",
+          "totalTax": "5616000"
+        },
+        {
+          "grossSalary": "133000000",
+          "totalTax": "5720000"
+        },
+        {
+          "grossSalary": "133100000",
+          "totalTax": "5824000"
+        },
+        {
+          "grossSalary": "133200000",
+          "totalTax": "5928000"
+        },
+        {
+          "grossSalary": "133300000",
+          "totalTax": "6032000"
+        },
+        {
+          "grossSalary": "133400000",
+          "totalTax": "6136000"
+        },
+        {
+          "grossSalary": "133500000",
+          "totalTax": "6240000"
+        },
+        {
+          "grossSalary": "133600000",
+          "totalTax": "6344000"
+        },
+        {
+          "grossSalary": "133700000",
+          "totalTax": "6448000"
+        },
+        {
+          "grossSalary": "133800000",
+          "totalTax": "6552000"
+        },
+        {
+          "grossSalary": "133900000",
+          "totalTax": "6656000"
+        },
+        {
+          "grossSalary": "134000000",
+          "totalTax": "6760000"
+        },
+        {
+          "grossSalary": "134100000",
+          "totalTax": "6864000"
+        },
+        {
+          "grossSalary": "134200000",
+          "totalTax": "6968000"
+        },
+        {
+          "grossSalary": "134300000",
+          "totalTax": "7072000"
+        },
+        {
+          "grossSalary": "134400000",
+          "totalTax": "7176000"
+        },
+        {
+          "grossSalary": "134500000",
+          "totalTax": "7280000"
+        },
+        {
+          "grossSalary": "134600000",
+          "totalTax": "7347600"
+        },
+        {
+          "grossSalary": "134700000",
+          "totalTax": "7363200"
+        },
+        {
+          "grossSalary": "134800000",
+          "totalTax": "7378800"
+        },
+        {
+          "grossSalary": "134900000",
+          "totalTax": "7394400"
+        },
+        {
+          "grossSalary": "135000000",
+          "totalTax": "7410000"
+        },
+        {
+          "grossSalary": "135100000",
+          "totalTax": "7425600"
+        },
+        {
+          "grossSalary": "135200000",
+          "totalTax": "7441200"
+        },
+        {
+          "grossSalary": "135300000",
+          "totalTax": "7456800"
+        },
+        {
+          "grossSalary": "135400000",
+          "totalTax": "7472400"
+        },
+        {
+          "grossSalary": "135500000",
+          "totalTax": "7488000"
+        },
+        {
+          "grossSalary": "135600000",
+          "totalTax": "7503600"
+        },
+        {
+          "grossSalary": "135700000",
+          "totalTax": "7519200"
+        },
+        {
+          "grossSalary": "135800000",
+          "totalTax": "7534800"
+        },
+        {
+          "grossSalary": "135900000",
+          "totalTax": "7550400"
+        },
+        {
+          "grossSalary": "136000000",
+          "totalTax": "7566000"
+        },
+        {
+          "grossSalary": "136100000",
+          "totalTax": "7581600"
+        },
+        {
+          "grossSalary": "136200000",
+          "totalTax": "7597200"
+        },
+        {
+          "grossSalary": "136300000",
+          "totalTax": "7612800"
+        },
+        {
+          "grossSalary": "136400000",
+          "totalTax": "7628400"
+        },
+        {
+          "grossSalary": "136500000",
+          "totalTax": "7644000"
+        },
+        {
+          "grossSalary": "136600000",
+          "totalTax": "7659600"
+        },
+        {
+          "grossSalary": "136700000",
+          "totalTax": "7675200"
+        },
+        {
+          "grossSalary": "136800000",
+          "totalTax": "7690800"
+        },
+        {
+          "grossSalary": "136900000",
+          "totalTax": "7706400"
+        },
+        {
+          "grossSalary": "137000000",
+          "totalTax": "7722000"
+        },
+        {
+          "grossSalary": "137100000",
+          "totalTax": "7737600"
+        },
+        {
+          "grossSalary": "137200000",
+          "totalTax": "7753200"
+        },
+        {
+          "grossSalary": "137300000",
+          "totalTax": "7768800"
+        },
+        {
+          "grossSalary": "137400000",
+          "totalTax": "7784400"
+        },
+        {
+          "grossSalary": "137500000",
+          "totalTax": "7800000"
+        },
+        {
+          "grossSalary": "137600000",
+          "totalTax": "7815600"
+        },
+        {
+          "grossSalary": "137700000",
+          "totalTax": "7831200"
+        },
+        {
+          "grossSalary": "137800000",
+          "totalTax": "7846800"
+        },
+        {
+          "grossSalary": "137900000",
+          "totalTax": "7862400"
+        },
+        {
+          "grossSalary": "138000000",
+          "totalTax": "7878000"
+        },
+        {
+          "grossSalary": "138100000",
+          "totalTax": "7893600"
+        },
+        {
+          "grossSalary": "138200000",
+          "totalTax": "7909200"
+        },
+        {
+          "grossSalary": "138300000",
+          "totalTax": "7924800"
+        },
+        {
+          "grossSalary": "138400000",
+          "totalTax": "7940400"
+        },
+        {
+          "grossSalary": "138500000",
+          "totalTax": "7956000"
+        },
+        {
+          "grossSalary": "138600000",
+          "totalTax": "7971600"
+        },
+        {
+          "grossSalary": "138700000",
+          "totalTax": "7987200"
+        },
+        {
+          "grossSalary": "138800000",
+          "totalTax": "8002800"
+        },
+        {
+          "grossSalary": "138900000",
+          "totalTax": "8018400"
+        },
+        {
+          "grossSalary": "139000000",
+          "totalTax": "8034000"
+        },
+        {
+          "grossSalary": "139100000",
+          "totalTax": "8049600"
+        },
+        {
+          "grossSalary": "139200000",
+          "totalTax": "8065200"
+        },
+        {
+          "grossSalary": "139300000",
+          "totalTax": "8080800"
+        },
+        {
+          "grossSalary": "139400000",
+          "totalTax": "8096400"
+        },
+        {
+          "grossSalary": "139500000",
+          "totalTax": "8112000"
+        },
+        {
+          "grossSalary": "139600000",
+          "totalTax": "8127600"
+        },
+        {
+          "grossSalary": "139700000",
+          "totalTax": "8143200"
+        },
+        {
+          "grossSalary": "139800000",
+          "totalTax": "8158800"
+        },
+        {
+          "grossSalary": "139900000",
+          "totalTax": "8174400"
+        },
+        {
+          "grossSalary": "140000000",
+          "totalTax": "8190000"
+        }
+      ],
+      "unverifiedRules": [
+        "R-108"
+      ]
+    },
+    "tax": {
+      "auditSha256": "f0d77abdf47f0e60d3bf8b7c44c76678cadeb6e4a4df0cf04cd699f306217877",
+      "auditStepCount": "22",
+      "result": {
+        "cess": "0",
+        "effectiveRateBps": "0",
+        "marginalRelief": "0",
+        "normalTaxable": "116500000",
+        "rebate": "5650000",
+        "regime": "NEW",
+        "slabTax": "5650000",
+        "slabTaxAfter": "0",
+        "specialTax": "0",
+        "surcharge": "0",
+        "totalIncome": "116500000",
+        "totalTax": "0"
+      },
+      "unverifiedRules": [
+        "R-101",
+        "R-102",
+        "R-103",
+        "R-104",
+        "R-105",
+        "SPR-13"
+      ]
+    },
+    "whatIf": {
+      "auditSha256": "0f927f1318e66c0daedd1aa6985d97b556999127f966a12fe232eeb00d8d7647",
+      "auditStepCount": "22",
+      "result": {
+        "cess": "400",
+        "effectiveRateBps": "1",
+        "marginalRelief": "5991500",
+        "normalTaxable": "120010000",
+        "rebate": "0",
+        "regime": "NEW",
+        "slabTax": "6001500",
+        "slabTaxAfter": "10000",
+        "specialTax": "0",
+        "surcharge": "0",
+        "totalIncome": "120010000",
+        "totalTax": "10400"
+      },
+      "unverifiedRules": [
+        "R-101",
+        "R-102",
+        "R-103",
+        "R-104",
+        "R-105",
+        "SPR-13"
+      ]
+    }
+  },
+  "presetId": "PRESET-01"
+}

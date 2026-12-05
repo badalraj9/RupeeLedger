@@ -1,0 +1,5562 @@
+{
+  "inputSha256": "388dfc40dc6f3771d8008541ac5c46b1553a65fd3e7587d238d9c37ef257e34d",
+  "name": "Multi-Loan Avalanche vs Snowball",
+  "outputs": {
+    "avalanche": {
+      "auditSha256": "31db18b2c06080e3d6b776843d0504b25e4be94a93c1f9ab455c5513d50ab0ce",
+      "auditStepCount": "619",
+      "result": {
+        "allocations": [
+          {
+            "date": "2026-05-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-06-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-07-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-08-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-09-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-10-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-11-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-12-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2027-01-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2027-02-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2027-03-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-04-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-05-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-06-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-07-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-08-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-09-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-10-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-11-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-12-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2028-01-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "2744528"
+          },
+          {
+            "date": "2028-01-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "773531"
+          },
+          {
+            "date": "2028-02-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-03-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-04-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-05-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-06-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-07-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-08-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-09-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-10-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-11-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-12-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-01-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-02-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-03-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-04-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-05-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-06-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-07-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-08-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-09-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-10-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-11-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-12-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-01-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-02-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-03-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-04-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-05-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-06-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-07-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-08-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-09-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-10-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-11-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-12-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-01-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-02-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-03-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-04-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-05-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-06-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-07-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-08-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-09-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-10-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-11-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-12-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-01-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-02-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-03-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-04-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-05-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-06-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-07-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-08-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-09-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-10-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4020541"
+          }
+        ],
+        "payoffDate": "2032-10-05",
+        "schedules": [
+          {
+            "loanId": "CAR",
+            "schedule": {
+              "payoffDate": "2028-01-05",
+              "rows": [
+                {
+                  "closing": "59270847",
+                  "date": "2026-05-05",
+                  "interest": "530959",
+                  "opening": "60000000",
+                  "prepay": "0",
+                  "principal": "729153"
+                },
+                {
+                  "closing": "58488961",
+                  "date": "2026-06-05",
+                  "interest": "478226",
+                  "opening": "59270847",
+                  "prepay": "0",
+                  "principal": "781886"
+                },
+                {
+                  "closing": "57685544",
+                  "date": "2026-07-05",
+                  "interest": "456695",
+                  "opening": "58488961",
+                  "prepay": "0",
+                  "principal": "803417"
+                },
+                {
+                  "closing": "56890867",
+                  "date": "2026-08-05",
+                  "interest": "465435",
+                  "opening": "57685544",
+                  "prepay": "0",
+                  "principal": "794677"
+                },
+                {
+                  "closing": "56089779",
+                  "date": "2026-09-05",
+                  "interest": "459024",
+                  "opening": "56890867",
+                  "prepay": "0",
+                  "principal": "801088"
+                },
+                {
+                  "closing": "55267628",
+                  "date": "2026-10-05",
+                  "interest": "437961",
+                  "opening": "56089779",
+                  "prepay": "0",
+                  "principal": "822151"
+                },
+                {
+                  "closing": "54453442",
+                  "date": "2026-11-05",
+                  "interest": "445926",
+                  "opening": "55267628",
+                  "prepay": "0",
+                  "principal": "814186"
+                },
+                {
+                  "closing": "53618514",
+                  "date": "2026-12-05",
+                  "interest": "425184",
+                  "opening": "54453442",
+                  "prepay": "0",
+                  "principal": "834928"
+                },
+                {
+                  "closing": "52791023",
+                  "date": "2027-01-05",
+                  "interest": "432621",
+                  "opening": "53618514",
+                  "prepay": "0",
+                  "principal": "827491"
+                },
+                {
+                  "closing": "49456855",
+                  "date": "2027-02-05",
+                  "interest": "425944",
+                  "opening": "52791023",
+                  "prepay": "2500000",
+                  "principal": "3334168"
+                },
+                {
+                  "closing": "45039109",
+                  "date": "2027-03-05",
+                  "interest": "360425",
+                  "opening": "49456855",
+                  "prepay": "3518059",
+                  "principal": "4417746"
+                },
+                {
+                  "closing": "40624336",
+                  "date": "2027-04-05",
+                  "interest": "363398",
+                  "opening": "45039109",
+                  "prepay": "3518059",
+                  "principal": "4414773"
+                },
+                {
+                  "closing": "36163369",
+                  "date": "2027-05-05",
+                  "interest": "317204",
+                  "opening": "40624336",
+                  "prepay": "3518059",
+                  "principal": "4460967"
+                },
+                {
+                  "closing": "31676982",
+                  "date": "2027-06-05",
+                  "interest": "291784",
+                  "opening": "36163369",
+                  "prepay": "3518059",
+                  "principal": "4486387"
+                },
+                {
+                  "closing": "27146152",
+                  "date": "2027-07-05",
+                  "interest": "247341",
+                  "opening": "31676982",
+                  "prepay": "3518059",
+                  "principal": "4530830"
+                },
+                {
+                  "closing": "22587010",
+                  "date": "2027-08-05",
+                  "interest": "219029",
+                  "opening": "27146152",
+                  "prepay": "3518059",
+                  "principal": "4559142"
+                },
+                {
+                  "closing": "17991082",
+                  "date": "2027-09-05",
+                  "interest": "182243",
+                  "opening": "22587010",
+                  "prepay": "3518059",
+                  "principal": "4595928"
+                },
+                {
+                  "closing": "13353389",
+                  "date": "2027-10-05",
+                  "interest": "140478",
+                  "opening": "17991082",
+                  "prepay": "3518059",
+                  "principal": "4637693"
+                },
+                {
+                  "closing": "8682960",
+                  "date": "2027-11-05",
+                  "interest": "107742",
+                  "opening": "13353389",
+                  "prepay": "3518059",
+                  "principal": "4670429"
+                },
+                {
+                  "closing": "3972587",
+                  "date": "2027-12-05",
+                  "interest": "67798",
+                  "opening": "8682960",
+                  "prepay": "3518059",
+                  "principal": "4710373"
+                },
+                {
+                  "closing": "0",
+                  "date": "2028-01-05",
+                  "interest": "32053",
+                  "opening": "3972587",
+                  "prepay": "2744528",
+                  "principal": "3972587"
+                }
+              ],
+              "totalInterest": "6887470"
+            }
+          },
+          {
+            "loanId": "HOME",
+            "schedule": {
+              "payoffDate": "2032-10-05",
+              "rows": [
+                {
+                  "closing": "399707733",
+                  "date": "2026-05-05",
+                  "interest": "3204384",
+                  "opening": "400000000",
+                  "prepay": "0",
+                  "principal": "292267"
+                },
+                {
+                  "closing": "399130591",
+                  "date": "2026-06-05",
+                  "interest": "2919509",
+                  "opening": "399707733",
+                  "prepay": "0",
+                  "principal": "577142"
+                },
+                {
+                  "closing": "398455192",
+                  "date": "2026-07-05",
+                  "interest": "2821252",
+                  "opening": "399130591",
+                  "prepay": "0",
+                  "principal": "675399"
+                },
+                {
+                  "closing": "397868901",
+                  "date": "2026-08-05",
+                  "interest": "2910360",
+                  "opening": "398455192",
+                  "prepay": "0",
+                  "principal": "586291"
+                },
+                {
+                  "closing": "397278328",
+                  "date": "2026-09-05",
+                  "interest": "2906078",
+                  "opening": "397868901",
+                  "prepay": "0",
+                  "principal": "590573"
+                },
+                {
+                  "closing": "396589836",
+                  "date": "2026-10-05",
+                  "interest": "2808159",
+                  "opening": "397278328",
+                  "prepay": "0",
+                  "principal": "688492"
+                },
+                {
+                  "closing": "395989921",
+                  "date": "2026-11-05",
+                  "interest": "2896736",
+                  "opening": "396589836",
+                  "prepay": "0",
+                  "principal": "599915"
+                },
+                {
+                  "closing": "395292322",
+                  "date": "2026-12-05",
+                  "interest": "2799052",
+                  "opening": "395989921",
+                  "prepay": "0",
+                  "principal": "697599"
+                },
+                {
+                  "closing": "394682929",
+                  "date": "2027-01-05",
+                  "interest": "2887258",
+                  "opening": "395292322",
+                  "prepay": "0",
+                  "principal": "609393"
+                },
+                {
+                  "closing": "394069085",
+                  "date": "2027-02-05",
+                  "interest": "2882807",
+                  "opening": "394682929",
+                  "prepay": "0",
+                  "principal": "613844"
+                },
+                {
+                  "closing": "393172210",
+                  "date": "2027-03-05",
+                  "interest": "2599776",
+                  "opening": "394069085",
+                  "prepay": "0",
+                  "principal": "896875"
+                },
+                {
+                  "closing": "392547332",
+                  "date": "2027-04-05",
+                  "interest": "2871773",
+                  "opening": "393172210",
+                  "prepay": "0",
+                  "principal": "624878"
+                },
+                {
+                  "closing": "391825399",
+                  "date": "2027-05-05",
+                  "interest": "2774718",
+                  "opening": "392547332",
+                  "prepay": "0",
+                  "principal": "721933"
+                },
+                {
+                  "closing": "391190684",
+                  "date": "2027-06-05",
+                  "interest": "2861936",
+                  "opening": "391825399",
+                  "prepay": "0",
+                  "principal": "634715"
+                },
+                {
+                  "closing": "390459162",
+                  "date": "2027-07-05",
+                  "interest": "2765129",
+                  "opening": "391190684",
+                  "prepay": "0",
+                  "principal": "731522"
+                },
+                {
+                  "closing": "389814468",
+                  "date": "2027-08-05",
+                  "interest": "2851957",
+                  "opening": "390459162",
+                  "prepay": "0",
+                  "principal": "644694"
+                },
+                {
+                  "closing": "389165065",
+                  "date": "2027-09-05",
+                  "interest": "2847248",
+                  "opening": "389814468",
+                  "prepay": "0",
+                  "principal": "649403"
+                },
+                {
+                  "closing": "388419225",
+                  "date": "2027-10-05",
+                  "interest": "2750811",
+                  "opening": "389165065",
+                  "prepay": "0",
+                  "principal": "745840"
+                },
+                {
+                  "closing": "387759631",
+                  "date": "2027-11-05",
+                  "interest": "2837057",
+                  "opening": "388419225",
+                  "prepay": "0",
+                  "principal": "659594"
+                },
+                {
+                  "closing": "387003856",
+                  "date": "2027-12-05",
+                  "interest": "2740876",
+                  "opening": "387759631",
+                  "prepay": "0",
+                  "principal": "755775"
+                },
+                {
+                  "closing": "385560393",
+                  "date": "2028-01-05",
+                  "interest": "2826719",
+                  "opening": "387003856",
+                  "prepay": "773531",
+                  "principal": "1443463"
+                },
+                {
+                  "closing": "380101746",
+                  "date": "2028-02-05",
+                  "interest": "2816175",
+                  "opening": "385560393",
+                  "prepay": "4778171",
+                  "principal": "5458647"
+                },
+                {
+                  "closing": "374424112",
+                  "date": "2028-03-05",
+                  "interest": "2597188",
+                  "opening": "380101746",
+                  "prepay": "4778171",
+                  "principal": "5677634"
+                },
+                {
+                  "closing": "368884125",
+                  "date": "2028-04-05",
+                  "interest": "2734835",
+                  "opening": "374424112",
+                  "prepay": "4778171",
+                  "principal": "5539987"
+                },
+                {
+                  "closing": "363216758",
+                  "date": "2028-05-05",
+                  "interest": "2607455",
+                  "opening": "368884125",
+                  "prepay": "4778171",
+                  "principal": "5667367"
+                },
+                {
+                  "closing": "357594911",
+                  "date": "2028-06-05",
+                  "interest": "2652975",
+                  "opening": "363216758",
+                  "prepay": "4778171",
+                  "principal": "5621847"
+                },
+                {
+                  "closing": "351847746",
+                  "date": "2028-07-05",
+                  "interest": "2527657",
+                  "opening": "357594911",
+                  "prepay": "4778171",
+                  "principal": "5747165"
+                },
+                {
+                  "closing": "346142858",
+                  "date": "2028-08-05",
+                  "interest": "2569934",
+                  "opening": "351847746",
+                  "prepay": "4778171",
+                  "principal": "5704888"
+                },
+                {
+                  "closing": "340396301",
+                  "date": "2028-09-05",
+                  "interest": "2528265",
+                  "opening": "346142858",
+                  "prepay": "4778171",
+                  "principal": "5746557"
+                },
+                {
+                  "closing": "334527568",
+                  "date": "2028-10-05",
+                  "interest": "2406089",
+                  "opening": "340396301",
+                  "prepay": "4778171",
+                  "principal": "5868733"
+                },
+                {
+                  "closing": "328696172",
+                  "date": "2028-11-05",
+                  "interest": "2443426",
+                  "opening": "334527568",
+                  "prepay": "4778171",
+                  "principal": "5831396"
+                },
+                {
+                  "closing": "322744737",
+                  "date": "2028-12-05",
+                  "interest": "2323387",
+                  "opening": "328696172",
+                  "prepay": "4778171",
+                  "principal": "5951435"
+                },
+                {
+                  "closing": "316827278",
+                  "date": "2029-01-05",
+                  "interest": "2357363",
+                  "opening": "322744737",
+                  "prepay": "4778171",
+                  "principal": "5917459"
+                },
+                {
+                  "closing": "310866597",
+                  "date": "2029-02-05",
+                  "interest": "2314141",
+                  "opening": "316827278",
+                  "prepay": "4778171",
+                  "principal": "5960681"
+                },
+                {
+                  "closing": "304642643",
+                  "date": "2029-03-05",
+                  "interest": "2050868",
+                  "opening": "310866597",
+                  "prepay": "4778171",
+                  "principal": "6223954"
+                },
+                {
+                  "closing": "298592964",
+                  "date": "2029-04-05",
+                  "interest": "2225143",
+                  "opening": "304642643",
+                  "prepay": "4778171",
+                  "principal": "6049679"
+                },
+                {
+                  "closing": "292428744",
+                  "date": "2029-05-05",
+                  "interest": "2110602",
+                  "opening": "298592964",
+                  "prepay": "4778171",
+                  "principal": "6164220"
+                },
+                {
+                  "closing": "286289854",
+                  "date": "2029-06-05",
+                  "interest": "2135932",
+                  "opening": "292428744",
+                  "prepay": "4778171",
+                  "principal": "6138890"
+                },
+                {
+                  "closing": "280038670",
+                  "date": "2029-07-05",
+                  "interest": "2023638",
+                  "opening": "286289854",
+                  "prepay": "4778171",
+                  "principal": "6251184"
+                },
+                {
+                  "closing": "273809281",
+                  "date": "2029-08-05",
+                  "interest": "2045433",
+                  "opening": "280038670",
+                  "prepay": "4778171",
+                  "principal": "6229389"
+                },
+                {
+                  "closing": "267534392",
+                  "date": "2029-09-05",
+                  "interest": "1999933",
+                  "opening": "273809281",
+                  "prepay": "4778171",
+                  "principal": "6274889"
+                },
+                {
+                  "closing": "261150635",
+                  "date": "2029-10-05",
+                  "interest": "1891065",
+                  "opening": "267534392",
+                  "prepay": "4778171",
+                  "principal": "6383757"
+                },
+                {
+                  "closing": "254783286",
+                  "date": "2029-11-05",
+                  "interest": "1907473",
+                  "opening": "261150635",
+                  "prepay": "4778171",
+                  "principal": "6367349"
+                },
+                {
+                  "closing": "248309398",
+                  "date": "2029-12-05",
+                  "interest": "1800934",
+                  "opening": "254783286",
+                  "prepay": "4778171",
+                  "principal": "6473888"
+                },
+                {
+                  "closing": "241848255",
+                  "date": "2030-01-05",
+                  "interest": "1813679",
+                  "opening": "248309398",
+                  "prepay": "4778171",
+                  "principal": "6461143"
+                },
+                {
+                  "closing": "235339919",
+                  "date": "2030-02-05",
+                  "interest": "1766486",
+                  "opening": "241848255",
+                  "prepay": "4778171",
+                  "principal": "6508336"
+                },
+                {
+                  "closing": "228617696",
+                  "date": "2030-03-05",
+                  "interest": "1552599",
+                  "opening": "235339919",
+                  "prepay": "4778171",
+                  "principal": "6722223"
+                },
+                {
+                  "closing": "222012723",
+                  "date": "2030-04-05",
+                  "interest": "1669849",
+                  "opening": "228617696",
+                  "prepay": "4778171",
+                  "principal": "6604973"
+                },
+                {
+                  "closing": "215307196",
+                  "date": "2030-05-05",
+                  "interest": "1569295",
+                  "opening": "222012723",
+                  "prepay": "4778171",
+                  "principal": "6705527"
+                },
+                {
+                  "closing": "208605001",
+                  "date": "2030-06-05",
+                  "interest": "1572627",
+                  "opening": "215307196",
+                  "prepay": "4778171",
+                  "principal": "6702195"
+                },
+                {
+                  "closing": "201804702",
+                  "date": "2030-07-05",
+                  "interest": "1474523",
+                  "opening": "208605001",
+                  "prepay": "4778171",
+                  "principal": "6800299"
+                },
+                {
+                  "closing": "195003884",
+                  "date": "2030-08-05",
+                  "interest": "1474004",
+                  "opening": "201804702",
+                  "prepay": "4778171",
+                  "principal": "6800818"
+                },
+                {
+                  "closing": "188153392",
+                  "date": "2030-09-05",
+                  "interest": "1424330",
+                  "opening": "195003884",
+                  "prepay": "4778171",
+                  "principal": "6850492"
+                },
+                {
+                  "closing": "181208531",
+                  "date": "2030-10-05",
+                  "interest": "1329961",
+                  "opening": "188153392",
+                  "prepay": "4778171",
+                  "principal": "6944861"
+                },
+                {
+                  "closing": "174257276",
+                  "date": "2030-11-05",
+                  "interest": "1323567",
+                  "opening": "181208531",
+                  "prepay": "4778171",
+                  "principal": "6951255"
+                },
+                {
+                  "closing": "167214190",
+                  "date": "2030-12-05",
+                  "interest": "1231736",
+                  "opening": "174257276",
+                  "prepay": "4778171",
+                  "principal": "7043086"
+                },
+                {
+                  "closing": "160160719",
+                  "date": "2031-01-05",
+                  "interest": "1221351",
+                  "opening": "167214190",
+                  "prepay": "4778171",
+                  "principal": "7053471"
+                },
+                {
+                  "closing": "153055728",
+                  "date": "2031-02-05",
+                  "interest": "1169831",
+                  "opening": "160160719",
+                  "prepay": "4778171",
+                  "principal": "7104991"
+                },
+                {
+                  "closing": "145790654",
+                  "date": "2031-03-05",
+                  "interest": "1009748",
+                  "opening": "153055728",
+                  "prepay": "4778171",
+                  "principal": "7265074"
+                },
+                {
+                  "closing": "138580703",
+                  "date": "2031-04-05",
+                  "interest": "1064871",
+                  "opening": "145790654",
+                  "prepay": "4778171",
+                  "principal": "7209951"
+                },
+                {
+                  "closing": "131285438",
+                  "date": "2031-05-05",
+                  "interest": "979557",
+                  "opening": "138580703",
+                  "prepay": "4778171",
+                  "principal": "7295265"
+                },
+                {
+                  "closing": "123969539",
+                  "date": "2031-06-05",
+                  "interest": "958923",
+                  "opening": "131285438",
+                  "prepay": "4778171",
+                  "principal": "7315899"
+                },
+                {
+                  "closing": "116570995",
+                  "date": "2031-07-05",
+                  "interest": "876278",
+                  "opening": "123969539",
+                  "prepay": "4778171",
+                  "principal": "7398544"
+                },
+                {
+                  "closing": "109147620",
+                  "date": "2031-08-05",
+                  "interest": "851447",
+                  "opening": "116570995",
+                  "prepay": "4778171",
+                  "principal": "7423375"
+                },
+                {
+                  "closing": "101670024",
+                  "date": "2031-09-05",
+                  "interest": "797226",
+                  "opening": "109147620",
+                  "prepay": "4778171",
+                  "principal": "7477596"
+                },
+                {
+                  "closing": "94113856",
+                  "date": "2031-10-05",
+                  "interest": "718654",
+                  "opening": "101670024",
+                  "prepay": "4778171",
+                  "principal": "7556168"
+                },
+                {
+                  "closing": "86526452",
+                  "date": "2031-11-05",
+                  "interest": "687418",
+                  "opening": "94113856",
+                  "prepay": "4778171",
+                  "principal": "7587404"
+                },
+                {
+                  "closing": "78863242",
+                  "date": "2031-12-05",
+                  "interest": "611612",
+                  "opening": "86526452",
+                  "prepay": "4778171",
+                  "principal": "7663210"
+                },
+                {
+                  "closing": "71164446",
+                  "date": "2032-01-05",
+                  "interest": "576026",
+                  "opening": "78863242",
+                  "prepay": "4778171",
+                  "principal": "7698796"
+                },
+                {
+                  "closing": "63409417",
+                  "date": "2032-02-05",
+                  "interest": "519793",
+                  "opening": "71164446",
+                  "prepay": "4778171",
+                  "principal": "7755029"
+                },
+                {
+                  "closing": "55567864",
+                  "date": "2032-03-05",
+                  "interest": "433269",
+                  "opening": "63409417",
+                  "prepay": "4778171",
+                  "principal": "7841553"
+                },
+                {
+                  "closing": "47698916",
+                  "date": "2032-04-05",
+                  "interest": "405874",
+                  "opening": "55567864",
+                  "prepay": "4778171",
+                  "principal": "7868948"
+                },
+                {
+                  "closing": "39761253",
+                  "date": "2032-05-05",
+                  "interest": "337159",
+                  "opening": "47698916",
+                  "prepay": "4778171",
+                  "principal": "7937663"
+                },
+                {
+                  "closing": "31776852",
+                  "date": "2032-06-05",
+                  "interest": "290421",
+                  "opening": "39761253",
+                  "prepay": "4778171",
+                  "principal": "7984401"
+                },
+                {
+                  "closing": "23726644",
+                  "date": "2032-07-05",
+                  "interest": "224614",
+                  "opening": "31776852",
+                  "prepay": "4778171",
+                  "principal": "8050208"
+                },
+                {
+                  "closing": "15625124",
+                  "date": "2032-08-05",
+                  "interest": "173302",
+                  "opening": "23726644",
+                  "prepay": "4778171",
+                  "principal": "8101520"
+                },
+                {
+                  "closing": "7464430",
+                  "date": "2032-09-05",
+                  "interest": "114128",
+                  "opening": "15625124",
+                  "prepay": "4778171",
+                  "principal": "8160694"
+                },
+                {
+                  "closing": "0",
+                  "date": "2032-10-05",
+                  "interest": "52762",
+                  "opening": "7464430",
+                  "prepay": "4020541",
+                  "principal": "7464430"
+                }
+              ],
+              "totalInterest": "145110426"
+            }
+          },
+          {
+            "loanId": "PERSONAL",
+            "schedule": {
+              "payoffDate": "2027-02-05",
+              "rows": [
+                {
+                  "closing": "26859201",
+                  "date": "2026-05-05",
+                  "interest": "377260",
+                  "opening": "30000000",
+                  "prepay": "2500000",
+                  "principal": "3140799"
+                },
+                {
+                  "closing": "23649103",
+                  "date": "2026-06-05",
+                  "interest": "307961",
+                  "opening": "26859201",
+                  "prepay": "2500000",
+                  "principal": "3210098"
+                },
+                {
+                  "closing": "20393452",
+                  "date": "2026-07-05",
+                  "interest": "262408",
+                  "opening": "23649103",
+                  "prepay": "2500000",
+                  "principal": "3255651"
+                },
+                {
+                  "closing": "17109219",
+                  "date": "2026-08-05",
+                  "interest": "233826",
+                  "opening": "20393452",
+                  "prepay": "2500000",
+                  "principal": "3284233"
+                },
+                {
+                  "closing": "13787330",
+                  "date": "2026-09-05",
+                  "interest": "196170",
+                  "opening": "17109219",
+                  "prepay": "2500000",
+                  "principal": "3321889"
+                },
+                {
+                  "closing": "10422254",
+                  "date": "2026-10-05",
+                  "interest": "152983",
+                  "opening": "13787330",
+                  "prepay": "2500000",
+                  "principal": "3365076"
+                },
+                {
+                  "closing": "7023694",
+                  "date": "2026-11-05",
+                  "interest": "119499",
+                  "opening": "10422254",
+                  "prepay": "2500000",
+                  "principal": "3398560"
+                },
+                {
+                  "closing": "3583569",
+                  "date": "2026-12-05",
+                  "interest": "77934",
+                  "opening": "7023694",
+                  "prepay": "2500000",
+                  "principal": "3440125"
+                },
+                {
+                  "closing": "106598",
+                  "date": "2027-01-05",
+                  "interest": "41088",
+                  "opening": "3583569",
+                  "prepay": "2500000",
+                  "principal": "3476971"
+                },
+                {
+                  "closing": "0",
+                  "date": "2027-02-05",
+                  "interest": "1222",
+                  "opening": "106598",
+                  "prepay": "0",
+                  "principal": "106598"
+                }
+              ],
+              "totalInterest": "1770351"
+            }
+          }
+        ],
+        "strategy": "AVALANCHE",
+        "totalInterest": "153768247",
+        "unusedCash": "1342189033"
+      },
+      "unverifiedRules": []
+    },
+    "scenarios": {
+      "auditSha256": "c175d7b5a9d6d8c05fcc62952349cb9f1cf1a989bb38b49cecc9de10bf52e153",
+      "auditStepCount": "2588",
+      "result": {
+        "emiReduction": {
+          "netPosition": "-135247139",
+          "newEmi": "0",
+          "totalInterest": "252409816"
+        },
+        "horizon": "2031-04-05",
+        "indexDeployment": {
+          "gross": "220296177",
+          "netPosition": "-137767059",
+          "taxOnExit": "4363638"
+        },
+        "tenureReduction": {
+          "netPosition": "-135231669",
+          "payoffDate": "2035-06-05",
+          "totalInterest": "209115922"
+        },
+        "winner": "TENURE"
+      },
+      "unverifiedRules": [
+        "R-101",
+        "R-102",
+        "R-103",
+        "R-104",
+        "R-105",
+        "R-303",
+        "SPR-13"
+      ]
+    },
+    "schedule.CAR": {
+      "auditSha256": "430a41b34ba7c9bf23781dacd7c2823d7785e269690eb8f5882bdaae11c0d1ea",
+      "auditStepCount": "182",
+      "result": {
+        "payoffDate": "2031-04-05",
+        "rows": [
+          {
+            "closing": "59270847",
+            "date": "2026-05-05",
+            "interest": "530959",
+            "opening": "60000000",
+            "prepay": "0",
+            "principal": "729153"
+          },
+          {
+            "closing": "58488961",
+            "date": "2026-06-05",
+            "interest": "478226",
+            "opening": "59270847",
+            "prepay": "0",
+            "principal": "781886"
+          },
+          {
+            "closing": "57685544",
+            "date": "2026-07-05",
+            "interest": "456695",
+            "opening": "58488961",
+            "prepay": "0",
+            "principal": "803417"
+          },
+          {
+            "closing": "56890867",
+            "date": "2026-08-05",
+            "interest": "465435",
+            "opening": "57685544",
+            "prepay": "0",
+            "principal": "794677"
+          },
+          {
+            "closing": "56089779",
+            "date": "2026-09-05",
+            "interest": "459024",
+            "opening": "56890867",
+            "prepay": "0",
+            "principal": "801088"
+          },
+          {
+            "closing": "55267628",
+            "date": "2026-10-05",
+            "interest": "437961",
+            "opening": "56089779",
+            "prepay": "0",
+            "principal": "822151"
+          },
+          {
+            "closing": "54453442",
+            "date": "2026-11-05",
+            "interest": "445926",
+            "opening": "55267628",
+            "prepay": "0",
+            "principal": "814186"
+          },
+          {
+            "closing": "53618514",
+            "date": "2026-12-05",
+            "interest": "425184",
+            "opening": "54453442",
+            "prepay": "0",
+            "principal": "834928"
+          },
+          {
+            "closing": "52791023",
+            "date": "2027-01-05",
+            "interest": "432621",
+            "opening": "53618514",
+            "prepay": "0",
+            "principal": "827491"
+          },
+          {
+            "closing": "51956855",
+            "date": "2027-02-05",
+            "interest": "425944",
+            "opening": "52791023",
+            "prepay": "0",
+            "principal": "834168"
+          },
+          {
+            "closing": "51075387",
+            "date": "2027-03-05",
+            "interest": "378644",
+            "opening": "51956855",
+            "prepay": "0",
+            "principal": "881468"
+          },
+          {
+            "closing": "50227376",
+            "date": "2027-04-05",
+            "interest": "412101",
+            "opening": "51075387",
+            "prepay": "0",
+            "principal": "848011"
+          },
+          {
+            "closing": "49359450",
+            "date": "2027-05-05",
+            "interest": "392186",
+            "opening": "50227376",
+            "prepay": "0",
+            "principal": "867926"
+          },
+          {
+            "closing": "48497594",
+            "date": "2027-06-05",
+            "interest": "398256",
+            "opening": "49359450",
+            "prepay": "0",
+            "principal": "861856"
+          },
+          {
+            "closing": "47616162",
+            "date": "2027-07-05",
+            "interest": "378680",
+            "opening": "48497594",
+            "prepay": "0",
+            "principal": "881432"
+          },
+          {
+            "closing": "46740241",
+            "date": "2027-08-05",
+            "interest": "384191",
+            "opening": "47616162",
+            "prepay": "0",
+            "principal": "875921"
+          },
+          {
+            "closing": "45857252",
+            "date": "2027-09-05",
+            "interest": "377123",
+            "opening": "46740241",
+            "prepay": "0",
+            "principal": "882989"
+          },
+          {
+            "closing": "44955203",
+            "date": "2027-10-05",
+            "interest": "358063",
+            "opening": "45857252",
+            "prepay": "0",
+            "principal": "902049"
+          },
+          {
+            "closing": "44057812",
+            "date": "2027-11-05",
+            "interest": "362721",
+            "opening": "44955203",
+            "prepay": "0",
+            "principal": "897391"
+          },
+          {
+            "closing": "43141713",
+            "date": "2027-12-05",
+            "interest": "344013",
+            "opening": "44057812",
+            "prepay": "0",
+            "principal": "916099"
+          },
+          {
+            "closing": "42229690",
+            "date": "2028-01-05",
+            "interest": "348089",
+            "opening": "43141713",
+            "prepay": "0",
+            "principal": "912023"
+          },
+          {
+            "closing": "41310308",
+            "date": "2028-02-05",
+            "interest": "340730",
+            "opening": "42229690",
+            "prepay": "0",
+            "principal": "919382"
+          },
+          {
+            "closing": "40362004",
+            "date": "2028-03-05",
+            "interest": "311808",
+            "opening": "41310308",
+            "prepay": "0",
+            "principal": "948304"
+          },
+          {
+            "closing": "39427553",
+            "date": "2028-04-05",
+            "interest": "325661",
+            "opening": "40362004",
+            "prepay": "0",
+            "principal": "934451"
+          },
+          {
+            "closing": "38475300",
+            "date": "2028-05-05",
+            "interest": "307859",
+            "opening": "39427553",
+            "prepay": "0",
+            "principal": "952253"
+          },
+          {
+            "closing": "37525626",
+            "date": "2028-06-05",
+            "interest": "310438",
+            "opening": "38475300",
+            "prepay": "0",
+            "principal": "949674"
+          },
+          {
+            "closing": "36558522",
+            "date": "2028-07-05",
+            "interest": "293008",
+            "opening": "37525626",
+            "prepay": "0",
+            "principal": "967104"
+          },
+          {
+            "closing": "35593382",
+            "date": "2028-08-05",
+            "interest": "294972",
+            "opening": "36558522",
+            "prepay": "0",
+            "principal": "965140"
+          },
+          {
+            "closing": "34620455",
+            "date": "2028-09-05",
+            "interest": "287185",
+            "opening": "35593382",
+            "prepay": "0",
+            "principal": "972927"
+          },
+          {
+            "closing": "33630667",
+            "date": "2028-10-05",
+            "interest": "270324",
+            "opening": "34620455",
+            "prepay": "0",
+            "principal": "989788"
+          },
+          {
+            "closing": "32641904",
+            "date": "2028-11-05",
+            "interest": "271349",
+            "opening": "33630667",
+            "prepay": "0",
+            "principal": "988763"
+          },
+          {
+            "closing": "31636667",
+            "date": "2028-12-05",
+            "interest": "254875",
+            "opening": "32641904",
+            "prepay": "0",
+            "principal": "1005237"
+          },
+          {
+            "closing": "30631815",
+            "date": "2029-01-05",
+            "interest": "255260",
+            "opening": "31636667",
+            "prepay": "0",
+            "principal": "1004852"
+          },
+          {
+            "closing": "29618856",
+            "date": "2029-02-05",
+            "interest": "247153",
+            "opening": "30631815",
+            "prepay": "0",
+            "principal": "1012959"
+          },
+          {
+            "closing": "28574596",
+            "date": "2029-03-05",
+            "interest": "215852",
+            "opening": "29618856",
+            "prepay": "0",
+            "principal": "1044260"
+          },
+          {
+            "closing": "27545038",
+            "date": "2029-04-05",
+            "interest": "230554",
+            "opening": "28574596",
+            "prepay": "0",
+            "principal": "1029558"
+          },
+          {
+            "closing": "26500004",
+            "date": "2029-05-05",
+            "interest": "215078",
+            "opening": "27545038",
+            "prepay": "0",
+            "principal": "1045034"
+          },
+          {
+            "closing": "25453707",
+            "date": "2029-06-05",
+            "interest": "213815",
+            "opening": "26500004",
+            "prepay": "0",
+            "principal": "1046297"
+          },
+          {
+            "closing": "24392343",
+            "date": "2029-07-05",
+            "interest": "198748",
+            "opening": "25453707",
+            "prepay": "0",
+            "principal": "1061364"
+          },
+          {
+            "closing": "23329040",
+            "date": "2029-08-05",
+            "interest": "196809",
+            "opening": "24392343",
+            "prepay": "0",
+            "principal": "1063303"
+          },
+          {
+            "closing": "22257158",
+            "date": "2029-09-05",
+            "interest": "188230",
+            "opening": "23329040",
+            "prepay": "0",
+            "principal": "1071882"
+          },
+          {
+            "closing": "21170835",
+            "date": "2029-10-05",
+            "interest": "173789",
+            "opening": "22257158",
+            "prepay": "0",
+            "principal": "1086323"
+          },
+          {
+            "closing": "20081540",
+            "date": "2029-11-05",
+            "interest": "170817",
+            "opening": "21170835",
+            "prepay": "0",
+            "principal": "1089295"
+          },
+          {
+            "closing": "18978229",
+            "date": "2029-12-05",
+            "interest": "156801",
+            "opening": "20081540",
+            "prepay": "0",
+            "principal": "1103311"
+          },
+          {
+            "closing": "17871243",
+            "date": "2030-01-05",
+            "interest": "153126",
+            "opening": "18978229",
+            "prepay": "0",
+            "principal": "1106986"
+          },
+          {
+            "closing": "16755325",
+            "date": "2030-02-05",
+            "interest": "144194",
+            "opening": "17871243",
+            "prepay": "0",
+            "principal": "1115918"
+          },
+          {
+            "closing": "15617320",
+            "date": "2030-03-05",
+            "interest": "122107",
+            "opening": "16755325",
+            "prepay": "0",
+            "principal": "1138005"
+          },
+          {
+            "closing": "14483216",
+            "date": "2030-04-05",
+            "interest": "126008",
+            "opening": "15617320",
+            "prepay": "0",
+            "principal": "1134104"
+          },
+          {
+            "closing": "13336192",
+            "date": "2030-05-05",
+            "interest": "113088",
+            "opening": "14483216",
+            "prepay": "0",
+            "principal": "1147024"
+          },
+          {
+            "closing": "12183683",
+            "date": "2030-06-05",
+            "interest": "107603",
+            "opening": "13336192",
+            "prepay": "0",
+            "principal": "1152509"
+          },
+          {
+            "closing": "11018704",
+            "date": "2030-07-05",
+            "interest": "95133",
+            "opening": "12183683",
+            "prepay": "0",
+            "principal": "1164979"
+          },
+          {
+            "closing": "9847496",
+            "date": "2030-08-05",
+            "interest": "88904",
+            "opening": "11018704",
+            "prepay": "0",
+            "principal": "1171208"
+          },
+          {
+            "closing": "8666838",
+            "date": "2030-09-05",
+            "interest": "79454",
+            "opening": "9847496",
+            "prepay": "0",
+            "principal": "1180658"
+          },
+          {
+            "closing": "7474399",
+            "date": "2030-10-05",
+            "interest": "67673",
+            "opening": "8666838",
+            "prepay": "0",
+            "principal": "1192439"
+          },
+          {
+            "closing": "6274594",
+            "date": "2030-11-05",
+            "interest": "60307",
+            "opening": "7474399",
+            "prepay": "0",
+            "principal": "1199805"
+          },
+          {
+            "closing": "5063475",
+            "date": "2030-12-05",
+            "interest": "48993",
+            "opening": "6274594",
+            "prepay": "0",
+            "principal": "1211119"
+          },
+          {
+            "closing": "3844218",
+            "date": "2031-01-05",
+            "interest": "40855",
+            "opening": "5063475",
+            "prepay": "0",
+            "principal": "1219257"
+          },
+          {
+            "closing": "2615123",
+            "date": "2031-02-05",
+            "interest": "31017",
+            "opening": "3844218",
+            "prepay": "0",
+            "principal": "1229095"
+          },
+          {
+            "closing": "1374069",
+            "date": "2031-03-05",
+            "interest": "19058",
+            "opening": "2615123",
+            "prepay": "0",
+            "principal": "1241054"
+          },
+          {
+            "closing": "0",
+            "date": "2031-04-05",
+            "interest": "11087",
+            "opening": "1374069",
+            "prepay": "0",
+            "principal": "1374069"
+          }
+        ],
+        "totalInterest": "15731764"
+      },
+      "unverifiedRules": []
+    },
+    "schedule.HOME": {
+      "auditSha256": "e64b9d304c82cebe98d5aaa40cc7f5245c2adbc39368c6b584d49a88c940ca27",
+      "auditStepCount": "722",
+      "result": {
+        "payoffDate": "2046-04-05",
+        "rows": [
+          {
+            "closing": "399707733",
+            "date": "2026-05-05",
+            "interest": "3204384",
+            "opening": "400000000",
+            "prepay": "0",
+            "principal": "292267"
+          },
+          {
+            "closing": "399130591",
+            "date": "2026-06-05",
+            "interest": "2919509",
+            "opening": "399707733",
+            "prepay": "0",
+            "principal": "577142"
+          },
+          {
+            "closing": "398455192",
+            "date": "2026-07-05",
+            "interest": "2821252",
+            "opening": "399130591",
+            "prepay": "0",
+            "principal": "675399"
+          },
+          {
+            "closing": "397868901",
+            "date": "2026-08-05",
+            "interest": "2910360",
+            "opening": "398455192",
+            "prepay": "0",
+            "principal": "586291"
+          },
+          {
+            "closing": "397278328",
+            "date": "2026-09-05",
+            "interest": "2906078",
+            "opening": "397868901",
+            "prepay": "0",
+            "principal": "590573"
+          },
+          {
+            "closing": "396589836",
+            "date": "2026-10-05",
+            "interest": "2808159",
+            "opening": "397278328",
+            "prepay": "0",
+            "principal": "688492"
+          },
+          {
+            "closing": "395989921",
+            "date": "2026-11-05",
+            "interest": "2896736",
+            "opening": "396589836",
+            "prepay": "0",
+            "principal": "599915"
+          },
+          {
+            "closing": "395292322",
+            "date": "2026-12-05",
+            "interest": "2799052",
+            "opening": "395989921",
+            "prepay": "0",
+            "principal": "697599"
+          },
+          {
+            "closing": "394682929",
+            "date": "2027-01-05",
+            "interest": "2887258",
+            "opening": "395292322",
+            "prepay": "0",
+            "principal": "609393"
+          },
+          {
+            "closing": "394069085",
+            "date": "2027-02-05",
+            "interest": "2882807",
+            "opening": "394682929",
+            "prepay": "0",
+            "principal": "613844"
+          },
+          {
+            "closing": "393172210",
+            "date": "2027-03-05",
+            "interest": "2599776",
+            "opening": "394069085",
+            "prepay": "0",
+            "principal": "896875"
+          },
+          {
+            "closing": "392547332",
+            "date": "2027-04-05",
+            "interest": "2871773",
+            "opening": "393172210",
+            "prepay": "0",
+            "principal": "624878"
+          },
+          {
+            "closing": "391825399",
+            "date": "2027-05-05",
+            "interest": "2774718",
+            "opening": "392547332",
+            "prepay": "0",
+            "principal": "721933"
+          },
+          {
+            "closing": "391190684",
+            "date": "2027-06-05",
+            "interest": "2861936",
+            "opening": "391825399",
+            "prepay": "0",
+            "principal": "634715"
+          },
+          {
+            "closing": "390459162",
+            "date": "2027-07-05",
+            "interest": "2765129",
+            "opening": "391190684",
+            "prepay": "0",
+            "principal": "731522"
+          },
+          {
+            "closing": "389814468",
+            "date": "2027-08-05",
+            "interest": "2851957",
+            "opening": "390459162",
+            "prepay": "0",
+            "principal": "644694"
+          },
+          {
+            "closing": "389165065",
+            "date": "2027-09-05",
+            "interest": "2847248",
+            "opening": "389814468",
+            "prepay": "0",
+            "principal": "649403"
+          },
+          {
+            "closing": "388419225",
+            "date": "2027-10-05",
+            "interest": "2750811",
+            "opening": "389165065",
+            "prepay": "0",
+            "principal": "745840"
+          },
+          {
+            "closing": "387759631",
+            "date": "2027-11-05",
+            "interest": "2837057",
+            "opening": "388419225",
+            "prepay": "0",
+            "principal": "659594"
+          },
+          {
+            "closing": "387003856",
+            "date": "2027-12-05",
+            "interest": "2740876",
+            "opening": "387759631",
+            "prepay": "0",
+            "principal": "755775"
+          },
+          {
+            "closing": "386333924",
+            "date": "2028-01-05",
+            "interest": "2826719",
+            "opening": "387003856",
+            "prepay": "0",
+            "principal": "669932"
+          },
+          {
+            "closing": "385659098",
+            "date": "2028-02-05",
+            "interest": "2821825",
+            "opening": "386333924",
+            "prepay": "0",
+            "principal": "674826"
+          },
+          {
+            "closing": "384797608",
+            "date": "2028-03-05",
+            "interest": "2635161",
+            "opening": "385659098",
+            "prepay": "0",
+            "principal": "861490"
+          },
+          {
+            "closing": "384111561",
+            "date": "2028-04-05",
+            "interest": "2810604",
+            "opening": "384797608",
+            "prepay": "0",
+            "principal": "686047"
+          },
+          {
+            "closing": "383330000",
+            "date": "2028-05-05",
+            "interest": "2715090",
+            "opening": "384111561",
+            "prepay": "0",
+            "principal": "781561"
+          },
+          {
+            "closing": "382633233",
+            "date": "2028-06-05",
+            "interest": "2799884",
+            "opening": "383330000",
+            "prepay": "0",
+            "principal": "696767"
+          },
+          {
+            "closing": "381841222",
+            "date": "2028-07-05",
+            "interest": "2704640",
+            "opening": "382633233",
+            "prepay": "0",
+            "principal": "792011"
+          },
+          {
+            "closing": "381133581",
+            "date": "2028-08-05",
+            "interest": "2789010",
+            "opening": "381841222",
+            "prepay": "0",
+            "principal": "707641"
+          },
+          {
+            "closing": "380420771",
+            "date": "2028-09-05",
+            "interest": "2783841",
+            "opening": "381133581",
+            "prepay": "0",
+            "principal": "712810"
+          },
+          {
+            "closing": "379613122",
+            "date": "2028-10-05",
+            "interest": "2689002",
+            "opening": "380420771",
+            "prepay": "0",
+            "principal": "807649"
+          },
+          {
+            "closing": "378889207",
+            "date": "2028-11-05",
+            "interest": "2772736",
+            "opening": "379613122",
+            "prepay": "0",
+            "principal": "723915"
+          },
+          {
+            "closing": "378070732",
+            "date": "2028-12-05",
+            "interest": "2678176",
+            "opening": "378889207",
+            "prepay": "0",
+            "principal": "818475"
+          },
+          {
+            "closing": "377335551",
+            "date": "2029-01-05",
+            "interest": "2761470",
+            "opening": "378070732",
+            "prepay": "0",
+            "principal": "735181"
+          },
+          {
+            "closing": "376595000",
+            "date": "2029-02-05",
+            "interest": "2756100",
+            "opening": "377335551",
+            "prepay": "0",
+            "principal": "740551"
+          },
+          {
+            "closing": "375582844",
+            "date": "2029-03-05",
+            "interest": "2484495",
+            "opening": "376595000",
+            "prepay": "0",
+            "principal": "1012156"
+          },
+          {
+            "closing": "374829491",
+            "date": "2029-04-05",
+            "interest": "2743298",
+            "opening": "375582844",
+            "prepay": "0",
+            "principal": "753353"
+          },
+          {
+            "closing": "373982320",
+            "date": "2029-05-05",
+            "interest": "2649480",
+            "opening": "374829491",
+            "prepay": "0",
+            "principal": "847171"
+          },
+          {
+            "closing": "373217277",
+            "date": "2029-06-05",
+            "interest": "2731608",
+            "opening": "373982320",
+            "prepay": "0",
+            "principal": "765043"
+          },
+          {
+            "closing": "372358710",
+            "date": "2029-07-05",
+            "interest": "2638084",
+            "opening": "373217277",
+            "prepay": "0",
+            "principal": "858567"
+          },
+          {
+            "closing": "371581808",
+            "date": "2029-08-05",
+            "interest": "2719749",
+            "opening": "372358710",
+            "prepay": "0",
+            "principal": "776902"
+          },
+          {
+            "closing": "370799231",
+            "date": "2029-09-05",
+            "interest": "2714074",
+            "opening": "371581808",
+            "prepay": "0",
+            "principal": "782577"
+          },
+          {
+            "closing": "369923572",
+            "date": "2029-10-05",
+            "interest": "2620992",
+            "opening": "370799231",
+            "prepay": "0",
+            "principal": "875659"
+          },
+          {
+            "closing": "369128883",
+            "date": "2029-11-05",
+            "interest": "2701962",
+            "opening": "369923572",
+            "prepay": "0",
+            "principal": "794689"
+          },
+          {
+            "closing": "368241417",
+            "date": "2029-12-05",
+            "interest": "2609185",
+            "opening": "369128883",
+            "prepay": "0",
+            "principal": "887466"
+          },
+          {
+            "closing": "367434442",
+            "date": "2030-01-05",
+            "interest": "2689676",
+            "opening": "368241417",
+            "prepay": "0",
+            "principal": "806975"
+          },
+          {
+            "closing": "366621572",
+            "date": "2030-02-05",
+            "interest": "2683781",
+            "opening": "367434442",
+            "prepay": "0",
+            "principal": "812870"
+          },
+          {
+            "closing": "365543619",
+            "date": "2030-03-05",
+            "interest": "2418698",
+            "opening": "366621572",
+            "prepay": "0",
+            "principal": "1077953"
+          },
+          {
+            "closing": "364716939",
+            "date": "2030-04-05",
+            "interest": "2669971",
+            "opening": "365543619",
+            "prepay": "0",
+            "principal": "826680"
+          },
+          {
+            "closing": "363798287",
+            "date": "2030-05-05",
+            "interest": "2577999",
+            "opening": "364716939",
+            "prepay": "0",
+            "principal": "918652"
+          },
+          {
+            "closing": "362958859",
+            "date": "2030-06-05",
+            "interest": "2657223",
+            "opening": "363798287",
+            "prepay": "0",
+            "principal": "839428"
+          },
+          {
+            "closing": "362027780",
+            "date": "2030-07-05",
+            "interest": "2565572",
+            "opening": "362958859",
+            "prepay": "0",
+            "principal": "931079"
+          },
+          {
+            "closing": "361175420",
+            "date": "2030-08-05",
+            "interest": "2644291",
+            "opening": "362027780",
+            "prepay": "0",
+            "principal": "852360"
+          },
+          {
+            "closing": "360316834",
+            "date": "2030-09-05",
+            "interest": "2638065",
+            "opening": "361175420",
+            "prepay": "0",
+            "principal": "858586"
+          },
+          {
+            "closing": "359367080",
+            "date": "2030-10-05",
+            "interest": "2546897",
+            "opening": "360316834",
+            "prepay": "0",
+            "principal": "949754"
+          },
+          {
+            "closing": "358495286",
+            "date": "2030-11-05",
+            "interest": "2624857",
+            "opening": "359367080",
+            "prepay": "0",
+            "principal": "871794"
+          },
+          {
+            "closing": "357532656",
+            "date": "2030-12-05",
+            "interest": "2534021",
+            "opening": "358495286",
+            "prepay": "0",
+            "principal": "962630"
+          },
+          {
+            "closing": "356647463",
+            "date": "2031-01-05",
+            "interest": "2611458",
+            "opening": "357532656",
+            "prepay": "0",
+            "principal": "885193"
+          },
+          {
+            "closing": "355755804",
+            "date": "2031-02-05",
+            "interest": "2604992",
+            "opening": "356647463",
+            "prepay": "0",
+            "principal": "891659"
+          },
+          {
+            "closing": "354606167",
+            "date": "2031-03-05",
+            "interest": "2347014",
+            "opening": "355755804",
+            "prepay": "0",
+            "principal": "1149637"
+          },
+          {
+            "closing": "353699598",
+            "date": "2031-04-05",
+            "interest": "2590082",
+            "opening": "354606167",
+            "prepay": "0",
+            "principal": "906569"
+          },
+          {
+            "closing": "352703070",
+            "date": "2031-05-05",
+            "interest": "2500123",
+            "opening": "353699598",
+            "prepay": "0",
+            "principal": "996528"
+          },
+          {
+            "closing": "351782601",
+            "date": "2031-06-05",
+            "interest": "2576182",
+            "opening": "352703070",
+            "prepay": "0",
+            "principal": "920469"
+          },
+          {
+            "closing": "350772523",
+            "date": "2031-07-05",
+            "interest": "2486573",
+            "opening": "351782601",
+            "prepay": "0",
+            "principal": "1010078"
+          },
+          {
+            "closing": "349837953",
+            "date": "2031-08-05",
+            "interest": "2562081",
+            "opening": "350772523",
+            "prepay": "0",
+            "principal": "934570"
+          },
+          {
+            "closing": "348896557",
+            "date": "2031-09-05",
+            "interest": "2555255",
+            "opening": "349837953",
+            "prepay": "0",
+            "principal": "941396"
+          },
+          {
+            "closing": "347866079",
+            "date": "2031-10-05",
+            "interest": "2466173",
+            "opening": "348896557",
+            "prepay": "0",
+            "principal": "1030478"
+          },
+          {
+            "closing": "346910280",
+            "date": "2031-11-05",
+            "interest": "2540852",
+            "opening": "347866079",
+            "prepay": "0",
+            "principal": "955799"
+          },
+          {
+            "closing": "345865762",
+            "date": "2031-12-05",
+            "interest": "2452133",
+            "opening": "346910280",
+            "prepay": "0",
+            "principal": "1044518"
+          },
+          {
+            "closing": "344895352",
+            "date": "2032-01-05",
+            "interest": "2526241",
+            "opening": "345865762",
+            "prepay": "0",
+            "principal": "970410"
+          },
+          {
+            "closing": "343917854",
+            "date": "2032-02-05",
+            "interest": "2519153",
+            "opening": "344895352",
+            "prepay": "0",
+            "principal": "977498"
+          },
+          {
+            "closing": "342771151",
+            "date": "2032-03-05",
+            "interest": "2349948",
+            "opening": "343917854",
+            "prepay": "0",
+            "principal": "1146703"
+          },
+          {
+            "closing": "341778138",
+            "date": "2032-04-05",
+            "interest": "2503638",
+            "opening": "342771151",
+            "prepay": "0",
+            "principal": "993013"
+          },
+          {
+            "closing": "340697343",
+            "date": "2032-05-05",
+            "interest": "2415856",
+            "opening": "341778138",
+            "prepay": "0",
+            "principal": "1080795"
+          },
+          {
+            "closing": "339689183",
+            "date": "2032-06-05",
+            "interest": "2488491",
+            "opening": "340697343",
+            "prepay": "0",
+            "principal": "1008160"
+          },
+          {
+            "closing": "338593623",
+            "date": "2032-07-05",
+            "interest": "2401091",
+            "opening": "339689183",
+            "prepay": "0",
+            "principal": "1095560"
+          },
+          {
+            "closing": "337570097",
+            "date": "2032-08-05",
+            "interest": "2473125",
+            "opening": "338593623",
+            "prepay": "0",
+            "principal": "1023526"
+          },
+          {
+            "closing": "336539095",
+            "date": "2032-09-05",
+            "interest": "2465649",
+            "opening": "337570097",
+            "prepay": "0",
+            "principal": "1031002"
+          },
+          {
+            "closing": "335421268",
+            "date": "2032-10-05",
+            "interest": "2378824",
+            "opening": "336539095",
+            "prepay": "0",
+            "principal": "1117827"
+          },
+          {
+            "closing": "334374571",
+            "date": "2032-11-05",
+            "interest": "2449954",
+            "opening": "335421268",
+            "prepay": "0",
+            "principal": "1046697"
+          },
+          {
+            "closing": "333241444",
+            "date": "2032-12-05",
+            "interest": "2363524",
+            "opening": "334374571",
+            "prepay": "0",
+            "principal": "1133127"
+          },
+          {
+            "closing": "332178825",
+            "date": "2033-01-05",
+            "interest": "2434032",
+            "opening": "333241444",
+            "prepay": "0",
+            "principal": "1062619"
+          },
+          {
+            "closing": "331108445",
+            "date": "2033-02-05",
+            "interest": "2426271",
+            "opening": "332178825",
+            "prepay": "0",
+            "principal": "1070380"
+          },
+          {
+            "closing": "329796203",
+            "date": "2033-03-05",
+            "interest": "2184409",
+            "opening": "331108445",
+            "prepay": "0",
+            "principal": "1312242"
+          },
+          {
+            "closing": "328708420",
+            "date": "2033-04-05",
+            "interest": "2408868",
+            "opening": "329796203",
+            "prepay": "0",
+            "principal": "1087783"
+          },
+          {
+            "closing": "327535242",
+            "date": "2033-05-05",
+            "interest": "2323473",
+            "opening": "328708420",
+            "prepay": "0",
+            "principal": "1173178"
+          },
+          {
+            "closing": "326430944",
+            "date": "2033-06-05",
+            "interest": "2392353",
+            "opening": "327535242",
+            "prepay": "0",
+            "principal": "1104298"
+          },
+          {
+            "closing": "325241668",
+            "date": "2033-07-05",
+            "interest": "2307375",
+            "opening": "326430944",
+            "prepay": "0",
+            "principal": "1189276"
+          },
+          {
+            "closing": "324120618",
+            "date": "2033-08-05",
+            "interest": "2375601",
+            "opening": "325241668",
+            "prepay": "0",
+            "principal": "1121050"
+          },
+          {
+            "closing": "322991380",
+            "date": "2033-09-05",
+            "interest": "2367413",
+            "opening": "324120618",
+            "prepay": "0",
+            "principal": "1129238"
+          },
+          {
+            "closing": "321777791",
+            "date": "2033-10-05",
+            "interest": "2283062",
+            "opening": "322991380",
+            "prepay": "0",
+            "principal": "1213589"
+          },
+          {
+            "closing": "320631440",
+            "date": "2033-11-05",
+            "interest": "2350300",
+            "opening": "321777791",
+            "prepay": "0",
+            "principal": "1146351"
+          },
+          {
+            "closing": "319401170",
+            "date": "2033-12-05",
+            "interest": "2266381",
+            "opening": "320631440",
+            "prepay": "0",
+            "principal": "1230270"
+          },
+          {
+            "closing": "318237460",
+            "date": "2034-01-05",
+            "interest": "2332941",
+            "opening": "319401170",
+            "prepay": "0",
+            "principal": "1163710"
+          },
+          {
+            "closing": "317065250",
+            "date": "2034-02-05",
+            "interest": "2324441",
+            "opening": "318237460",
+            "prepay": "0",
+            "principal": "1172210"
+          },
+          {
+            "closing": "315660361",
+            "date": "2034-03-05",
+            "interest": "2091762",
+            "opening": "317065250",
+            "prepay": "0",
+            "principal": "1404889"
+          },
+          {
+            "closing": "314469328",
+            "date": "2034-04-05",
+            "interest": "2305618",
+            "opening": "315660361",
+            "prepay": "0",
+            "principal": "1191033"
+          },
+          {
+            "closing": "313195501",
+            "date": "2034-05-05",
+            "interest": "2222824",
+            "opening": "314469328",
+            "prepay": "0",
+            "principal": "1273827"
+          },
+          {
+            "closing": "311986464",
+            "date": "2034-06-05",
+            "interest": "2287614",
+            "opening": "313195501",
+            "prepay": "0",
+            "principal": "1209037"
+          },
+          {
+            "closing": "310695087",
+            "date": "2034-07-05",
+            "interest": "2205274",
+            "opening": "311986464",
+            "prepay": "0",
+            "principal": "1291377"
+          },
+          {
+            "closing": "309467787",
+            "date": "2034-08-05",
+            "interest": "2269351",
+            "opening": "310695087",
+            "prepay": "0",
+            "principal": "1227300"
+          },
+          {
+            "closing": "308231523",
+            "date": "2034-09-05",
+            "interest": "2260387",
+            "opening": "309467787",
+            "prepay": "0",
+            "principal": "1236264"
+          },
+          {
+            "closing": "306913604",
+            "date": "2034-10-05",
+            "interest": "2178732",
+            "opening": "308231523",
+            "prepay": "0",
+            "principal": "1317919"
+          },
+          {
+            "closing": "305658684",
+            "date": "2034-11-05",
+            "interest": "2241731",
+            "opening": "306913604",
+            "prepay": "0",
+            "principal": "1254920"
+          },
+          {
+            "closing": "304322579",
+            "date": "2034-12-05",
+            "interest": "2160546",
+            "opening": "305658684",
+            "prepay": "0",
+            "principal": "1336105"
+          },
+          {
+            "closing": "303048733",
+            "date": "2035-01-05",
+            "interest": "2222805",
+            "opening": "304322579",
+            "prepay": "0",
+            "principal": "1273846"
+          },
+          {
+            "closing": "301765583",
+            "date": "2035-02-05",
+            "interest": "2213501",
+            "opening": "303048733",
+            "prepay": "0",
+            "principal": "1283150"
+          },
+          {
+            "closing": "300259758",
+            "date": "2035-03-05",
+            "interest": "1990826",
+            "opening": "301765583",
+            "prepay": "0",
+            "principal": "1505825"
+          },
+          {
+            "closing": "298956237",
+            "date": "2035-04-05",
+            "interest": "2193130",
+            "opening": "300259758",
+            "prepay": "0",
+            "principal": "1303521"
+          },
+          {
+            "closing": "297572756",
+            "date": "2035-05-05",
+            "interest": "2113170",
+            "opening": "298956237",
+            "prepay": "0",
+            "principal": "1383481"
+          },
+          {
+            "closing": "296249609",
+            "date": "2035-06-05",
+            "interest": "2173504",
+            "opening": "297572756",
+            "prepay": "0",
+            "principal": "1323147"
+          },
+          {
+            "closing": "294846996",
+            "date": "2035-07-05",
+            "interest": "2094038",
+            "opening": "296249609",
+            "prepay": "0",
+            "principal": "1402613"
+          },
+          {
+            "closing": "293503940",
+            "date": "2035-08-05",
+            "interest": "2153595",
+            "opening": "294846996",
+            "prepay": "0",
+            "principal": "1343056"
+          },
+          {
+            "closing": "292151074",
+            "date": "2035-09-05",
+            "interest": "2143785",
+            "opening": "293503940",
+            "prepay": "0",
+            "principal": "1352866"
+          },
+          {
+            "closing": "290719491",
+            "date": "2035-10-05",
+            "interest": "2065068",
+            "opening": "292151074",
+            "prepay": "0",
+            "principal": "1431583"
+          },
+          {
+            "closing": "289346287",
+            "date": "2035-11-05",
+            "interest": "2123447",
+            "opening": "290719491",
+            "prepay": "0",
+            "principal": "1373204"
+          },
+          {
+            "closing": "287894878",
+            "date": "2035-12-05",
+            "interest": "2045242",
+            "opening": "289346287",
+            "prepay": "0",
+            "principal": "1451409"
+          },
+          {
+            "closing": "286501043",
+            "date": "2036-01-05",
+            "interest": "2102816",
+            "opening": "287894878",
+            "prepay": "0",
+            "principal": "1393835"
+          },
+          {
+            "closing": "285097027",
+            "date": "2036-02-05",
+            "interest": "2092635",
+            "opening": "286501043",
+            "prepay": "0",
+            "principal": "1404016"
+          },
+          {
+            "closing": "283548409",
+            "date": "2036-03-05",
+            "interest": "1948033",
+            "opening": "285097027",
+            "prepay": "0",
+            "principal": "1548618"
+          },
+          {
+            "closing": "282122827",
+            "date": "2036-04-05",
+            "interest": "2071069",
+            "opening": "283548409",
+            "prepay": "0",
+            "principal": "1425582"
+          },
+          {
+            "closing": "280620359",
+            "date": "2036-05-05",
+            "interest": "1994183",
+            "opening": "282122827",
+            "prepay": "0",
+            "principal": "1502468"
+          },
+          {
+            "closing": "279173390",
+            "date": "2036-06-05",
+            "interest": "2049682",
+            "opening": "280620359",
+            "prepay": "0",
+            "principal": "1446969"
+          },
+          {
+            "closing": "277650074",
+            "date": "2036-07-05",
+            "interest": "1973335",
+            "opening": "279173390",
+            "prepay": "0",
+            "principal": "1523316"
+          },
+          {
+            "closing": "276181410",
+            "date": "2036-08-05",
+            "interest": "2027987",
+            "opening": "277650074",
+            "prepay": "0",
+            "principal": "1468664"
+          },
+          {
+            "closing": "274702018",
+            "date": "2036-09-05",
+            "interest": "2017259",
+            "opening": "276181410",
+            "prepay": "0",
+            "principal": "1479392"
+          },
+          {
+            "closing": "273147096",
+            "date": "2036-10-05",
+            "interest": "1941729",
+            "opening": "274702018",
+            "prepay": "0",
+            "principal": "1554922"
+          },
+          {
+            "closing": "271645541",
+            "date": "2036-11-05",
+            "interest": "1995096",
+            "opening": "273147096",
+            "prepay": "0",
+            "principal": "1501555"
+          },
+          {
+            "closing": "270069015",
+            "date": "2036-12-05",
+            "interest": "1920125",
+            "opening": "271645541",
+            "prepay": "0",
+            "principal": "1576526"
+          },
+          {
+            "closing": "268544978",
+            "date": "2037-01-05",
+            "interest": "1972614",
+            "opening": "270069015",
+            "prepay": "0",
+            "principal": "1524037"
+          },
+          {
+            "closing": "267009809",
+            "date": "2037-02-05",
+            "interest": "1961482",
+            "opening": "268544978",
+            "prepay": "0",
+            "principal": "1535169"
+          },
+          {
+            "closing": "265274691",
+            "date": "2037-03-05",
+            "interest": "1761533",
+            "opening": "267009809",
+            "prepay": "0",
+            "principal": "1735118"
+          },
+          {
+            "closing": "263715635",
+            "date": "2037-04-05",
+            "interest": "1937595",
+            "opening": "265274691",
+            "prepay": "0",
+            "principal": "1559056"
+          },
+          {
+            "closing": "262083056",
+            "date": "2037-05-05",
+            "interest": "1864072",
+            "opening": "263715635",
+            "prepay": "0",
+            "principal": "1632579"
+          },
+          {
+            "closing": "260500688",
+            "date": "2037-06-05",
+            "interest": "1914283",
+            "opening": "262083056",
+            "prepay": "0",
+            "principal": "1582368"
+          },
+          {
+            "closing": "258845384",
+            "date": "2037-07-05",
+            "interest": "1841347",
+            "opening": "260500688",
+            "prepay": "0",
+            "principal": "1655304"
+          },
+          {
+            "closing": "257239368",
+            "date": "2037-08-05",
+            "interest": "1890635",
+            "opening": "258845384",
+            "prepay": "0",
+            "principal": "1606016"
+          },
+          {
+            "closing": "255621622",
+            "date": "2037-09-05",
+            "interest": "1878905",
+            "opening": "257239368",
+            "prepay": "0",
+            "principal": "1617746"
+          },
+          {
+            "closing": "253931831",
+            "date": "2037-10-05",
+            "interest": "1806860",
+            "opening": "255621622",
+            "prepay": "0",
+            "principal": "1689791"
+          },
+          {
+            "closing": "252289926",
+            "date": "2037-11-05",
+            "interest": "1854746",
+            "opening": "253931831",
+            "prepay": "0",
+            "principal": "1641905"
+          },
+          {
+            "closing": "250576585",
+            "date": "2037-12-05",
+            "interest": "1783310",
+            "opening": "252289926",
+            "prepay": "0",
+            "principal": "1713341"
+          },
+          {
+            "closing": "248910173",
+            "date": "2038-01-05",
+            "interest": "1830239",
+            "opening": "250576585",
+            "prepay": "0",
+            "principal": "1666412"
+          },
+          {
+            "closing": "247231589",
+            "date": "2038-02-05",
+            "interest": "1818067",
+            "opening": "248910173",
+            "prepay": "0",
+            "principal": "1678584"
+          },
+          {
+            "closing": "245365989",
+            "date": "2038-03-05",
+            "interest": "1631051",
+            "opening": "247231589",
+            "prepay": "0",
+            "principal": "1865600"
+          },
+          {
+            "closing": "243661518",
+            "date": "2038-04-05",
+            "interest": "1792180",
+            "opening": "245365989",
+            "prepay": "0",
+            "principal": "1704471"
+          },
+          {
+            "closing": "241887187",
+            "date": "2038-05-05",
+            "interest": "1722320",
+            "opening": "243661518",
+            "prepay": "0",
+            "principal": "1774331"
+          },
+          {
+            "closing": "240157307",
+            "date": "2038-06-05",
+            "interest": "1766771",
+            "opening": "241887187",
+            "prepay": "0",
+            "principal": "1729880"
+          },
+          {
+            "closing": "238358206",
+            "date": "2038-07-05",
+            "interest": "1697550",
+            "opening": "240157307",
+            "prepay": "0",
+            "principal": "1799101"
+          },
+          {
+            "closing": "236602549",
+            "date": "2038-08-05",
+            "interest": "1740994",
+            "opening": "238358206",
+            "prepay": "0",
+            "principal": "1755657"
+          },
+          {
+            "closing": "234834069",
+            "date": "2038-09-05",
+            "interest": "1728171",
+            "opening": "236602549",
+            "prepay": "0",
+            "principal": "1768480"
+          },
+          {
+            "closing": "232997341",
+            "date": "2038-10-05",
+            "interest": "1659923",
+            "opening": "234834069",
+            "prepay": "0",
+            "principal": "1836728"
+          },
+          {
+            "closing": "231202528",
+            "date": "2038-11-05",
+            "interest": "1701838",
+            "opening": "232997341",
+            "prepay": "0",
+            "principal": "1794813"
+          },
+          {
+            "closing": "229340130",
+            "date": "2038-12-05",
+            "interest": "1634253",
+            "opening": "231202528",
+            "prepay": "0",
+            "principal": "1862398"
+          },
+          {
+            "closing": "227518604",
+            "date": "2039-01-05",
+            "interest": "1675125",
+            "opening": "229340130",
+            "prepay": "0",
+            "principal": "1821526"
+          },
+          {
+            "closing": "225683774",
+            "date": "2039-02-05",
+            "interest": "1661821",
+            "opening": "227518604",
+            "prepay": "0",
+            "principal": "1834830"
+          },
+          {
+            "closing": "223676018",
+            "date": "2039-03-05",
+            "interest": "1488895",
+            "opening": "225683774",
+            "prepay": "0",
+            "principal": "2007756"
+          },
+          {
+            "closing": "221813121",
+            "date": "2039-04-05",
+            "interest": "1633754",
+            "opening": "223676018",
+            "prepay": "0",
+            "principal": "1862897"
+          },
+          {
+            "closing": "219884355",
+            "date": "2039-05-05",
+            "interest": "1567885",
+            "opening": "221813121",
+            "prepay": "0",
+            "principal": "1928766"
+          },
+          {
+            "closing": "217993763",
+            "date": "2039-06-05",
+            "interest": "1606059",
+            "opening": "219884355",
+            "prepay": "0",
+            "principal": "1890592"
+          },
+          {
+            "closing": "216037999",
+            "date": "2039-07-05",
+            "interest": "1540887",
+            "opening": "217993763",
+            "prepay": "0",
+            "principal": "1955764"
+          },
+          {
+            "closing": "214119313",
+            "date": "2039-08-05",
+            "interest": "1577965",
+            "opening": "216037999",
+            "prepay": "0",
+            "principal": "1918686"
+          },
+          {
+            "closing": "212186613",
+            "date": "2039-09-05",
+            "interest": "1563951",
+            "opening": "214119313",
+            "prepay": "0",
+            "principal": "1932700"
+          },
+          {
+            "closing": "210189802",
+            "date": "2039-10-05",
+            "interest": "1499840",
+            "opening": "212186613",
+            "prepay": "0",
+            "principal": "1996811"
+          },
+          {
+            "closing": "208228400",
+            "date": "2039-11-05",
+            "interest": "1535249",
+            "opening": "210189802",
+            "prepay": "0",
+            "principal": "1961402"
+          },
+          {
+            "closing": "206203610",
+            "date": "2039-12-05",
+            "interest": "1471861",
+            "opening": "208228400",
+            "prepay": "0",
+            "principal": "2024790"
+          },
+          {
+            "closing": "204213093",
+            "date": "2040-01-05",
+            "interest": "1506134",
+            "opening": "206203610",
+            "prepay": "0",
+            "principal": "1990517"
+          },
+          {
+            "closing": "202208037",
+            "date": "2040-02-05",
+            "interest": "1491595",
+            "opening": "204213093",
+            "prepay": "0",
+            "principal": "2005056"
+          },
+          {
+            "closing": "200093049",
+            "date": "2040-03-05",
+            "interest": "1381663",
+            "opening": "202208037",
+            "prepay": "0",
+            "principal": "2114988"
+          },
+          {
+            "closing": "198057900",
+            "date": "2040-04-05",
+            "interest": "1461502",
+            "opening": "200093049",
+            "prepay": "0",
+            "principal": "2035149"
+          },
+          {
+            "closing": "195961220",
+            "date": "2040-05-05",
+            "interest": "1399971",
+            "opening": "198057900",
+            "prepay": "0",
+            "principal": "2096680"
+          },
+          {
+            "closing": "193895891",
+            "date": "2040-06-05",
+            "interest": "1431322",
+            "opening": "195961220",
+            "prepay": "0",
+            "principal": "2065329"
+          },
+          {
+            "closing": "191769792",
+            "date": "2040-07-05",
+            "interest": "1370552",
+            "opening": "193895891",
+            "prepay": "0",
+            "principal": "2126099"
+          },
+          {
+            "closing": "189673849",
+            "date": "2040-08-05",
+            "interest": "1400708",
+            "opening": "191769792",
+            "prepay": "0",
+            "principal": "2095943"
+          },
+          {
+            "closing": "187562597",
+            "date": "2040-09-05",
+            "interest": "1385399",
+            "opening": "189673849",
+            "prepay": "0",
+            "principal": "2111252"
+          },
+          {
+            "closing": "185391731",
+            "date": "2040-10-05",
+            "interest": "1325785",
+            "opening": "187562597",
+            "prepay": "0",
+            "principal": "2170866"
+          },
+          {
+            "closing": "183249202",
+            "date": "2040-11-05",
+            "interest": "1354122",
+            "opening": "185391731",
+            "prepay": "0",
+            "principal": "2142529"
+          },
+          {
+            "closing": "181047847",
+            "date": "2040-12-05",
+            "interest": "1295296",
+            "opening": "183249202",
+            "prepay": "0",
+            "principal": "2201355"
+          },
+          {
+            "closing": "178873589",
+            "date": "2041-01-05",
+            "interest": "1322393",
+            "opening": "181047847",
+            "prepay": "0",
+            "principal": "2174258"
+          },
+          {
+            "closing": "176683450",
+            "date": "2041-02-05",
+            "interest": "1306512",
+            "opening": "178873589",
+            "prepay": "0",
+            "principal": "2190139"
+          },
+          {
+            "closing": "174352426",
+            "date": "2041-03-05",
+            "interest": "1165627",
+            "opening": "176683450",
+            "prepay": "0",
+            "principal": "2331024"
+          },
+          {
+            "closing": "172129264",
+            "date": "2041-04-05",
+            "interest": "1273489",
+            "opening": "174352426",
+            "prepay": "0",
+            "principal": "2223162"
+          },
+          {
+            "closing": "169849308",
+            "date": "2041-05-05",
+            "interest": "1216695",
+            "opening": "172129264",
+            "prepay": "0",
+            "principal": "2279956"
+          },
+          {
+            "closing": "167593255",
+            "date": "2041-06-05",
+            "interest": "1240598",
+            "opening": "169849308",
+            "prepay": "0",
+            "principal": "2256053"
+          },
+          {
+            "closing": "165281236",
+            "date": "2041-07-05",
+            "interest": "1184632",
+            "opening": "167593255",
+            "prepay": "0",
+            "principal": "2312019"
+          },
+          {
+            "closing": "162991817",
+            "date": "2041-08-05",
+            "interest": "1207232",
+            "opening": "165281236",
+            "prepay": "0",
+            "principal": "2289419"
+          },
+          {
+            "closing": "160685676",
+            "date": "2041-09-05",
+            "interest": "1190510",
+            "opening": "162991817",
+            "prepay": "0",
+            "principal": "2306141"
+          },
+          {
+            "closing": "158324831",
+            "date": "2041-10-05",
+            "interest": "1135806",
+            "opening": "160685676",
+            "prepay": "0",
+            "principal": "2360845"
+          },
+          {
+            "closing": "155984602",
+            "date": "2041-11-05",
+            "interest": "1156422",
+            "opening": "158324831",
+            "prepay": "0",
+            "principal": "2340229"
+          },
+          {
+            "closing": "153590527",
+            "date": "2041-12-05",
+            "interest": "1102576",
+            "opening": "155984602",
+            "prepay": "0",
+            "principal": "2394075"
+          },
+          {
+            "closing": "151215718",
+            "date": "2042-01-05",
+            "interest": "1121842",
+            "opening": "153590527",
+            "prepay": "0",
+            "principal": "2374809"
+          },
+          {
+            "closing": "148823563",
+            "date": "2042-02-05",
+            "interest": "1104496",
+            "opening": "151215718",
+            "prepay": "0",
+            "principal": "2392155"
+          },
+          {
+            "closing": "146308740",
+            "date": "2042-03-05",
+            "interest": "981828",
+            "opening": "148823563",
+            "prepay": "0",
+            "principal": "2514823"
+          },
+          {
+            "closing": "143880744",
+            "date": "2042-04-05",
+            "interest": "1068655",
+            "opening": "146308740",
+            "prepay": "0",
+            "principal": "2427996"
+          },
+          {
+            "closing": "141401113",
+            "date": "2042-05-05",
+            "interest": "1017020",
+            "opening": "143880744",
+            "prepay": "0",
+            "principal": "2479631"
+          },
+          {
+            "closing": "138937271",
+            "date": "2042-06-05",
+            "interest": "1032809",
+            "opening": "141401113",
+            "prepay": "0",
+            "principal": "2463842"
+          },
+          {
+            "closing": "136422697",
+            "date": "2042-07-05",
+            "interest": "982077",
+            "opening": "138937271",
+            "prepay": "0",
+            "principal": "2514574"
+          },
+          {
+            "closing": "133922492",
+            "date": "2042-08-05",
+            "interest": "996446",
+            "opening": "136422697",
+            "prepay": "0",
+            "principal": "2500205"
+          },
+          {
+            "closing": "131404026",
+            "date": "2042-09-05",
+            "interest": "978185",
+            "opening": "133922492",
+            "prepay": "0",
+            "principal": "2518466"
+          },
+          {
+            "closing": "128836203",
+            "date": "2042-10-05",
+            "interest": "928828",
+            "opening": "131404026",
+            "prepay": "0",
+            "principal": "2567823"
+          },
+          {
+            "closing": "126280586",
+            "date": "2042-11-05",
+            "interest": "941034",
+            "opening": "128836203",
+            "prepay": "0",
+            "principal": "2555617"
+          },
+          {
+            "closing": "123676548",
+            "date": "2042-12-05",
+            "interest": "892613",
+            "opening": "126280586",
+            "prepay": "0",
+            "principal": "2604038"
+          },
+          {
+            "closing": "121083244",
+            "date": "2043-01-05",
+            "interest": "903347",
+            "opening": "123676548",
+            "prepay": "0",
+            "principal": "2593304"
+          },
+          {
+            "closing": "118470998",
+            "date": "2043-02-05",
+            "interest": "884405",
+            "opening": "121083244",
+            "prepay": "0",
+            "principal": "2612246"
+          },
+          {
+            "closing": "115755931",
+            "date": "2043-03-05",
+            "interest": "781584",
+            "opening": "118470998",
+            "prepay": "0",
+            "principal": "2715067"
+          },
+          {
+            "closing": "113104774",
+            "date": "2043-04-05",
+            "interest": "845494",
+            "opening": "115755931",
+            "prepay": "0",
+            "principal": "2651157"
+          },
+          {
+            "closing": "110407603",
+            "date": "2043-05-05",
+            "interest": "799480",
+            "opening": "113104774",
+            "prepay": "0",
+            "principal": "2697171"
+          },
+          {
+            "closing": "107717381",
+            "date": "2043-06-05",
+            "interest": "806429",
+            "opening": "110407603",
+            "prepay": "0",
+            "principal": "2690222"
+          },
+          {
+            "closing": "104982130",
+            "date": "2043-07-05",
+            "interest": "761400",
+            "opening": "107717381",
+            "prepay": "0",
+            "principal": "2735251"
+          },
+          {
+            "closing": "102252280",
+            "date": "2043-08-05",
+            "interest": "766801",
+            "opening": "104982130",
+            "prepay": "0",
+            "principal": "2729850"
+          },
+          {
+            "closing": "99502491",
+            "date": "2043-09-05",
+            "interest": "746862",
+            "opening": "102252280",
+            "prepay": "0",
+            "principal": "2749789"
+          },
+          {
+            "closing": "96709173",
+            "date": "2043-10-05",
+            "interest": "703333",
+            "opening": "99502491",
+            "prepay": "0",
+            "principal": "2793318"
+          },
+          {
+            "closing": "93918896",
+            "date": "2043-11-05",
+            "interest": "706374",
+            "opening": "96709173",
+            "prepay": "0",
+            "principal": "2790277"
+          },
+          {
+            "closing": "91086110",
+            "date": "2043-12-05",
+            "interest": "663865",
+            "opening": "93918896",
+            "prepay": "0",
+            "principal": "2832786"
+          },
+          {
+            "closing": "88254762",
+            "date": "2044-01-05",
+            "interest": "665303",
+            "opening": "91086110",
+            "prepay": "0",
+            "principal": "2831348"
+          },
+          {
+            "closing": "85402733",
+            "date": "2044-02-05",
+            "interest": "644622",
+            "opening": "88254762",
+            "prepay": "0",
+            "principal": "2852029"
+          },
+          {
+            "closing": "82489628",
+            "date": "2044-03-05",
+            "interest": "583546",
+            "opening": "85402733",
+            "prepay": "0",
+            "principal": "2913105"
+          },
+          {
+            "closing": "79595490",
+            "date": "2044-04-05",
+            "interest": "602513",
+            "opening": "82489628",
+            "prepay": "0",
+            "principal": "2894138"
+          },
+          {
+            "closing": "76661459",
+            "date": "2044-05-05",
+            "interest": "562620",
+            "opening": "79595490",
+            "prepay": "0",
+            "principal": "2934031"
+          },
+          {
+            "closing": "73724752",
+            "date": "2044-06-05",
+            "interest": "559944",
+            "opening": "76661459",
+            "prepay": "0",
+            "principal": "2936707"
+          },
+          {
+            "closing": "70749224",
+            "date": "2044-07-05",
+            "interest": "521123",
+            "opening": "73724752",
+            "prepay": "0",
+            "principal": "2975528"
+          },
+          {
+            "closing": "67769333",
+            "date": "2044-08-05",
+            "interest": "516760",
+            "opening": "70749224",
+            "prepay": "0",
+            "principal": "2979891"
+          },
+          {
+            "closing": "64767677",
+            "date": "2044-09-05",
+            "interest": "494995",
+            "opening": "67769333",
+            "prepay": "0",
+            "principal": "3001656"
+          },
+          {
+            "closing": "61728836",
+            "date": "2044-10-05",
+            "interest": "457810",
+            "opening": "64767677",
+            "prepay": "0",
+            "principal": "3038841"
+          },
+          {
+            "closing": "58683059",
+            "date": "2044-11-05",
+            "interest": "450874",
+            "opening": "61728836",
+            "prepay": "0",
+            "principal": "3045777"
+          },
+          {
+            "closing": "55601209",
+            "date": "2044-12-05",
+            "interest": "414801",
+            "opening": "58683059",
+            "prepay": "0",
+            "principal": "3081850"
+          },
+          {
+            "closing": "52510675",
+            "date": "2045-01-05",
+            "interest": "406117",
+            "opening": "55601209",
+            "prepay": "0",
+            "principal": "3090534"
+          },
+          {
+            "closing": "49397568",
+            "date": "2045-02-05",
+            "interest": "383544",
+            "opening": "52510675",
+            "prepay": "0",
+            "principal": "3113107"
+          },
+          {
+            "closing": "46226806",
+            "date": "2045-03-05",
+            "interest": "325889",
+            "opening": "49397568",
+            "prepay": "0",
+            "principal": "3170762"
+          },
+          {
+            "closing": "43067801",
+            "date": "2045-04-05",
+            "interest": "337646",
+            "opening": "46226806",
+            "prepay": "0",
+            "principal": "3159005"
+          },
+          {
+            "closing": "39875574",
+            "date": "2045-05-05",
+            "interest": "304424",
+            "opening": "43067801",
+            "prepay": "0",
+            "principal": "3192227"
+          },
+          {
+            "closing": "36670179",
+            "date": "2045-06-05",
+            "interest": "291256",
+            "opening": "39875574",
+            "prepay": "0",
+            "principal": "3205395"
+          },
+          {
+            "closing": "33432731",
+            "date": "2045-07-05",
+            "interest": "259203",
+            "opening": "36670179",
+            "prepay": "0",
+            "principal": "3237448"
+          },
+          {
+            "closing": "30180276",
+            "date": "2045-08-05",
+            "interest": "244196",
+            "opening": "33432731",
+            "prepay": "0",
+            "principal": "3252455"
+          },
+          {
+            "closing": "26904065",
+            "date": "2045-09-05",
+            "interest": "220440",
+            "opening": "30180276",
+            "prepay": "0",
+            "principal": "3276211"
+          },
+          {
+            "closing": "23597585",
+            "date": "2045-10-05",
+            "interest": "190171",
+            "opening": "26904065",
+            "prepay": "0",
+            "principal": "3306480"
+          },
+          {
+            "closing": "20273293",
+            "date": "2045-11-05",
+            "interest": "172359",
+            "opening": "23597585",
+            "prepay": "0",
+            "principal": "3324292"
+          },
+          {
+            "closing": "16919944",
+            "date": "2045-12-05",
+            "interest": "143302",
+            "opening": "20273293",
+            "prepay": "0",
+            "principal": "3353349"
+          },
+          {
+            "closing": "13546878",
+            "date": "2046-01-05",
+            "interest": "123585",
+            "opening": "16919944",
+            "prepay": "0",
+            "principal": "3373066"
+          },
+          {
+            "closing": "10149175",
+            "date": "2046-02-05",
+            "interest": "98948",
+            "opening": "13546878",
+            "prepay": "0",
+            "principal": "3397703"
+          },
+          {
+            "closing": "6719481",
+            "date": "2046-03-05",
+            "interest": "66957",
+            "opening": "10149175",
+            "prepay": "0",
+            "principal": "3429694"
+          },
+          {
+            "closing": "0",
+            "date": "2046-04-05",
+            "interest": "49080",
+            "opening": "6719481",
+            "prepay": "0",
+            "principal": "6719481"
+          }
+        ],
+        "totalInterest": "442468150"
+      },
+      "unverifiedRules": []
+    },
+    "schedule.PERSONAL": {
+      "auditSha256": "d5ccbdc9f0c609296a990d7b286ebf2257676a71e52c3bf1df7d361016c0d25b",
+      "auditStepCount": "110",
+      "result": {
+        "payoffDate": "2029-04-05",
+        "rows": [
+          {
+            "closing": "29359201",
+            "date": "2026-05-05",
+            "interest": "377260",
+            "opening": "30000000",
+            "prepay": "0",
+            "principal": "640799"
+          },
+          {
+            "closing": "28677767",
+            "date": "2026-06-05",
+            "interest": "336625",
+            "opening": "29359201",
+            "prepay": "0",
+            "principal": "681434"
+          },
+          {
+            "closing": "27977913",
+            "date": "2026-07-05",
+            "interest": "318205",
+            "opening": "28677767",
+            "prepay": "0",
+            "principal": "699854"
+          },
+          {
+            "closing": "27280642",
+            "date": "2026-08-05",
+            "interest": "320788",
+            "opening": "27977913",
+            "prepay": "0",
+            "principal": "697271"
+          },
+          {
+            "closing": "26575376",
+            "date": "2026-09-05",
+            "interest": "312793",
+            "opening": "27280642",
+            "prepay": "0",
+            "principal": "705266"
+          },
+          {
+            "closing": "25852194",
+            "date": "2026-10-05",
+            "interest": "294877",
+            "opening": "26575376",
+            "prepay": "0",
+            "principal": "723182"
+          },
+          {
+            "closing": "25130550",
+            "date": "2026-11-05",
+            "interest": "296415",
+            "opening": "25852194",
+            "prepay": "0",
+            "principal": "721644"
+          },
+          {
+            "closing": "24391337",
+            "date": "2026-12-05",
+            "interest": "278846",
+            "opening": "25130550",
+            "prepay": "0",
+            "principal": "739213"
+          },
+          {
+            "closing": "23652943",
+            "date": "2027-01-05",
+            "interest": "279665",
+            "opening": "24391337",
+            "prepay": "0",
+            "principal": "738394"
+          },
+          {
+            "closing": "22906083",
+            "date": "2027-02-05",
+            "interest": "271199",
+            "opening": "23652943",
+            "prepay": "0",
+            "principal": "746860"
+          },
+          {
+            "closing": "22125243",
+            "date": "2027-03-05",
+            "interest": "237219",
+            "opening": "22906083",
+            "prepay": "0",
+            "principal": "780840"
+          },
+          {
+            "closing": "21360867",
+            "date": "2027-04-05",
+            "interest": "253683",
+            "opening": "22125243",
+            "prepay": "0",
+            "principal": "764376"
+          },
+          {
+            "closing": "20579826",
+            "date": "2027-05-05",
+            "interest": "237018",
+            "opening": "21360867",
+            "prepay": "0",
+            "principal": "781041"
+          },
+          {
+            "closing": "19797730",
+            "date": "2027-06-05",
+            "interest": "235963",
+            "opening": "20579826",
+            "prepay": "0",
+            "principal": "782096"
+          },
+          {
+            "closing": "18999344",
+            "date": "2027-07-05",
+            "interest": "219673",
+            "opening": "19797730",
+            "prepay": "0",
+            "principal": "798386"
+          },
+          {
+            "closing": "18199127",
+            "date": "2027-08-05",
+            "interest": "217842",
+            "opening": "18999344",
+            "prepay": "0",
+            "principal": "800217"
+          },
+          {
+            "closing": "17389735",
+            "date": "2027-09-05",
+            "interest": "208667",
+            "opening": "18199127",
+            "prepay": "0",
+            "principal": "809392"
+          },
+          {
+            "closing": "16564631",
+            "date": "2027-10-05",
+            "interest": "192955",
+            "opening": "17389735",
+            "prepay": "0",
+            "principal": "825104"
+          },
+          {
+            "closing": "15736498",
+            "date": "2027-11-05",
+            "interest": "189926",
+            "opening": "16564631",
+            "prepay": "0",
+            "principal": "828133"
+          },
+          {
+            "closing": "14893049",
+            "date": "2027-12-05",
+            "interest": "174610",
+            "opening": "15736498",
+            "prepay": "0",
+            "principal": "843449"
+          },
+          {
+            "closing": "14045750",
+            "date": "2028-01-05",
+            "interest": "170760",
+            "opening": "14893049",
+            "prepay": "0",
+            "principal": "847299"
+          },
+          {
+            "closing": "13188736",
+            "date": "2028-02-05",
+            "interest": "161045",
+            "opening": "14045750",
+            "prepay": "0",
+            "principal": "857014"
+          },
+          {
+            "closing": "12312140",
+            "date": "2028-03-05",
+            "interest": "141463",
+            "opening": "13188736",
+            "prepay": "0",
+            "principal": "876596"
+          },
+          {
+            "closing": "11435249",
+            "date": "2028-04-05",
+            "interest": "141168",
+            "opening": "12312140",
+            "prepay": "0",
+            "principal": "876891"
+          },
+          {
+            "closing": "10544074",
+            "date": "2028-05-05",
+            "interest": "126884",
+            "opening": "11435249",
+            "prepay": "0",
+            "principal": "891175"
+          },
+          {
+            "closing": "9646911",
+            "date": "2028-06-05",
+            "interest": "120896",
+            "opening": "10544074",
+            "prepay": "0",
+            "principal": "897163"
+          },
+          {
+            "closing": "8735893",
+            "date": "2028-07-05",
+            "interest": "107041",
+            "opening": "9646911",
+            "prepay": "0",
+            "principal": "911018"
+          },
+          {
+            "closing": "7817998",
+            "date": "2028-08-05",
+            "interest": "100164",
+            "opening": "8735893",
+            "prepay": "0",
+            "principal": "917895"
+          },
+          {
+            "closing": "6889578",
+            "date": "2028-09-05",
+            "interest": "89639",
+            "opening": "7817998",
+            "prepay": "0",
+            "principal": "928420"
+          },
+          {
+            "closing": "5947965",
+            "date": "2028-10-05",
+            "interest": "76446",
+            "opening": "6889578",
+            "prepay": "0",
+            "principal": "941613"
+          },
+          {
+            "closing": "4998104",
+            "date": "2028-11-05",
+            "interest": "68198",
+            "opening": "5947965",
+            "prepay": "0",
+            "principal": "949861"
+          },
+          {
+            "closing": "4035503",
+            "date": "2028-12-05",
+            "interest": "55458",
+            "opening": "4998104",
+            "prepay": "0",
+            "principal": "962601"
+          },
+          {
+            "closing": "3063714",
+            "date": "2029-01-05",
+            "interest": "46270",
+            "opening": "4035503",
+            "prepay": "0",
+            "principal": "971789"
+          },
+          {
+            "closing": "2080783",
+            "date": "2029-02-05",
+            "interest": "35128",
+            "opening": "3063714",
+            "prepay": "0",
+            "principal": "982931"
+          },
+          {
+            "closing": "1084273",
+            "date": "2029-03-05",
+            "interest": "21549",
+            "opening": "2080783",
+            "prepay": "0",
+            "principal": "996510"
+          },
+          {
+            "closing": "0",
+            "date": "2029-04-05",
+            "interest": "12432",
+            "opening": "1084273",
+            "prepay": "0",
+            "principal": "1084273"
+          }
+        ],
+        "totalInterest": "6728770"
+      },
+      "unverifiedRules": []
+    },
+    "snowball": {
+      "auditSha256": "b6daf2e2551511851f9d7dc9f940d65f730ef94bc8da9068ffe90a35d0106aeb",
+      "auditStepCount": "619",
+      "result": {
+        "allocations": [
+          {
+            "date": "2026-05-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-06-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-07-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-08-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-09-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-10-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-11-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2026-12-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2027-01-05",
+            "loanId": "PERSONAL",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2027-02-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "2500000"
+          },
+          {
+            "date": "2027-03-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-04-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-05-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-06-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-07-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-08-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-09-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-10-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-11-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2027-12-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "3518059"
+          },
+          {
+            "date": "2028-01-05",
+            "loanId": "CAR",
+            "penalty": "0",
+            "principal": "2744528"
+          },
+          {
+            "date": "2028-01-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "773531"
+          },
+          {
+            "date": "2028-02-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-03-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-04-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-05-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-06-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-07-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-08-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-09-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-10-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-11-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2028-12-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-01-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-02-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-03-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-04-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-05-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-06-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-07-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-08-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-09-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-10-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-11-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2029-12-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-01-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-02-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-03-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-04-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-05-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-06-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-07-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-08-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-09-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-10-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-11-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2030-12-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-01-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-02-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-03-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-04-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-05-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-06-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-07-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-08-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-09-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-10-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-11-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2031-12-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-01-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-02-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-03-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-04-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-05-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-06-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-07-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-08-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-09-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4778171"
+          },
+          {
+            "date": "2032-10-05",
+            "loanId": "HOME",
+            "penalty": "0",
+            "principal": "4020541"
+          }
+        ],
+        "payoffDate": "2032-10-05",
+        "schedules": [
+          {
+            "loanId": "CAR",
+            "schedule": {
+              "payoffDate": "2028-01-05",
+              "rows": [
+                {
+                  "closing": "59270847",
+                  "date": "2026-05-05",
+                  "interest": "530959",
+                  "opening": "60000000",
+                  "prepay": "0",
+                  "principal": "729153"
+                },
+                {
+                  "closing": "58488961",
+                  "date": "2026-06-05",
+                  "interest": "478226",
+                  "opening": "59270847",
+                  "prepay": "0",
+                  "principal": "781886"
+                },
+                {
+                  "closing": "57685544",
+                  "date": "2026-07-05",
+                  "interest": "456695",
+                  "opening": "58488961",
+                  "prepay": "0",
+                  "principal": "803417"
+                },
+                {
+                  "closing": "56890867",
+                  "date": "2026-08-05",
+                  "interest": "465435",
+                  "opening": "57685544",
+                  "prepay": "0",
+                  "principal": "794677"
+                },
+                {
+                  "closing": "56089779",
+                  "date": "2026-09-05",
+                  "interest": "459024",
+                  "opening": "56890867",
+                  "prepay": "0",
+                  "principal": "801088"
+                },
+                {
+                  "closing": "55267628",
+                  "date": "2026-10-05",
+                  "interest": "437961",
+                  "opening": "56089779",
+                  "prepay": "0",
+                  "principal": "822151"
+                },
+                {
+                  "closing": "54453442",
+                  "date": "2026-11-05",
+                  "interest": "445926",
+                  "opening": "55267628",
+                  "prepay": "0",
+                  "principal": "814186"
+                },
+                {
+                  "closing": "53618514",
+                  "date": "2026-12-05",
+                  "interest": "425184",
+                  "opening": "54453442",
+                  "prepay": "0",
+                  "principal": "834928"
+                },
+                {
+                  "closing": "52791023",
+                  "date": "2027-01-05",
+                  "interest": "432621",
+                  "opening": "53618514",
+                  "prepay": "0",
+                  "principal": "827491"
+                },
+                {
+                  "closing": "49456855",
+                  "date": "2027-02-05",
+                  "interest": "425944",
+                  "opening": "52791023",
+                  "prepay": "2500000",
+                  "principal": "3334168"
+                },
+                {
+                  "closing": "45039109",
+                  "date": "2027-03-05",
+                  "interest": "360425",
+                  "opening": "49456855",
+                  "prepay": "3518059",
+                  "principal": "4417746"
+                },
+                {
+                  "closing": "40624336",
+                  "date": "2027-04-05",
+                  "interest": "363398",
+                  "opening": "45039109",
+                  "prepay": "3518059",
+                  "principal": "4414773"
+                },
+                {
+                  "closing": "36163369",
+                  "date": "2027-05-05",
+                  "interest": "317204",
+                  "opening": "40624336",
+                  "prepay": "3518059",
+                  "principal": "4460967"
+                },
+                {
+                  "closing": "31676982",
+                  "date": "2027-06-05",
+                  "interest": "291784",
+                  "opening": "36163369",
+                  "prepay": "3518059",
+                  "principal": "4486387"
+                },
+                {
+                  "closing": "27146152",
+                  "date": "2027-07-05",
+                  "interest": "247341",
+                  "opening": "31676982",
+                  "prepay": "3518059",
+                  "principal": "4530830"
+                },
+                {
+                  "closing": "22587010",
+                  "date": "2027-08-05",
+                  "interest": "219029",
+                  "opening": "27146152",
+                  "prepay": "3518059",
+                  "principal": "4559142"
+                },
+                {
+                  "closing": "17991082",
+                  "date": "2027-09-05",
+                  "interest": "182243",
+                  "opening": "22587010",
+                  "prepay": "3518059",
+                  "principal": "4595928"
+                },
+                {
+                  "closing": "13353389",
+                  "date": "2027-10-05",
+                  "interest": "140478",
+                  "opening": "17991082",
+                  "prepay": "3518059",
+                  "principal": "4637693"
+                },
+                {
+                  "closing": "8682960",
+                  "date": "2027-11-05",
+                  "interest": "107742",
+                  "opening": "13353389",
+                  "prepay": "3518059",
+                  "principal": "4670429"
+                },
+                {
+                  "closing": "3972587",
+                  "date": "2027-12-05",
+                  "interest": "67798",
+                  "opening": "8682960",
+                  "prepay": "3518059",
+                  "principal": "4710373"
+                },
+                {
+                  "closing": "0",
+                  "date": "2028-01-05",
+                  "interest": "32053",
+                  "opening": "3972587",
+                  "prepay": "2744528",
+                  "principal": "3972587"
+                }
+              ],
+              "totalInterest": "6887470"
+            }
+          },
+          {
+            "loanId": "HOME",
+            "schedule": {
+              "payoffDate": "2032-10-05",
+              "rows": [
+                {
+                  "closing": "399707733",
+                  "date": "2026-05-05",
+                  "interest": "3204384",
+                  "opening": "400000000",
+                  "prepay": "0",
+                  "principal": "292267"
+                },
+                {
+                  "closing": "399130591",
+                  "date": "2026-06-05",
+                  "interest": "2919509",
+                  "opening": "399707733",
+                  "prepay": "0",
+                  "principal": "577142"
+                },
+                {
+                  "closing": "398455192",
+                  "date": "2026-07-05",
+                  "interest": "2821252",
+                  "opening": "399130591",
+                  "prepay": "0",
+                  "principal": "675399"
+                },
+                {
+                  "closing": "397868901",
+                  "date": "2026-08-05",
+                  "interest": "2910360",
+                  "opening": "398455192",
+                  "prepay": "0",
+                  "principal": "586291"
+                },
+                {
+                  "closing": "397278328",
+                  "date": "2026-09-05",
+                  "interest": "2906078",
+                  "opening": "397868901",
+                  "prepay": "0",
+                  "principal": "590573"
+                },
+                {
+                  "closing": "396589836",
+                  "date": "2026-10-05",
+                  "interest": "2808159",
+                  "opening": "397278328",
+                  "prepay": "0",
+                  "principal": "688492"
+                },
+                {
+                  "closing": "395989921",
+                  "date": "2026-11-05",
+                  "interest": "2896736",
+                  "opening": "396589836",
+                  "prepay": "0",
+                  "principal": "599915"
+                },
+                {
+                  "closing": "395292322",
+                  "date": "2026-12-05",
+                  "interest": "2799052",
+                  "opening": "395989921",
+                  "prepay": "0",
+                  "principal": "697599"
+                },
+                {
+                  "closing": "394682929",
+                  "date": "2027-01-05",
+                  "interest": "2887258",
+                  "opening": "395292322",
+                  "prepay": "0",
+                  "principal": "609393"
+                },
+                {
+                  "closing": "394069085",
+                  "date": "2027-02-05",
+                  "interest": "2882807",
+                  "opening": "394682929",
+                  "prepay": "0",
+                  "principal": "613844"
+                },
+                {
+                  "closing": "393172210",
+                  "date": "2027-03-05",
+                  "interest": "2599776",
+                  "opening": "394069085",
+                  "prepay": "0",
+                  "principal": "896875"
+                },
+                {
+                  "closing": "392547332",
+                  "date": "2027-04-05",
+                  "interest": "2871773",
+                  "opening": "393172210",
+                  "prepay": "0",
+                  "principal": "624878"
+                },
+                {
+                  "closing": "391825399",
+                  "date": "2027-05-05",
+                  "interest": "2774718",
+                  "opening": "392547332",
+                  "prepay": "0",
+                  "principal": "721933"
+                },
+                {
+                  "closing": "391190684",
+                  "date": "2027-06-05",
+                  "interest": "2861936",
+                  "opening": "391825399",
+                  "prepay": "0",
+                  "principal": "634715"
+                },
+                {
+                  "closing": "390459162",
+                  "date": "2027-07-05",
+                  "interest": "2765129",
+                  "opening": "391190684",
+                  "prepay": "0",
+                  "principal": "731522"
+                },
+                {
+                  "closing": "389814468",
+                  "date": "2027-08-05",
+                  "interest": "2851957",
+                  "opening": "390459162",
+                  "prepay": "0",
+                  "principal": "644694"
+                },
+                {
+                  "closing": "389165065",
+                  "date": "2027-09-05",
+                  "interest": "2847248",
+                  "opening": "389814468",
+                  "prepay": "0",
+                  "principal": "649403"
+                },
+                {
+                  "closing": "388419225",
+                  "date": "2027-10-05",
+                  "interest": "2750811",
+                  "opening": "389165065",
+                  "prepay": "0",
+                  "principal": "745840"
+                },
+                {
+                  "closing": "387759631",
+                  "date": "2027-11-05",
+                  "interest": "2837057",
+                  "opening": "388419225",
+                  "prepay": "0",
+                  "principal": "659594"
+                },
+                {
+                  "closing": "387003856",
+                  "date": "2027-12-05",
+                  "interest": "2740876",
+                  "opening": "387759631",
+                  "prepay": "0",
+                  "principal": "755775"
+                },
+                {
+                  "closing": "385560393",
+                  "date": "2028-01-05",
+                  "interest": "2826719",
+                  "opening": "387003856",
+                  "prepay": "773531",
+                  "principal": "1443463"
+                },
+                {
+                  "closing": "380101746",
+                  "date": "2028-02-05",
+                  "interest": "2816175",
+                  "opening": "385560393",
+                  "prepay": "4778171",
+                  "principal": "5458647"
+                },
+                {
+                  "closing": "374424112",
+                  "date": "2028-03-05",
+                  "interest": "2597188",
+                  "opening": "380101746",
+                  "prepay": "4778171",
+                  "principal": "5677634"
+                },
+                {
+                  "closing": "368884125",
+                  "date": "2028-04-05",
+                  "interest": "2734835",
+                  "opening": "374424112",
+                  "prepay": "4778171",
+                  "principal": "5539987"
+                },
+                {
+                  "closing": "363216758",
+                  "date": "2028-05-05",
+                  "interest": "2607455",
+                  "opening": "368884125",
+                  "prepay": "4778171",
+                  "principal": "5667367"
+                },
+                {
+                  "closing": "357594911",
+                  "date": "2028-06-05",
+                  "interest": "2652975",
+                  "opening": "363216758",
+                  "prepay": "4778171",
+                  "principal": "5621847"
+                },
+                {
+                  "closing": "351847746",
+                  "date": "2028-07-05",
+                  "interest": "2527657",
+                  "opening": "357594911",
+                  "prepay": "4778171",
+                  "principal": "5747165"
+                },
+                {
+                  "closing": "346142858",
+                  "date": "2028-08-05",
+                  "interest": "2569934",
+                  "opening": "351847746",
+                  "prepay": "4778171",
+                  "principal": "5704888"
+                },
+                {
+                  "closing": "340396301",
+                  "date": "2028-09-05",
+                  "interest": "2528265",
+                  "opening": "346142858",
+                  "prepay": "4778171",
+                  "principal": "5746557"
+                },
+                {
+                  "closing": "334527568",
+                  "date": "2028-10-05",
+                  "interest": "2406089",
+                  "opening": "340396301",
+                  "prepay": "4778171",
+                  "principal": "5868733"
+                },
+                {
+                  "closing": "328696172",
+                  "date": "2028-11-05",
+                  "interest": "2443426",
+                  "opening": "334527568",
+                  "prepay": "4778171",
+                  "principal": "5831396"
+                },
+                {
+                  "closing": "322744737",
+                  "date": "2028-12-05",
+                  "interest": "2323387",
+                  "opening": "328696172",
+                  "prepay": "4778171",
+                  "principal": "5951435"
+                },
+                {
+                  "closing": "316827278",
+                  "date": "2029-01-05",
+                  "interest": "2357363",
+                  "opening": "322744737",
+                  "prepay": "4778171",
+                  "principal": "5917459"
+                },
+                {
+                  "closing": "310866597",
+                  "date": "2029-02-05",
+                  "interest": "2314141",
+                  "opening": "316827278",
+                  "prepay": "4778171",
+                  "principal": "5960681"
+                },
+                {
+                  "closing": "304642643",
+                  "date": "2029-03-05",
+                  "interest": "2050868",
+                  "opening": "310866597",
+                  "prepay": "4778171",
+                  "principal": "6223954"
+                },
+                {
+                  "closing": "298592964",
+                  "date": "2029-04-05",
+                  "interest": "2225143",
+                  "opening": "304642643",
+                  "prepay": "4778171",
+                  "principal": "6049679"
+                },
+                {
+                  "closing": "292428744",
+                  "date": "2029-05-05",
+                  "interest": "2110602",
+                  "opening": "298592964",
+                  "prepay": "4778171",
+                  "principal": "6164220"
+                },
+                {
+                  "closing": "286289854",
+                  "date": "2029-06-05",
+                  "interest": "2135932",
+                  "opening": "292428744",
+                  "prepay": "4778171",
+                  "principal": "6138890"
+                },
+                {
+                  "closing": "280038670",
+                  "date": "2029-07-05",
+                  "interest": "2023638",
+                  "opening": "286289854",
+                  "prepay": "4778171",
+                  "principal": "6251184"
+                },
+                {
+                  "closing": "273809281",
+                  "date": "2029-08-05",
+                  "interest": "2045433",
+                  "opening": "280038670",
+                  "prepay": "4778171",
+                  "principal": "6229389"
+                },
+                {
+                  "closing": "267534392",
+                  "date": "2029-09-05",
+                  "interest": "1999933",
+                  "opening": "273809281",
+                  "prepay": "4778171",
+                  "principal": "6274889"
+                },
+                {
+                  "closing": "261150635",
+                  "date": "2029-10-05",
+                  "interest": "1891065",
+                  "opening": "267534392",
+                  "prepay": "4778171",
+                  "principal": "6383757"
+                },
+                {
+                  "closing": "254783286",
+                  "date": "2029-11-05",
+                  "interest": "1907473",
+                  "opening": "261150635",
+                  "prepay": "4778171",
+                  "principal": "6367349"
+                },
+                {
+                  "closing": "248309398",
+                  "date": "2029-12-05",
+                  "interest": "1800934",
+                  "opening": "254783286",
+                  "prepay": "4778171",
+                  "principal": "6473888"
+                },
+                {
+                  "closing": "241848255",
+                  "date": "2030-01-05",
+                  "interest": "1813679",
+                  "opening": "248309398",
+                  "prepay": "4778171",
+                  "principal": "6461143"
+                },
+                {
+                  "closing": "235339919",
+                  "date": "2030-02-05",
+                  "interest": "1766486",
+                  "opening": "241848255",
+                  "prepay": "4778171",
+                  "principal": "6508336"
+                },
+                {
+                  "closing": "228617696",
+                  "date": "2030-03-05",
+                  "interest": "1552599",
+                  "opening": "235339919",
+                  "prepay": "4778171",
+                  "principal": "6722223"
+                },
+                {
+                  "closing": "222012723",
+                  "date": "2030-04-05",
+                  "interest": "1669849",
+                  "opening": "228617696",
+                  "prepay": "4778171",
+                  "principal": "6604973"
+                },
+                {
+                  "closing": "215307196",
+                  "date": "2030-05-05",
+                  "interest": "1569295",
+                  "opening": "222012723",
+                  "prepay": "4778171",
+                  "principal": "6705527"
+                },
+                {
+                  "closing": "208605001",
+                  "date": "2030-06-05",
+                  "interest": "1572627",
+                  "opening": "215307196",
+                  "prepay": "4778171",
+                  "principal": "6702195"
+                },
+                {
+                  "closing": "201804702",
+                  "date": "2030-07-05",
+                  "interest": "1474523",
+                  "opening": "208605001",
+                  "prepay": "4778171",
+                  "principal": "6800299"
+                },
+                {
+                  "closing": "195003884",
+                  "date": "2030-08-05",
+                  "interest": "1474004",
+                  "opening": "201804702",
+                  "prepay": "4778171",
+                  "principal": "6800818"
+                },
+                {
+                  "closing": "188153392",
+                  "date": "2030-09-05",
+                  "interest": "1424330",
+                  "opening": "195003884",
+                  "prepay": "4778171",
+                  "principal": "6850492"
+                },
+                {
+                  "closing": "181208531",
+                  "date": "2030-10-05",
+                  "interest": "1329961",
+                  "opening": "188153392",
+                  "prepay": "4778171",
+                  "principal": "6944861"
+                },
+                {
+                  "closing": "174257276",
+                  "date": "2030-11-05",
+                  "interest": "1323567",
+                  "opening": "181208531",
+                  "prepay": "4778171",
+                  "principal": "6951255"
+                },
+                {
+                  "closing": "167214190",
+                  "date": "2030-12-05",
+                  "interest": "1231736",
+                  "opening": "174257276",
+                  "prepay": "4778171",
+                  "principal": "7043086"
+                },
+                {
+                  "closing": "160160719",
+                  "date": "2031-01-05",
+                  "interest": "1221351",
+                  "opening": "167214190",
+                  "prepay": "4778171",
+                  "principal": "7053471"
+                },
+                {
+                  "closing": "153055728",
+                  "date": "2031-02-05",
+                  "interest": "1169831",
+                  "opening": "160160719",
+                  "prepay": "4778171",
+                  "principal": "7104991"
+                },
+                {
+                  "closing": "145790654",
+                  "date": "2031-03-05",
+                  "interest": "1009748",
+                  "opening": "153055728",
+                  "prepay": "4778171",
+                  "principal": "7265074"
+                },
+                {
+                  "closing": "138580703",
+                  "date": "2031-04-05",
+                  "interest": "1064871",
+                  "opening": "145790654",
+                  "prepay": "4778171",
+                  "principal": "7209951"
+                },
+                {
+                  "closing": "131285438",
+                  "date": "2031-05-05",
+                  "interest": "979557",
+                  "opening": "138580703",
+                  "prepay": "4778171",
+                  "principal": "7295265"
+                },
+                {
+                  "closing": "123969539",
+                  "date": "2031-06-05",
+                  "interest": "958923",
+                  "opening": "131285438",
+                  "prepay": "4778171",
+                  "principal": "7315899"
+                },
+                {
+                  "closing": "116570995",
+                  "date": "2031-07-05",
+                  "interest": "876278",
+                  "opening": "123969539",
+                  "prepay": "4778171",
+                  "principal": "7398544"
+                },
+                {
+                  "closing": "109147620",
+                  "date": "2031-08-05",
+                  "interest": "851447",
+                  "opening": "116570995",
+                  "prepay": "4778171",
+                  "principal": "7423375"
+                },
+                {
+                  "closing": "101670024",
+                  "date": "2031-09-05",
+                  "interest": "797226",
+                  "opening": "109147620",
+                  "prepay": "4778171",
+                  "principal": "7477596"
+                },
+                {
+                  "closing": "94113856",
+                  "date": "2031-10-05",
+                  "interest": "718654",
+                  "opening": "101670024",
+                  "prepay": "4778171",
+                  "principal": "7556168"
+                },
+                {
+                  "closing": "86526452",
+                  "date": "2031-11-05",
+                  "interest": "687418",
+                  "opening": "94113856",
+                  "prepay": "4778171",
+                  "principal": "7587404"
+                },
+                {
+                  "closing": "78863242",
+                  "date": "2031-12-05",
+                  "interest": "611612",
+                  "opening": "86526452",
+                  "prepay": "4778171",
+                  "principal": "7663210"
+                },
+                {
+                  "closing": "71164446",
+                  "date": "2032-01-05",
+                  "interest": "576026",
+                  "opening": "78863242",
+                  "prepay": "4778171",
+                  "principal": "7698796"
+                },
+                {
+                  "closing": "63409417",
+                  "date": "2032-02-05",
+                  "interest": "519793",
+                  "opening": "71164446",
+                  "prepay": "4778171",
+                  "principal": "7755029"
+                },
+                {
+                  "closing": "55567864",
+                  "date": "2032-03-05",
+                  "interest": "433269",
+                  "opening": "63409417",
+                  "prepay": "4778171",
+                  "principal": "7841553"
+                },
+                {
+                  "closing": "47698916",
+                  "date": "2032-04-05",
+                  "interest": "405874",
+                  "opening": "55567864",
+                  "prepay": "4778171",
+                  "principal": "7868948"
+                },
+                {
+                  "closing": "39761253",
+                  "date": "2032-05-05",
+                  "interest": "337159",
+                  "opening": "47698916",
+                  "prepay": "4778171",
+                  "principal": "7937663"
+                },
+                {
+                  "closing": "31776852",
+                  "date": "2032-06-05",
+                  "interest": "290421",
+                  "opening": "39761253",
+                  "prepay": "4778171",
+                  "principal": "7984401"
+                },
+                {
+                  "closing": "23726644",
+                  "date": "2032-07-05",
+                  "interest": "224614",
+                  "opening": "31776852",
+                  "prepay": "4778171",
+                  "principal": "8050208"
+                },
+                {
+                  "closing": "15625124",
+                  "date": "2032-08-05",
+                  "interest": "173302",
+                  "opening": "23726644",
+                  "prepay": "4778171",
+                  "principal": "8101520"
+                },
+                {
+                  "closing": "7464430",
+                  "date": "2032-09-05",
+                  "interest": "114128",
+                  "opening": "15625124",
+                  "prepay": "4778171",
+                  "principal": "8160694"
+                },
+                {
+                  "closing": "0",
+                  "date": "2032-10-05",
+                  "interest": "52762",
+                  "opening": "7464430",
+                  "prepay": "4020541",
+                  "principal": "7464430"
+                }
+              ],
+              "totalInterest": "145110426"
+            }
+          },
+          {
+            "loanId": "PERSONAL",
+            "schedule": {
+              "payoffDate": "2027-02-05",
+              "rows": [
+                {
+                  "closing": "26859201",
+                  "date": "2026-05-05",
+                  "interest": "377260",
+                  "opening": "30000000",
+                  "prepay": "2500000",
+                  "principal": "3140799"
+                },
+                {
+                  "closing": "23649103",
+                  "date": "2026-06-05",
+                  "interest": "307961",
+                  "opening": "26859201",
+                  "prepay": "2500000",
+                  "principal": "3210098"
+                },
+                {
+                  "closing": "20393452",
+                  "date": "2026-07-05",
+                  "interest": "262408",
+                  "opening": "23649103",
+                  "prepay": "2500000",
+                  "principal": "3255651"
+                },
+                {
+                  "closing": "17109219",
+                  "date": "2026-08-05",
+                  "interest": "233826",
+                  "opening": "20393452",
+                  "prepay": "2500000",
+                  "principal": "3284233"
+                },
+                {
+                  "closing": "13787330",
+                  "date": "2026-09-05",
+                  "interest": "196170",
+                  "opening": "17109219",
+                  "prepay": "2500000",
+                  "principal": "3321889"
+                },
+                {
+                  "closing": "10422254",
+                  "date": "2026-10-05",
+                  "interest": "152983",
+                  "opening": "13787330",
+                  "prepay": "2500000",
+                  "principal": "3365076"
+                },
+                {
+                  "closing": "7023694",
+                  "date": "2026-11-05",
+                  "interest": "119499",
+                  "opening": "10422254",
+                  "prepay": "2500000",
+                  "principal": "3398560"
+                },
+                {
+                  "closing": "3583569",
+                  "date": "2026-12-05",
+                  "interest": "77934",
+                  "opening": "7023694",
+                  "prepay": "2500000",
+                  "principal": "3440125"
+                },
+                {
+                  "closing": "106598",
+                  "date": "2027-01-05",
+                  "interest": "41088",
+                  "opening": "3583569",
+                  "prepay": "2500000",
+                  "principal": "3476971"
+                },
+                {
+                  "closing": "0",
+                  "date": "2027-02-05",
+                  "interest": "1222",
+                  "opening": "106598",
+                  "prepay": "0",
+                  "principal": "106598"
+                }
+              ],
+              "totalInterest": "1770351"
+            }
+          }
+        ],
+        "strategy": "SNOWBALL",
+        "totalInterest": "153768247",
+        "unusedCash": "1342189033"
+      },
+      "unverifiedRules": []
+    },
+    "tax": {
+      "auditSha256": "7f96a0f90ca1befc1d6d42bde107ab850b3494eec7b485c47d931a9967e85fe5",
+      "auditStepCount": "22",
+      "result": {
+        "cess": "0",
+        "effectiveRateBps": "0",
+        "marginalRelief": "0",
+        "normalTaxable": "0",
+        "rebate": "0",
+        "regime": "NEW",
+        "slabTax": "0",
+        "slabTaxAfter": "0",
+        "specialTax": "0",
+        "surcharge": "0",
+        "totalIncome": "0",
+        "totalTax": "0"
+      },
+      "unverifiedRules": [
+        "R-101",
+        "R-102",
+        "R-103",
+        "R-104",
+        "R-105",
+        "SPR-13"
+      ]
+    }
+  },
+  "presetId": "PRESET-05"
+}

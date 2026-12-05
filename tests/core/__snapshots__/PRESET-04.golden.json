@@ -1,0 +1,80 @@
+{
+  "inputSha256": "d5152e1928af661957576b46503a960f127757f4beb3e37534e0f8ef5a90439a",
+  "name": "Pre-March Rs 1.25L LTCG and Loss Harvest",
+  "outputs": {
+    "harvest": {
+      "auditSha256": "67496de8a7ef5b4fdb1222827ea93a768acabace1ca1f82dbf1bce85c76f4a46",
+      "auditStepCount": "61",
+      "result": {
+        "carryForward": {
+          "ltcl": "0",
+          "stcl": "0"
+        },
+        "friction": "31980",
+        "netBenefit": "51737",
+        "perLot": [
+          {
+            "gain": "7987575",
+            "lotId": "A-LT",
+            "term": "LT",
+            "unitsSold": "1000"
+          },
+          {
+            "gain": "-402485",
+            "lotId": "A-ST",
+            "term": "ST",
+            "unitsSold": "200"
+          }
+        ],
+        "sells": [
+          {
+            "instrumentId": "ALPHA",
+            "units": "1200"
+          }
+        ],
+        "taxAfter": "956283",
+        "taxBefore": "1040000",
+        "warnings": []
+      },
+      "unverifiedRules": [
+        "R-101",
+        "R-102",
+        "R-103",
+        "R-104",
+        "R-105",
+        "R-202",
+        "R-203",
+        "SPR-06",
+        "SPR-11",
+        "SPR-13"
+      ]
+    },
+    "tax": {
+      "auditSha256": "fc297a44d75b2ce5ea1d3de66623ec19acee03a25498ef2ffd6e16269143b135",
+      "auditStepCount": "22",
+      "result": {
+        "cess": "0",
+        "effectiveRateBps": "0",
+        "marginalRelief": "0",
+        "normalTaxable": "82500000",
+        "rebate": "2250000",
+        "regime": "NEW",
+        "slabTax": "2250000",
+        "slabTaxAfter": "0",
+        "specialTax": "0",
+        "surcharge": "0",
+        "totalIncome": "82500000",
+        "totalTax": "0"
+      },
+      "unverifiedRules": [
+        "R-101",
+        "R-102",
+        "R-103",
+        "R-104",
+        "R-105",
+        "SPR-13"
+      ]
+    }
+  },
+  "presetId": "PRESET-04"
+}
