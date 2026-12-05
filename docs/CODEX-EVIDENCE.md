@@ -9,8 +9,8 @@ This ledger records how RupeeLedger moved through the eight lifecycle stages and
 | 1. Understand | Problem, users, requirements, and statutory assumptions | The SRS records the household decisions in scope and the assumptions still requiring verification. | [SRS](01-SRS.md) |
 | 2. Plan | Task breakdown, acceptance gates, scope cuts, and model choices | Added root `BUILD.md` as the engine progress tracker and recorded the primary-verified cess parameter after user authorization. | [E-023](#e-023--implement-new-regime-tax-engine), [E-020](#e-020--add-engine-build-tracker), [BUILD.md](../BUILD.md) |
 | 3. Design | Architecture, calculation contracts, and the rupee-note visual direction | Styled the household disclosures as bound-paper ledger tabs with clearance above the engraved border. | [Design DNA](codex-evidence/prompts/design-dna.md), [E-012](#e-012--quiet-the-estimate-and-disclaimer), [E-013](#e-013--style-household-disclosures-as-ledger-tabs) |
-| 4. Build | Implementation of the calculation engines and interface | Implemented tax and FIFO harvest engines plus T-060 through T-063 debt interest, schedules, common-horizon scenarios and multi-loan strategies; T-024 remains Cloud-blocked and these engine tasks did not change frontend files. | [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios), [E-039](#e-039--implement-emi-and-repayment-schedules) |
-| 5. Test | Exact vectors, property tests, and invariants | The complete suite passes 230 tests across 23 files, including debt hand calculations, full-tax terminal gains, scenario ties, multi-loan ordering, permutation determinism and seeded conservation properties; purity scans cover 21 core files. | [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios), [E-039](#e-039--implement-emi-and-repayment-schedules) |
+| 4. Build | Implementation of the calculation engines and interface | Implemented tax, FIFO harvest and T-060 through T-063 debt engines plus T-070's five bundled sample presets and validating loader; T-024 remains Cloud-blocked and these tasks did not change frontend files. | [E-042](#e-042--add-five-validated-sample-presets), [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios) |
+| 5. Test | Exact vectors, property tests, and invariants | All five presets load and compute through their engines; the complete suite passes 276 tests across 24 files, including 46 preset validation and integration cases, with purity scans covering 21 core files. | [E-042](#e-042--add-five-validated-sample-presets), [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios) |
 | 6. Review | Findings, statutory verification, and fixes | P5/P6 Claude reviews, P2 review, T-031 HIGH review, statutory verification O-1 and measurement of the core coverage gate remain outstanding; SPR-09 and SPR-11 remain unverified. | [E-041](#e-041--implement-multi-loan-avalanche-and-snowball), [E-040](#e-040--compare-common-horizon-debt-scenarios), [E-039](#e-039--implement-emi-and-repayment-schedules), [SRS open items](01-SRS.md#10-open-items) |
 | 7. Ship | Release, demo path, and verification of the shipped app | The static UI shell builds locally, and the judged demo and release are pending. | [Local run instructions](../README.md#run-locally), [Release plan](03-BUILD-PLAN.md#p8-review-and-ship-stages-6-7) |
 | 8. Automate | CI, traceability, and repeatable checks | The five local checks run through one script, and CI and traceability automation are pending. | [Verification script](../scripts/verify.sh), [Automation plan](03-BUILD-PLAN.md#p9-automate-and-buffer-stage-8) |
@@ -1327,3 +1327,37 @@ The user authorized both remaining debt tasks in this run and clarified the allo
 **Evidence**
 
 - [Multi-loan engine](../src/core/debt/multiLoan.ts), [multi-loan tests](../tests/core/debt-multi-loan.test.ts), [shared simulation](../src/core/debt/scenarios.ts), [traceability](TRACEABILITY.md), [BUILD-PLAN T-063](03-BUILD-PLAN.md#p6-debt-engine), and [build tracker](../BUILD.md).
+
+### E-042 — Add five validated sample presets
+
+| Field | Record |
+| --- | --- |
+| Date (IST) | 2026-12-05 |
+| Stage(s) | 4. Build, 5. Test |
+| Task | T-070 — Five preset JSON files from DESIGN §6 plus loader and validator |
+| Codex surface | Codex desktop with shell |
+| Model | gpt-6.1-sol |
+| Reasoning effort | Unavailable |
+| Model and effort fit | The plan assigns FAST and LOW for preset data entry; this run transcribed the specified anchors and implemented strict defensive parsing, with exact session effort unavailable. |
+| Verdict | ACCEPTED — all five presets load and compute |
+| Commit(s) | `58eac62` |
+
+**Outcome** — Added five statically imported JSON datasets, typed preset contracts, a hand-written schema validator and fresh-object loaders without filesystem or network calls. Monetary values, quantities and rates are explicit decimal strings converted to bigint; schemas reject extra/missing keys, malformed units, invalid civil dates, inconsistent IDs, duplicate loans/lots/rate-change dates and unsupported payment calendars. Each preset carries a sample-data label and assumptions, and harvest fees carry ILLUSTRATIVE provenance. No frontend files, core logic or runtime dependencies changed.
+
+DESIGN §6 omits complete lot/price/fee tables, loan start dates, multi-loan tenures and return assumptions. The user authorized clearly labelled fictional sample details while preserving every specified value: loan start 2026-04-01, multi-loan tenures 240/60/36 months, EMI day 5 and an illustrative 10% index return. Preset 4 also documents its added YTD STCG and fictional seven-lot table. Preset 2 uses a labelled Rs 58,000 supplied sample EMI so ACT/365 final clearing fits its fixed budget; its principal, rate, tenure, EMI day and surplus remain exactly as prescribed.
+
+**Verification**
+
+- Initial focused run — 44 passed and 2 failed: the formula-derived preset 2 EMI left an unfundable final clearing payment, and the core serializer correctly rejected numeric schema-version metadata. Added the explicit sample EMI and used JSON bigint-string encoding for preset metadata isolation checks; rerun passed all 46 cases. No core behavior or authoritative expected vector was changed.
+- `npm.cmd run typecheck` — passed; route types generated and TypeScript reported no errors.
+- `npm.cmd run lint` — passed with zero warnings.
+- `npm.cmd run test` — passed, 24 files and 276 tests.
+- `npm.cmd run test:invariants` — passed; purity scan covered 21 core files and 4 invariant files with 22 tests passed.
+- Initial `npm.cmd run build` — failed with EPERM creating a generated Next.js directory; rerun with escalation passed, compiling and prerendering all five routes.
+- `git diff --cached --check` — passed before implementation commit.
+- Acceptance — all five presets parse and compute through their applicable engines, including preset 1's separate TV-03 what-if, preset 2's full scenario comparison, preset 3's NEW/OLD NPS inputs, preset 4's FIFO plan, and preset 5's avalanche/snowball and 60-month comparison. Tests preserve every DESIGN anchor and reject 39 malformed payload cases with paths and no partial results.
+- Checked only T-070 in `BUILD.md` after commit `58eac62`. T-073 golden-output generation/review and frontend wiring remain separate tasks; no golden outputs were frozen here. The existing core-coverage measurement gate remains unmeasured; this task changed no core code.
+
+**Evidence**
+
+- [Preset datasets and loader](../src/presets/loader.ts), [schema and contracts](../src/presets/schema.ts), [preset tests](../tests/core/presets.test.ts), [traceability](TRACEABILITY.md), [DESIGN §6](02-DESIGN.md#6-presets-illustrative-figures-all-labelled-sample-data), and [build tracker](../BUILD.md).

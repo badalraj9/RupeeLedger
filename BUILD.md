@@ -60,7 +60,7 @@ Estimates are focused engineering hours. They include implementation, task-speci
 
 ### Engine support and automation · 14–27 hours
 
-- [ ] T-070 — Add five preset data files and a validating loader. **2–4 h**
+- [x] T-070 — Add five preset data files and a validating loader. **2–4 h**
 - [ ] T-073 — Generate and review golden outputs after all engines pass their vectors. **2–4 h**
 - [ ] T-080 — Review the full core diff and triage findings. **4–8 h**
 - [ ] T-090 — Add CI for typecheck, tests, invariants, and build. **2–4 h**
